@@ -1,13 +1,9 @@
 import Hero from '@/components/sections/Hero';
 import TrustBar from '@/components/sections/TrustBar';
-import WhatWeDo from '@/components/sections/WhatWeDo';
 import Services from '@/components/sections/Services';
-import ComingSoon from '@/components/sections/ComingSoon';
-import WhyRayidaTech from '@/components/sections/WhyRayidaTech';
-import Team from '@/components/sections/Team';
 import PortfolioTeaser from '@/components/sections/PortfolioTeaser';
+import ComingSoon from '@/components/sections/ComingSoon';
 import Testimonials from '@/components/sections/Testimonials';
-import Newsletter from '@/components/sections/Newsletter';
 import FinalCTA from '@/components/sections/FinalCTA';
 import { createClient } from '@/lib/supabase/server';
 import { toHeroSlides, type HeroSlideRow } from '@/lib/data/hero-slides';
@@ -34,14 +30,10 @@ export default async function Home() {
     <main>
       <Hero slides={slides} settings={heroSettings} />
       <TrustBar />
-      <WhatWeDo />
       <Services />
-      <ComingSoon />
-      <WhyRayidaTech />
-      <Team />
       <PortfolioTeaser />
+      <ComingSoon />
       <Testimonials />
-      <Newsletter />
       <FinalCTA />
     </main>
   );

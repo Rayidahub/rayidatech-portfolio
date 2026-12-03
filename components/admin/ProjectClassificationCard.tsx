@@ -52,7 +52,7 @@ export default function ProjectClassificationCard({
     <div
       data-testid="project-classification-card"
       data-state={isOpen ? 'open' : 'collapsed'}
-      className={`rounded-xl bg-white/[0.02] border border-(--line) overflow-hidden transition-all duration-200 ${className}`}
+      className={`rounded-xl bg-white/[0.02] border border-(--line) overflow-visible transition-all duration-200 ${className}`}
     >
       {/* Collapsible Header Button */}
       <button

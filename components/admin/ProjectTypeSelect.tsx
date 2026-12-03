@@ -92,7 +92,7 @@ export default function ProjectTypeSelect({
         onClick={() => setIsOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        className={`w-full bg-[#16162a]/90 backdrop-blur-md border rounded-xl px-3.5 py-3 text-left transition-all flex items-center justify-between gap-3 group cursor-pointer ${
+        className={`w-full bg-white border rounded-xl px-3.5 py-3 text-left transition-all flex items-center justify-between gap-3 group cursor-pointer ${
           isOpen
             ? 'border-secondary ring-2 ring-secondary/20 shadow-lg shadow-secondary/10'
             : 'border-(--line) hover:border-secondary/40 hover:bg-white/[0.04]'
@@ -133,7 +133,7 @@ export default function ProjectTypeSelect({
       {isOpen && (
         <div
           role="listbox"
-          className="absolute left-0 right-0 top-full mt-2 z-50 rounded-2xl bg-[#16162a] border border-(--line) p-2 shadow-2xl shadow-black/80 backdrop-blur-xl animate-fade-in space-y-1"
+          className="absolute left-0 right-0 top-full mt-2 z-50 rounded-2xl bg-white border border-slate-200 p-2 shadow-xl shadow-slate-900/10 animate-fade-in space-y-1"
         >
           <div className="px-3 py-1.5 text-[11px] font-mono-tight uppercase tracking-wider text-mist-2 border-b border-(--line) mb-1 flex items-center justify-between">
             <span>Select Project Type & Form</span>

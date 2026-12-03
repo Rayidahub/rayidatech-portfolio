@@ -43,6 +43,7 @@ export interface ProjectDetailsCardProps {
   ) => void;
   onTitleChange?: (title: string) => void;
   defaultOpen?: boolean;
+  isGraphics?: boolean;
   isOpen?: boolean;
   onToggle?: () => void;
   className?: string;
@@ -53,6 +54,7 @@ export default function ProjectDetailsCard({
   onChange,
   onTitleChange,
   defaultOpen = false,
+  isGraphics = false,
   isOpen: controlledIsOpen,
   onToggle: controlledOnToggle,
   className = '',
@@ -212,6 +214,7 @@ export default function ProjectDetailsCard({
               />
             </div>
 
+            {!isGraphics && (
             <div className="sm:col-span-2">
               <label className="block text-sm text-mist-1 mb-1.5">Content (Markdown / Notes)</label>
               <textarea
@@ -222,6 +225,7 @@ export default function ProjectDetailsCard({
                 className="w-full bg-white/5 border border-(--line) rounded-lg px-3 py-2.5 text-sm text-paper placeholder:text-mist-2 focus:outline-none focus:border-primary/50 transition-colors font-mono-tight"
               />
             </div>
+            )}
 
             {/* Dual Cover Media Architecture */}
             <div className="sm:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-xl bg-white/[0.02] border border-(--line)">
@@ -247,6 +251,7 @@ export default function ProjectDetailsCard({
                 />
               </div>
 
+              {!isGraphics && (
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-xs font-mono-tight text-accent-soft uppercase tracking-wider font-semibold">
@@ -268,8 +273,11 @@ export default function ProjectDetailsCard({
                   description="Wide panoramic header banner displayed at the top of the project detail case study view."
                 />
               </div>
+              )}
             </div>
 
+            {!isGraphics && (
+            <>
             <div>
               <label className="block text-sm text-mist-1 mb-1.5">Role</label>
               <input
@@ -315,6 +323,8 @@ export default function ProjectDetailsCard({
                 className="w-full bg-white/5 border border-(--line) rounded-lg px-3 py-2.5 text-sm text-paper placeholder:text-mist-2 focus:outline-none focus:border-primary/50 transition-colors"
               />
             </div>
+            </>
+            )}
 
             <div className="sm:col-span-2">
               <label className="flex items-center gap-3 cursor-pointer">

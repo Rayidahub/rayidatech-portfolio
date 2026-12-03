@@ -45,9 +45,23 @@ export default async function Services() {
       </div>
       <Container size="wide">
         <Reveal>
-          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-12 text-center">
-            What <span className="gradient-text">We Do</span>
-          </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+            <div>
+              <p className="font-mono-tight text-xs uppercase tracking-[0.25em] text-secondary mb-3">
+                What We Do
+              </p>
+              <h2 className="font-display text-3xl md:text-5xl font-semibold">
+                End-to-end <span className="gradient-text">Digital Craft</span>
+              </h2>
+            </div>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 text-secondary hover:text-secondary/80 transition-colors text-sm font-medium group"
+            >
+              View All Services
+              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

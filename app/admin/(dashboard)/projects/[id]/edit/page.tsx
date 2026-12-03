@@ -12,8 +12,19 @@ import ProjectDetailsCard from '@/components/admin/ProjectDetailsCard'
 import CaseStudyFields from '@/components/admin/CaseStudyFields'
 
 import BrandIdentityFields from '@/components/admin/BrandIdentityFields'
+import GraphicsGalleryFields from '@/components/admin/GraphicsGalleryFields'
 import ImageUploadField from '@/components/admin/ImageUploadField'
 import ProjectActionBar from '@/components/admin/ProjectActionBar'
+import {
+  ProjectWizardStepper,
+  ProjectWizardFooter,
+  ProjectWizardPreview,
+} from '@/components/admin/ProjectWizardNav'
+import {
+  getNextStep,
+  getPrevStep,
+  type ProjectWizardStepId,
+} from '@/lib/project-wizard'
 import { inferProjectType } from '@/lib/brand-identity'
 import { isProjectPublished, getProjectStatus, buildStatusPayload } from '@/lib/project-status'
 import type { CaseStudy, BrandIdentityCaseStudy, ProjectType, ProjectStatus } from '@/types/project'
@@ -26,7 +37,8 @@ export default function EditProject() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [notFound, setNotFound] = useState(false)
-  const [caseStudyOpen, setCaseStudyOpen] = useState(false)
+  const [currentStep, setCurrentStep] = useState<ProjectWizardStepId>('classification')
+  const [caseStudyOpen, setCaseStudyOpen] = useState(true)
   const [form, setForm] = useState({
 
     title: '',
@@ -311,25 +323,36 @@ export default function EditProject() {
           isSticky={true}
         />
 
-        {/* Core Classification Grid (Collapsible, default collapsed) */}
-        <ProjectClassificationCard
-          projectType={form.project_type}
-          onProjectTypeChange={handleProjectTypeChange}
-          category={form.category}
-          onCategoryChange={handleCategoryChange}
-          defaultOpen={false}
+        {/* Step-by-step Wizard Progress */}
+        <ProjectWizardStepper
+          currentStep={currentStep}
+          onStepSelect={setCurrentStep}
         />
 
-        {/* General Project Details & Media (Collapsible, default collapsed) */}
-        <ProjectDetailsCard
-          form={form}
-          onChange={(field, val) => setForm((p) => ({ ...p, [field]: val }))}
-          onTitleChange={handleTitleChange}
-          defaultOpen={false}
-        />
+        {/* Step 1: Core Classification */}
+        {currentStep === 'classification' && (
+          <ProjectClassificationCard
+            projectType={form.project_type}
+            onProjectTypeChange={handleProjectTypeChange}
+            category={form.category}
+            onCategoryChange={handleCategoryChange}
+            defaultOpen={true}
+          />
+        )}
 
+        {/* Step 2: General Project Details & Media */}
+        {currentStep === 'details' && (
+          <ProjectDetailsCard
+            form={form}
+            onChange={(field, val) => setForm((p) => ({ ...p, [field]: val }))}
+            onTitleChange={handleTitleChange}
+            defaultOpen={true}
+            isGraphics={form.category.toLowerCase().includes('graphic')}
+          />
+        )}
 
-        {/* Dynamic Case Study Section (Collapsible, default collapsed) */}
+        {/* Step 3: Dynamic Case Study Section */}
+        {currentStep === 'case_study' && (
         <div
           data-testid="case-study-section-card"
           data-state={caseStudyOpen ? 'open' : 'collapsed'}
@@ -382,7 +405,14 @@ export default function EditProject() {
 
           {caseStudyOpen && (
             <div className="p-4 sm:p-6 border-t border-(--line) space-y-6 animate-fade-in">
-              {isBrandIdentity ? (
+              {form.category.toLowerCase().includes('graphic') ? (
+                <GraphicsGalleryFields
+                  value={form.case_study as Record<string, unknown>}
+                  onChange={(case_study) =>
+                    setForm((p) => ({ ...p, case_study: case_study as CaseStudy }))
+                  }
+                />
+              ) : isBrandIdentity ? (
                 <BrandIdentityFields
                   value={form.case_study as BrandIdentityCaseStudy}
                   onChange={(case_study) => setForm((p) => ({ ...p, case_study }))}
@@ -397,18 +427,26 @@ export default function EditProject() {
             </div>
           )}
         </div>
+        )}
 
+        {/* Step 4: Pre-Publish Preview */}
+        {currentStep === 'preview' && <ProjectWizardPreview form={form} />}
 
-        {/* Bottom Control Action Bar */}
-        <ProjectActionBar
-          mode="edit"
-          status={form.status}
+        {/* Wizard Navigation Footer (Back / Save Draft / Next or Publish) */}
+        <ProjectWizardFooter
+          currentStep={currentStep}
           saving={saving}
-          onStatusToggle={handleStatusToggle}
+          mode="edit"
+          onBack={() => {
+            const prev = getPrevStep(currentStep)
+            if (prev) setCurrentStep(prev)
+          }}
+          onNext={() => {
+            const next = getNextStep(currentStep)
+            if (next) setCurrentStep(next)
+          }}
           onSaveDraft={() => saveProject('draft')}
-          onSavePublish={() => saveProject('published')}
-          cancelHref="/admin/projects"
-          position="bottom"
+          onPublish={() => saveProject('published')}
         />
       </form>
     </div>
