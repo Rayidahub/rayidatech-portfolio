@@ -1,6 +1,7 @@
 'use server';
 
 import { createClient } from '@/lib/supabase/server';
+import { requireAdminSession as checkAdminSession } from '@/lib/supabase/auth-guard';
 import { revalidatePath } from 'next/cache';
 import type { ProductInput, EcosystemProduct } from '@/types/ecosystem-product';
 import { defaultEcosystemProducts } from '@/lib/data/products';
@@ -13,16 +14,12 @@ interface ActionResponse<T = unknown> {
 }
 
 async function requireAdminSession() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    throw new Error('Unauthorized: Admin session required');
+  const auth = await checkAdminSession();
+  if (!auth.authenticated || !auth.user) {
+    throw new Error(auth.error || 'Unauthorized: Admin session required');
   }
-
-  return { supabase, user };
+  const supabase = await createClient();
+  return { supabase, user: auth.user };
 }
 
 /**

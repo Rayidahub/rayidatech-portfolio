@@ -1099,7 +1099,7 @@ export default function CampaignWizardClient({
             </div>
 
             {/* Terminal Live Event Stream */}
-            <div className="rounded-xl bg-black/60 border border-(--line) p-4 font-mono-tight text-xs text-mist-1 max-h-56 overflow-y-auto space-y-1 mb-6">
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 font-mono-tight text-xs text-slate-700 max-h-56 overflow-y-auto space-y-1 mb-6">
               {dispatchLogs.map((log, idx) => (
                 <div key={idx} className="leading-relaxed">
                   {log}

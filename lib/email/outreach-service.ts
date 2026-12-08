@@ -60,7 +60,7 @@ export function isValidEmailAddress(email?: string | null): boolean {
  * Generates a tamper-proof HMAC unsubscribe token for an email address.
  */
 export function generateUnsubscribeToken(email: string): string {
-  const secret = process.env.UNSUBSCRIBE_SECRET || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'rayidatech-outreach-secret-key';
+  const secret = process.env.UNSUBSCRIBE_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || 'rayidatech-outreach-secret-key';
   return crypto.createHmac('sha256', secret).update(email.toLowerCase().trim()).digest('hex');
 }
 

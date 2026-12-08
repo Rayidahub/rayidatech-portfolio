@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server';
 import OutreachNav from '@/components/admin/outreach/OutreachNav';
 import ProspectResearchClient from '@/components/admin/outreach/ProspectResearchClient';
+import RemoteJobsResearchPanel from '@/components/admin/outreach/RemoteJobsResearchPanel';
 
 export const revalidate = 0;
 
@@ -36,6 +37,10 @@ export default async function ProspectResearchPage() {
 
       {/* Interactive Research Workspace */}
       <ProspectResearchClient existingEmails={existingEmails} />
+
+      <div className="mt-8">
+        <RemoteJobsResearchPanel />
+      </div>
     </div>
   );
 }

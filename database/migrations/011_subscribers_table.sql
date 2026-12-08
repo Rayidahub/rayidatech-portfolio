@@ -8,5 +8,6 @@ CREATE TABLE IF NOT EXISTS subscribers (
 
 ALTER TABLE subscribers ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY IF NOT EXISTS "Allow public insert access to subscribers"
+DROP POLICY IF EXISTS "Allow public insert access to subscribers" ON subscribers;
+CREATE POLICY "Allow public insert access to subscribers"
   ON subscribers FOR INSERT WITH CHECK (true);

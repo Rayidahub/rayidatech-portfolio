@@ -645,3 +645,36 @@ export async function createFollowUpCampaign(
   }
 }
 
+
+export async function deleteCampaignAction(
+  campaignId: string
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const auth = await requireAdminSession();
+    if (!auth.authenticated) {
+      return { success: false, error: auth.error || 'Unauthorized' };
+    }
+    if (!campaignId || typeof campaignId !== 'string') {
+      return { success: false, error: 'Invalid campaign ID' };
+    }
+
+    const supabase = await createClient();
+    const { error } = await supabase
+      .from('email_campaigns')
+      .delete()
+      .eq('id', campaignId);
+
+    if (error) {
+      return { success: false, error: error.message };
+    }
+
+    revalidatePath('/admin/outreach');
+    revalidatePath('/admin/outreach/campaigns');
+    return { success: true };
+  } catch (err) {
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : 'Failed to delete campaign',
+    };
+  }
+}

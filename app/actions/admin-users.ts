@@ -28,6 +28,9 @@ export async function getCurrentAdminUser(): Promise<AdminUser | null> {
     }
 
     const adminUser = await getAdminUserByEmail(authUser.email);
+    if (!adminUser || adminUser.is_active === false) {
+      return null;
+    }
     return adminUser;
   } catch (err) {
     console.error('Error fetching current admin user:', err);

@@ -69,7 +69,7 @@ export function ProjectWizardStepper({
                 <div className="min-w-0">
                   <div
                     className={`text-xs font-medium truncate ${
-                      isActive ? 'text-white' : isCompleted ? 'text-emerald-300' : 'text-mist-1'
+                      isActive ? 'text-primary' : isCompleted ? 'text-emerald-700' : 'text-mist-1'
                     }`}
                   >
                     {step.title}

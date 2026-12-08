@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import DeleteCampaignButton from '@/components/admin/outreach/DeleteCampaignButton';
 import {
   Users,
   SendHorizontal,
@@ -267,12 +268,18 @@ export default async function OutreachOverviewPage() {
                         {camp.delivered_count}
                       </td>
                       <td className="px-4 py-3 text-right">
-                        <Link
-                          href={`/admin/outreach/campaigns/${camp.id}`}
-                          className="text-xs font-medium text-secondary hover:text-secondary/80 transition-colors"
-                        >
-                          Manage &rarr;
-                        </Link>
+                        <div className="inline-flex items-center justify-end gap-3">
+                          <Link
+                            href={`/admin/outreach/campaigns/${camp.id}`}
+                            className="text-xs font-medium text-secondary hover:text-secondary/80 transition-colors"
+                          >
+                            Manage &rarr;
+                          </Link>
+                          <DeleteCampaignButton
+                            campaignId={camp.id}
+                            campaignName={camp.name}
+                          />
+                        </div>
                       </td>
                     </tr>
                   );

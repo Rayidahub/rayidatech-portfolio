@@ -30,10 +30,13 @@ export default function ProductWaitlistModal({ product, onClose }: ProductWaitli
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           type: 'contact',
-          name: name.trim() || 'Waitlist Member',
-          email: email.trim(),
-          service: `Early Access: ${product?.name}`,
-          message: `User requested early access waitlist invitation for ${product?.name} (${product?.category || 'Ecosystem'}).`,
+          data: {
+            name: name.trim() || 'Waitlist Member',
+            email: email.trim(),
+            project_type: `Early Access: ${product?.name}`,
+            subject: `Early Access Waitlist: ${product?.name}`,
+            message: `User requested early access waitlist invitation for ${product?.name} (${product?.category || 'Ecosystem'}).`,
+          },
         }),
       });
 
