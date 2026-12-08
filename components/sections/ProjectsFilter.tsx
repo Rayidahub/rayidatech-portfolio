@@ -11,6 +11,7 @@ import Reveal from '@/components/ui/Reveal';
 import GlassCard from '@/components/ui/GlassCard';
 import { normalizeSlug } from '@/lib/slug';
 import { getProjectCardImage } from '@/lib/project-card-image';
+import { extractUniqueCompanies, getProjectCompany } from '@/lib/project-company';
 
 const FALLBACK_CATEGORIES = [...SERVICE_CATEGORIES];
 
@@ -30,6 +31,15 @@ export default function ProjectsFilter({
 }: ProjectsFilterProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
+  const [selectedCompany, setSelectedCompany] = useState('All');
+
+  const companies = useMemo(
+    () =>
+      extractUniqueCompanies(
+        projects as Array<{ case_study?: Record<string, unknown> | null }>
+      ),
+    [projects]
+  );
 
   const categories = useMemo(() => {
     const fromServices = services.map((s) => s.title);
@@ -50,6 +60,15 @@ export default function ProjectsFilter({
       );
     }
 
+    if (selectedCompany !== 'All') {
+      result = result.filter(
+        (p) =>
+          getProjectCompany(
+            p as { case_study?: Record<string, unknown> | null }
+          ) === selectedCompany
+      );
+    }
+
     const q = query.trim().toLowerCase();
     if (q) {
       result = result.filter(
@@ -57,12 +76,17 @@ export default function ProjectsFilter({
           p.title.toLowerCase().includes(q) ||
           p.description.toLowerCase().includes(q) ||
           p.role?.toLowerCase().includes(q) ||
+          getProjectCompany(
+            p as { case_study?: Record<string, unknown> | null }
+          )
+            .toLowerCase()
+            .includes(q) ||
           p.tags?.some((tag) => tag.toLowerCase().includes(q))
       );
     }
 
     return result;
-  }, [projects, category, query]);
+  }, [projects, category, selectedCompany, query]);
 
   const clearFilters = () => {
     setQuery('');
@@ -94,6 +118,31 @@ export default function ProjectsFilter({
               );
             })}
           </div>
+
+          {companies.length > 0 && (
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide">
+              <span className="text-[11px] font-mono-tight uppercase tracking-wider text-mist-2 shrink-0 mr-1">
+                Company:
+              </span>
+              {['All', ...companies].map((comp) => {
+                const isActive = selectedCompany === comp;
+                return (
+                  <button
+                    key={comp}
+                    type="button"
+                    onClick={() => setSelectedCompany(comp)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-secondary/20 text-secondary border border-secondary/40'
+                        : 'bg-white/5 border border-(--line) text-mist-2 hover:text-paper hover:border-secondary/30'
+                    }`}
+                  >
+                    {comp}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Search Box */}
           <div className="relative w-full md:w-80 shrink-0">

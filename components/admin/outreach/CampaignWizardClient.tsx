@@ -671,17 +671,83 @@ export default function CampaignWizardClient({
               </div>
             </div>
 
-            {/* Email Body */}
-            <div>
-              <label className="block text-xs font-medium text-paper mb-1">
-                Email Body Text / Template *
-              </label>
-              <textarea
-                rows={12}
-                value={body}
-                onChange={(e) => setBody(e.target.value)}
-                className="w-full bg-white/5 border border-(--line) rounded-xl p-4 text-xs sm:text-sm text-paper focus:outline-none focus:border-primary/50 font-sans leading-relaxed"
-              />
+            {/* Email Body + Side-by-Side Live Preview */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+              <div className="flex flex-col">
+                <label className="block text-xs font-medium text-paper mb-1">
+                  Email Body Text / Template *
+                </label>
+                <textarea
+                  rows={14}
+                  value={body}
+                  onChange={(e) => setBody(e.target.value)}
+                  className="w-full flex-1 bg-white/5 border border-(--line) rounded-xl p-4 text-xs sm:text-sm text-paper focus:outline-none focus:border-primary/50 font-sans leading-relaxed"
+                />
+              </div>
+
+              <div className="flex flex-col">
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="text-xs font-medium text-paper flex items-center gap-1.5">
+                    <Eye className="w-3.5 h-3.5 text-primary" />
+                    Live Message Preview
+                  </span>
+                  {selectedContacts.length > 1 && (
+                    <div className="flex items-center gap-1.5 text-[11px] font-mono-tight text-mist-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewContactIdx((i) =>
+                            i > 0 ? i - 1 : selectedContacts.length - 1
+                          )
+                        }
+                        className="px-1.5 py-0.5 rounded border border-(--line) hover:bg-white/5 cursor-pointer"
+                      >
+                        &larr;
+                      </button>
+                      <span>
+                        {previewContactIdx + 1}/{selectedContacts.length}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewContactIdx((i) =>
+                            i < selectedContacts.length - 1 ? i + 1 : 0
+                          )
+                        }
+                        className="px-1.5 py-0.5 rounded border border-(--line) hover:bg-white/5 cursor-pointer"
+                      >
+                        &rarr;
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex-1 rounded-xl border border-(--line) bg-white/[0.03] p-4 space-y-3 overflow-y-auto max-h-[380px]">
+                  <div className="text-[11px] text-mist-2 space-y-1 pb-2.5 border-b border-(--line)">
+                    <div>
+                      <span className="font-mono-tight uppercase">To: </span>
+                      <span className="text-paper font-medium">
+                        {currentPreviewContact.business_name || 'Target Company'}
+                      </span>
+                      {currentPreviewContact.email && (
+                        <span className="ml-1.5 text-mist-2">
+                          &lt;{currentPreviewContact.email}&gt;
+                        </span>
+                      )}
+                    </div>
+                    <div>
+                      <span className="font-mono-tight uppercase">Subject: </span>
+                      <span className="text-paper font-medium">
+                        {renderedSubjectPreview || '(No subject)'}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="text-xs sm:text-sm text-paper whitespace-pre-wrap leading-relaxed font-sans">
+                    {renderedBodyPreview || 'Start typing your message on the left to see the live preview...'}
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="flex items-center justify-between pt-6 border-t border-(--line) mt-6">

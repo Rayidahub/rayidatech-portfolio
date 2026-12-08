@@ -44,6 +44,9 @@ export interface ProjectDetailsCardProps {
   onTitleChange?: (title: string) => void;
   defaultOpen?: boolean;
   isGraphics?: boolean;
+  companyName?: string;
+  onCompanyChange?: (company: string) => void;
+  existingCompanies?: string[];
   isOpen?: boolean;
   onToggle?: () => void;
   className?: string;
@@ -55,6 +58,9 @@ export default function ProjectDetailsCard({
   onTitleChange,
   defaultOpen = false,
   isGraphics = false,
+  companyName = '',
+  onCompanyChange,
+  existingCompanies = [],
   isOpen: controlledIsOpen,
   onToggle: controlledOnToggle,
   className = '',
@@ -213,6 +219,50 @@ export default function ProjectDetailsCard({
                 className="w-full bg-white/5 border border-(--line) rounded-lg px-3 py-2.5 text-sm text-paper placeholder:text-mist-2 focus:outline-none focus:border-primary/50 transition-colors resize-none"
               />
             </div>
+
+            {onCompanyChange && (
+              <div className="sm:col-span-2">
+                <label className="block text-sm text-mist-1 mb-1.5">
+                  Client / Company (Optional)
+                </label>
+                <input
+                  type="text"
+                  list="existing-companies-list"
+                  value={companyName}
+                  onChange={(e) => onCompanyChange(e.target.value)}
+                  placeholder="Select an existing company or type a new one..."
+                  className="w-full bg-white/5 border border-(--line) rounded-lg px-3 py-2.5 text-sm text-paper placeholder:text-mist-2 focus:outline-none focus:border-primary/50 transition-colors"
+                />
+                {existingCompanies.length > 0 && (
+                  <>
+                    <datalist id="existing-companies-list">
+                      {existingCompanies.map((c) => (
+                        <option key={c} value={c} />
+                      ))}
+                    </datalist>
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      <span className="text-[11px] font-mono-tight text-mist-2">
+                        Previously worked with:
+                      </span>
+                      {existingCompanies.map((c) => (
+                        <button
+                          key={c}
+                          type="button"
+                          onClick={() => onCompanyChange(c)}
+                          className={`text-[11px] px-2 py-0.5 rounded-full border transition-colors cursor-pointer ${
+                            companyName === c
+                              ? 'bg-primary/20 text-primary border-primary/40 font-medium'
+                              : 'bg-white/5 text-mist-1 border-(--line) hover:bg-white/10'
+                          }`}
+                        >
+                          {c}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
 
             {!isGraphics && (
             <div className="sm:col-span-2">

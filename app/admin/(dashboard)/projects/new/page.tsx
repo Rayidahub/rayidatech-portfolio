@@ -27,6 +27,8 @@ import {
 import type { CaseStudy, BrandIdentityCaseStudy, ProjectType, ProjectStatus } from '@/types/project'
 import { buildStatusPayload, getProjectStatusBadge } from '@/lib/project-status'
 import { getCoverAspectBadge } from '@/lib/project-card-image'
+import { revalidateProjectPaths } from '@/app/actions/projects'
+import { extractUniqueCompanies } from '@/lib/project-company'
 
 export default function NewProject() {
   const router = useRouter()
@@ -34,6 +36,23 @@ export default function NewProject() {
   const [error, setError] = useState('')
   const [currentStep, setCurrentStep] = useState<ProjectWizardStepId>('classification')
   const [caseStudyOpen, setCaseStudyOpen] = useState(true)
+  const [existingCompanies, setExistingCompanies] = useState<string[]>([])
+
+  useEffect(() => {
+    const supabase = createClient()
+    supabase
+      .from('projects')
+      .select('case_study')
+      .then(({ data }) => {
+        if (data) {
+          setExistingCompanies(
+            extractUniqueCompanies(
+              data as Array<{ case_study?: Record<string, unknown> | null }>
+            )
+          )
+        }
+      })
+  }, [])
   const [form, setForm] = useState({
 
     title: '',
@@ -176,6 +195,7 @@ export default function NewProject() {
       return
     }
 
+    await revalidateProjectPaths(form.slug)
     router.push('/admin/projects')
     router.refresh()
   }
@@ -275,6 +295,21 @@ export default function NewProject() {
             onTitleChange={handleTitleChange}
             defaultOpen={true}
             isGraphics={form.category.toLowerCase().includes('graphic')}
+            companyName={
+              typeof (form.case_study as Record<string, unknown>)?.company_name === 'string'
+                ? ((form.case_study as Record<string, unknown>).company_name as string)
+                : ''
+            }
+            onCompanyChange={(company_name) =>
+              setForm((p) => ({
+                ...p,
+                case_study: {
+                  ...(p.case_study as Record<string, unknown>),
+                  company_name,
+                } as CaseStudy,
+              }))
+            }
+            existingCompanies={existingCompanies}
           />
         )}
 
