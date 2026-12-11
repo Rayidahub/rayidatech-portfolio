@@ -29,6 +29,7 @@ import { inferProjectType } from '@/lib/brand-identity'
 import { isProjectPublished, getProjectStatus, buildStatusPayload } from '@/lib/project-status'
 import type { CaseStudy, BrandIdentityCaseStudy, ProjectType, ProjectStatus } from '@/types/project'
 import { getCoverAspectBadge } from '@/lib/project-card-image'
+import type { ProjectPriceRange } from '@/components/projects/ProjectBudgetSlider'
 import { revalidateProjectPaths } from '@/app/actions/projects'
 import { extractUniqueCompanies } from '@/lib/project-company'
 
@@ -383,6 +384,20 @@ export default function EditProject() {
               }))
             }
             existingCompanies={existingCompanies}
+            priceRange={
+              (form.case_study as Record<string, unknown>)?.price_range as
+                | ProjectPriceRange
+                | undefined
+            }
+            onPriceRangeChange={(price_range) =>
+              setForm((p) => ({
+                ...p,
+                case_study: {
+                  ...(p.case_study as Record<string, unknown>),
+                  price_range,
+                } as CaseStudy,
+              }))
+            }
           />
         )}
 

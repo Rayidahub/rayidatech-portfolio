@@ -9,6 +9,7 @@ import {
   Image as ImageIcon,
 } from 'lucide-react';
 import ImageUploadField from '@/components/admin/ImageUploadField';
+import type { ProjectPriceRange } from '@/components/projects/ProjectBudgetSlider';
 import { getCoverAspectBadge } from '@/lib/project-card-image';
 import {
   getProjectDetailsAriaLabel,
@@ -47,6 +48,8 @@ export interface ProjectDetailsCardProps {
   companyName?: string;
   onCompanyChange?: (company: string) => void;
   existingCompanies?: string[];
+  priceRange?: ProjectPriceRange;
+  onPriceRangeChange?: (range: ProjectPriceRange) => void;
   isOpen?: boolean;
   onToggle?: () => void;
   className?: string;
@@ -61,6 +64,8 @@ export default function ProjectDetailsCard({
   companyName = '',
   onCompanyChange,
   existingCompanies = [],
+  priceRange,
+  onPriceRangeChange,
   isOpen: controlledIsOpen,
   onToggle: controlledOnToggle,
   className = '',
@@ -374,6 +379,88 @@ export default function ProjectDetailsCard({
               />
             </div>
             </>
+            )}
+
+            {onPriceRangeChange && (
+              <div className="sm:col-span-2 rounded-xl border border-(--line) bg-white/[0.02] p-4 space-y-3">
+                <label className="flex items-center gap-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(priceRange?.enabled)}
+                    onChange={(e) =>
+                      onPriceRangeChange({
+                        enabled: e.target.checked,
+                        min: priceRange?.min ?? 250000,
+                        max: priceRange?.max ?? 550000,
+                        currency: priceRange?.currency || '₦',
+                      })
+                    }
+                    className="w-4 h-4 rounded border-(--line) bg-white/5 text-primary focus:ring-primary/30"
+                  />
+                  <span className="text-sm font-medium text-paper">
+                    Enable Interactive Budget Slider on Project Page
+                  </span>
+                </label>
+
+                {priceRange?.enabled && (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                    <div>
+                      <label className="block text-[11px] font-mono-tight text-mist-2 mb-1">
+                        Currency
+                      </label>
+                      <select
+                        value={priceRange.currency || '₦'}
+                        onChange={(e) =>
+                          onPriceRangeChange({
+                            ...priceRange,
+                            currency: e.target.value,
+                          })
+                        }
+                        className="w-full bg-white/5 border border-(--line) rounded-lg px-3 py-2 text-sm text-paper focus:outline-none focus:border-primary/50"
+                      >
+                        <option value="₦">₦ (NGN)</option>
+                        <option value="$">$ (USD)</option>
+                        <option value="£">£ (GBP)</option>
+                        <option value="€">€ (EUR)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-mono-tight text-mist-2 mb-1">
+                        Min Price
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={priceRange.min ?? 250000}
+                        onChange={(e) =>
+                          onPriceRangeChange({
+                            ...priceRange,
+                            min: Number(e.target.value) || 0,
+                          })
+                        }
+                        className="w-full bg-white/5 border border-(--line) rounded-lg px-3 py-2 text-sm text-paper focus:outline-none focus:border-primary/50"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-mono-tight text-mist-2 mb-1">
+                        Max Price
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={priceRange.max ?? 550000}
+                        onChange={(e) =>
+                          onPriceRangeChange({
+                            ...priceRange,
+                            max: Number(e.target.value) || 0,
+                          })
+                        }
+                        className="w-full bg-white/5 border border-(--line) rounded-lg px-3 py-2 text-sm text-paper focus:outline-none focus:border-primary/50"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
             )}
 
             <div className="sm:col-span-2">

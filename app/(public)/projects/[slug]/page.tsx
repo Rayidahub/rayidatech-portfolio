@@ -37,6 +37,7 @@ import StatusPill from '@/components/ui/StatusPill';
 import CaseStudyImageViewer from '@/components/projects/CaseStudyImageViewer';
 import ColorSwatch from '@/components/projects/ColorSwatch';
 import BrandIdentityCaseStudyPage from '@/components/projects/BrandIdentityCaseStudyPage';
+import ProjectBudgetSlider, { type ProjectPriceRange } from '@/components/projects/ProjectBudgetSlider';
 import { inferProjectType } from '@/lib/brand-identity';
 import { isProjectPublished } from '@/lib/project-status';
 import { SERVICE_CATEGORIES } from '@/lib/data/services';
@@ -1700,6 +1701,21 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             )
           ) : (
             <SimpleProjectPage project={project} />
+          )}
+
+          {/* Interactive Budget & Lead-Gen Slider (when enabled in admin) */}
+          {Boolean(
+            (project.case_study as Record<string, unknown> | undefined)?.price_range
+          ) && (
+            <div className="mt-14">
+              <ProjectBudgetSlider
+                projectTitle={project.title}
+                priceRange={
+                  (project.case_study as Record<string, unknown>)
+                    .price_range as ProjectPriceRange
+                }
+              />
+            </div>
           )}
 
           {/* Bottom Back Nav */}
