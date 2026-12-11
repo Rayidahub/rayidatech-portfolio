@@ -31,7 +31,21 @@ export default function ProjectsFilter({
 }: ProjectsFilterProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
+  const [selectedType, setSelectedType] = useState('All');
   const [selectedCompany, setSelectedCompany] = useState('All');
+
+  const projectTypes = useMemo(() => {
+    const set = new Set<string>();
+    for (const p of projects) {
+      const pt =
+        p.project_type ||
+        (typeof (p.case_study as Record<string, unknown> | undefined)?.project_type === 'string'
+          ? ((p.case_study as Record<string, unknown>).project_type as string)
+          : '');
+      if (pt.trim()) set.add(pt.trim());
+    }
+    return Array.from(set).sort((a, b) => a.localeCompare(b));
+  }, [projects]);
 
   const companies = useMemo(
     () =>
@@ -53,11 +67,43 @@ export default function ProjectsFilter({
     if (category === 'Featured') {
       result = result.filter((p) => p.featured);
     } else if (category !== 'All') {
-      result = result.filter((p) =>
-        p.tags?.some(
-          (tag) => tag.toLowerCase() === category.toLowerCase()
-        )
-      );
+      const catLower = category.toLowerCase();
+      const aliases =
+        catLower === 'website design' || catLower === 'web development'
+          ? ['website design', 'web development']
+          : [catLower];
+
+      result = result.filter((p) => {
+        const pCat = (
+          typeof (p.case_study as Record<string, unknown> | undefined)?.category === 'string'
+            ? ((p.case_study as Record<string, unknown>).category as string)
+            : ''
+        ).toLowerCase();
+        const pType = (
+          p.project_type ||
+          (typeof (p.case_study as Record<string, unknown> | undefined)?.project_type === 'string'
+            ? ((p.case_study as Record<string, unknown>).project_type as string)
+            : '')
+        ).toLowerCase();
+        return (
+          aliases.includes(pCat) ||
+          aliases.includes(pType) ||
+          Boolean(p.tags?.some((tag) => aliases.includes(tag.toLowerCase())))
+        );
+      });
+    }
+
+    if (selectedType !== 'All') {
+      const typeLower = selectedType.toLowerCase();
+      result = result.filter((p) => {
+        const pType = (
+          p.project_type ||
+          (typeof (p.case_study as Record<string, unknown> | undefined)?.project_type === 'string'
+            ? ((p.case_study as Record<string, unknown>).project_type as string)
+            : '')
+        ).toLowerCase();
+        return pType === typeLower;
+      });
     }
 
     if (selectedCompany !== 'All') {
@@ -86,7 +132,7 @@ export default function ProjectsFilter({
     }
 
     return result;
-  }, [projects, category, selectedCompany, query]);
+  }, [projects, category, selectedType, selectedCompany, query]);
 
   const clearFilters = () => {
     setQuery('');
@@ -118,6 +164,31 @@ export default function ProjectsFilter({
               );
             })}
           </div>
+
+          {projectTypes.length > 0 && (
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide">
+              <span className="text-[11px] font-mono-tight uppercase tracking-wider text-mist-2 shrink-0 mr-1">
+                Type:
+              </span>
+              {['All', ...projectTypes].map((pt) => {
+                const isActive = selectedType === pt;
+                return (
+                  <button
+                    key={pt}
+                    type="button"
+                    onClick={() => setSelectedType(pt)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-primary/20 text-primary border border-primary/40'
+                        : 'bg-white/5 border border-(--line) text-mist-2 hover:text-paper hover:border-primary/30'
+                    }`}
+                  >
+                    {pt}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {companies.length > 0 && (
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide">
