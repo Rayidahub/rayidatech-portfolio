@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, Briefcase, Award, ShieldCheck, ChevronLeft, ChevronRight, Play, Pause } from 'lucide-react';
 import StatusPill from '@/components/ui/StatusPill';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -100,15 +101,14 @@ export default function Hero({ slides, settings }: HeroProps) {
             }`}
             style={blurAmount > 0 ? { filter: `blur(${blurAmount}px)` } : undefined}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             {slide.image ? (
-              <img
+              <Image
                 src={slide.image}
                 alt={slide.label}
-                fetchPriority="high"
-                loading="eager"
-                decoding="sync"
-                className="w-full h-full object-cover object-center md:object-[center_right]"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-center md:object-[center_right]"
               />
             ) : null}
           </motion.div>
