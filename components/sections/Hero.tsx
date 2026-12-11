@@ -105,6 +105,9 @@ export default function Hero({ slides, settings }: HeroProps) {
               <img
                 src={slide.image}
                 alt={slide.label}
+                fetchPriority="high"
+                loading="eager"
+                decoding="sync"
                 className="w-full h-full object-cover object-center md:object-[center_right]"
               />
             ) : null}
