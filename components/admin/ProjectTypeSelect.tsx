@@ -10,6 +10,10 @@ import {
   Layers,
 } from 'lucide-react';
 import { PROJECT_TYPES, type ProjectType } from '@/types/project';
+import {
+  getProjectTypeOverrides,
+  type ProjectTypeOverrides,
+} from '@/lib/project-type-config';
 
 interface ProjectTypeSelectProps {
   value: ProjectType;
