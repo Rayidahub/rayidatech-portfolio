@@ -23,10 +23,11 @@ export default function ProjectBudgetSlider({
   const min = Number(priceRange.min) || 0;
   const max = Number(priceRange.max) || 0;
   const currency = priceRange.currency || '₦';
-  const step = Math.max(1000, Math.round((max - min) / 20 / 1000) * 1000 || 5000);
+  const range = Math.max(1, max - min);
+  const step = range <= 1000 ? 1 : range <= 20000 ? 100 : 1000;
 
   const [selected, setSelected] = useState<number>(
-    Math.round((min + max) / 2 / step) * step || min
+    Math.round((min + max) / 2)
   );
 
   if (!priceRange.enabled || max <= min) return null;
