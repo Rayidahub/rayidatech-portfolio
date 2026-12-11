@@ -38,6 +38,8 @@ import CaseStudyImageViewer from '@/components/projects/CaseStudyImageViewer';
 import ColorSwatch from '@/components/projects/ColorSwatch';
 import BrandIdentityCaseStudyPage from '@/components/projects/BrandIdentityCaseStudyPage';
 import ProjectBudgetSlider, { type ProjectPriceRange } from '@/components/projects/ProjectBudgetSlider';
+import ProjectNaturalGallery from '@/components/projects/ProjectNaturalGallery';
+import type { GraphicsShotItem } from '@/components/admin/GraphicsGalleryFields';
 import { inferProjectType } from '@/lib/brand-identity';
 import { isProjectPublished } from '@/lib/project-status';
 import { SERVICE_CATEGORIES } from '@/lib/data/services';
@@ -1701,6 +1703,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             )
           ) : (
             <SimpleProjectPage project={project} />
+          )}
+
+          {/* Natural-Aspect Graphics Gallery (when graphics_gallery has images) */}
+          {Array.isArray(
+            (project.case_study as Record<string, unknown> | undefined)?.graphics_gallery
+          ) && (
+            <ProjectNaturalGallery
+              shots={
+                (project.case_study as Record<string, unknown>)
+                  .graphics_gallery as GraphicsShotItem[]
+              }
+            />
           )}
 
           {/* Interactive Budget & Lead-Gen Slider (when enabled in admin) */}

@@ -1,6 +1,7 @@
 'use client';
 
-import { Plus, Trash2, Image as ImageIcon } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { Plus, Trash2, Image as ImageIcon, UploadCloud, Loader2 } from 'lucide-react';
 import ImageUploadField from '@/components/admin/ImageUploadField';
 
 export interface GraphicsShotItem {
@@ -29,6 +30,42 @@ export default function GraphicsGalleryFields({
   const shots: GraphicsShotItem[] = Array.isArray(value?.graphics_gallery)
     ? (value.graphics_gallery as GraphicsShotItem[])
     : [];
+
+  const [uploadingBulk, setUploadingBulk] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleBulkFiles = async (files: FileList | File[]) => {
+    const imageFiles = Array.from(files).filter((f) => f.type.startsWith('image/'));
+    if (imageFiles.length === 0) return;
+
+    setUploadingBulk(true);
+    try {
+      const uploadedShots: GraphicsShotItem[] = [];
+      for (const file of imageFiles) {
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('folder', 'projects');
+        const res = await fetch('/api/upload', { method: 'POST', body: fd });
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.url) {
+            uploadedShots.push({
+              id: `shot-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+              stage: 'Final Shot',
+              caption: '',
+              image: data.url,
+            });
+          }
+        }
+      }
+      if (uploadedShots.length > 0) {
+        updateShots([...shots, ...uploadedShots]);
+      }
+    } finally {
+      setUploadingBulk(false);
+    }
+  };
 
   const updateShots = (nextShots: GraphicsShotItem[]) => {
     onChange({
@@ -84,6 +121,56 @@ export default function GraphicsGalleryFields({
           <Plus className="w-3.5 h-3.5" />
           Add Shot
         </button>
+      </div>
+
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setIsDragging(true);
+        }}
+        onDragLeave={() => setIsDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setIsDragging(false);
+          if (e.dataTransfer.files?.length) {
+            handleBulkFiles(e.dataTransfer.files);
+          }
+        }}
+        onClick={() => fileInputRef.current?.click()}
+        className={`rounded-xl border-2 border-dashed p-6 text-center transition-colors cursor-pointer ${
+          isDragging
+            ? 'border-primary bg-primary/10'
+            : 'border-(--line) bg-white/[0.02] hover:border-primary/40 hover:bg-white/[0.04]'
+        }`}
+      >
+        <input
+          ref={fileInputRef}
+          type="file"
+          multiple
+          accept="image/*"
+          className="hidden"
+          onChange={(e) => {
+            if (e.target.files?.length) {
+              handleBulkFiles(e.target.files);
+              e.target.value = '';
+            }
+          }}
+        />
+        <div className="flex flex-col items-center gap-2">
+          {uploadingBulk ? (
+            <Loader2 className="w-6 h-6 text-primary animate-spin" />
+          ) : (
+            <UploadCloud className="w-6 h-6 text-primary" />
+          )}
+          <p className="text-xs font-medium text-paper">
+            {uploadingBulk
+              ? 'Uploading images...'
+              : 'Drag & drop multiple images here, or click to bulk upload'}
+          </p>
+          <p className="text-[11px] text-mist-2">
+            No title or description required — pictures are added straight to the gallery.
+          </p>
+        </div>
       </div>
 
       {shots.length === 0 ? (
