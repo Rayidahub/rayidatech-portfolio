@@ -22,7 +22,7 @@ import {
   type CarePlan,
 } from '@/lib/data/pricing-packages';
 
-const WHATSAPP_PHONE = '2348123456789'; // Rayida Tech official business line
+const WHATSAPP_PHONE = '2347014478376'; // Rayida Tech official business line
 
 function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;

@@ -143,7 +143,7 @@ export function generateMilestoneInvoice(
     `Hello Raymond, I have processed the bank transfer of ${formattedAmount} for Invoice ${invoiceNumber} (${clientName}). Here is our proof of payment receipt.`
   );
 
-  const whatsappConfirmationUrl = `https://wa.me/2348100000000?text=${whatsappMessage}`;
+  const whatsappConfirmationUrl = `https://wa.me/2347014478376?text=${whatsappMessage}`;
 
   return {
     id: `${slug}-${milestoneType}`,

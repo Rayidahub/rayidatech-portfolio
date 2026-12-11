@@ -28,7 +28,7 @@ import GlassCard from '@/components/ui/GlassCard';
 import Reveal from '@/components/ui/Reveal';
 import Container from '@/components/ui/Container';
 
-const CRESTFIELD_WHATSAPP = '2348123456789';
+const CRESTFIELD_WHATSAPP = '2347014478376';
 
 function getCrestfieldWhatsAppUrl(text: string) {
   return `https://wa.me/${CRESTFIELD_WHATSAPP}?text=${encodeURIComponent(text)}`;
