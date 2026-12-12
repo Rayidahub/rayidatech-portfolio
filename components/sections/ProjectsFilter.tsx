@@ -127,83 +127,19 @@ export default function ProjectsFilter({
   };
 
   return (
-    <div className="space-y-8">
-      {/* ── Search & Filter Controls Bar ── */}
+    <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 items-start">
+      {/* ── Left-Hand Filter Sidebar ── */}
       <Reveal>
-        <div className="glass rounded-2xl p-4 md:p-5 border border-(--line) flex flex-col gap-3 shadow-xl">
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 w-full">
-            {categories.map((cat) => {
-              const isActive = category === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setCategory(cat)}
-                  className={`px-4 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? 'bg-primary text-white shadow-md shadow-primary/25 border border-primary scale-[1.02]'
-                      : 'glass border border-(--line) text-mist-1 hover:text-paper hover:border-primary/40'
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-
-          {companies.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-(--line)/50 w-full">
-              <span className="text-[11px] font-mono-tight uppercase tracking-wider text-mist-2 shrink-0 mr-1">
-                Company:
-              </span>
-              {['All', ...companies].map((comp) => {
-                const isActive = selectedCompany === comp;
-                return (
-                  <button
-                    key={comp}
-                    type="button"
-                    onClick={() => setSelectedCompany(comp)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-secondary/20 text-secondary border border-secondary/40'
-                        : 'bg-white/5 border border-(--line) text-mist-2 hover:text-paper hover:border-secondary/30'
-                    }`}
-                  >
-                    {comp}
-                  </button>
-                );
-              })}
-
-              <Link
-                href="/gallery"
-                className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary/15 hover:bg-primary/25 text-primary border border-primary/30 text-xs font-medium transition-colors"
-              >
-                <Images className="w-3.5 h-3.5" />
-                Gallery
-              </Link>
-            </div>
-          )}
-
-          {companies.length === 0 && (
-            <Link
-              href="/gallery"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary/15 hover:bg-primary/25 text-primary border border-primary/30 text-xs font-medium transition-colors shrink-0"
-            >
-              <Images className="w-3.5 h-3.5" />
-              Gallery
-            </Link>
-          )}
-
-          {/* Search Box */}
-          <div className="relative w-full md:w-80 shrink-0">
+        <aside className="glass rounded-2xl p-4 sm:p-5 border border-(--line) flex flex-col gap-5 shadow-xl lg:sticky lg:top-24">
+          {/* Search Input */}
+          <div className="relative w-full">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-mist-2 pointer-events-none" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search projects, roles, tags..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-ink/60 border border-(--line) text-sm text-paper placeholder:text-mist-2 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+              placeholder="Search projects..."
+              className="w-full pl-10 pr-9 py-2 rounded-xl bg-ink/60 border border-(--line) text-xs text-paper placeholder:text-mist-2 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
             />
             {query && (
               <button
@@ -216,8 +152,76 @@ export default function ProjectsFilter({
               </button>
             )}
           </div>
-        </div>
+
+          {/* Category Filter Pills (Left Column) */}
+          <div className="space-y-2">
+            <span className="text-[11px] font-mono-tight uppercase tracking-wider text-mist-2 block">
+              Category
+            </span>
+            <div className="flex flex-wrap lg:flex-col gap-1.5">
+              {categories.map((cat) => {
+                const isActive = category === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategory(cat)}
+                    className={`px-3 py-2 rounded-xl text-xs font-medium text-left transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-primary text-white shadow-md shadow-primary/25 border border-primary'
+                        : 'bg-white/[0.03] border border-(--line) text-mist-1 hover:text-paper hover:border-primary/40'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Company Filter */}
+          {companies.length > 0 && (
+            <div className="space-y-2 pt-3 border-t border-(--line)/50">
+              <span className="text-[11px] font-mono-tight uppercase tracking-wider text-mist-2 block">
+                Company
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {['All', ...companies].map((comp) => {
+                  const isActive = selectedCompany === comp;
+                  return (
+                    <button
+                      key={comp}
+                      type="button"
+                      onClick={() => setSelectedCompany(comp)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-secondary/20 text-secondary border border-secondary/40'
+                          : 'bg-white/5 border border-(--line) text-mist-2 hover:text-paper hover:border-secondary/30'
+                      }`}
+                    >
+                      {comp}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Dedicated Gallery Link */}
+          <div className="pt-3 border-t border-(--line)/50">
+            <Link
+              href="/gallery"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary/15 hover:bg-primary/25 text-primary border border-primary/30 text-xs font-medium transition-colors"
+            >
+              <Images className="w-4 h-4" />
+              Open Visual Gallery
+            </Link>
+          </div>
+        </aside>
       </Reveal>
+
+      {/* ── Right-Hand Projects Grid ── */}
+      <div className="space-y-6 min-w-0">
 
       {/* ── Meta Results Row ── */}
       <div className="flex items-center justify-between px-1">
@@ -333,6 +337,7 @@ export default function ProjectsFilter({
           })}
         </div>
       )}
+      </div>
     </div>
   );
 }
