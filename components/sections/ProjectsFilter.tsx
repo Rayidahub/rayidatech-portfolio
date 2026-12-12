@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Search, Briefcase, Calendar, Sparkles, Tag, X, FolderSearch, ArrowRight } from 'lucide-react';
+import { Search, Briefcase, Calendar, Sparkles, Tag, X, FolderSearch, ArrowRight, Images } from 'lucide-react';
 import type { Project } from '@/types/project';
 import type { Service } from '@/types/service';
 import { SERVICE_CATEGORIES } from '@/lib/data/services';
@@ -153,7 +153,7 @@ export default function ProjectsFilter({
           </div>
 
           {companies.length > 0 && (
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide">
+            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-(--line)/50 w-full">
               <span className="text-[11px] font-mono-tight uppercase tracking-wider text-mist-2 shrink-0 mr-1">
                 Company:
               </span>
@@ -174,7 +174,25 @@ export default function ProjectsFilter({
                   </button>
                 );
               })}
+
+              <Link
+                href="/gallery"
+                className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary/15 hover:bg-primary/25 text-primary border border-primary/30 text-xs font-medium transition-colors"
+              >
+                <Images className="w-3.5 h-3.5" />
+                Gallery
+              </Link>
             </div>
+          )}
+
+          {companies.length === 0 && (
+            <Link
+              href="/gallery"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary/15 hover:bg-primary/25 text-primary border border-primary/30 text-xs font-medium transition-colors shrink-0"
+            >
+              <Images className="w-3.5 h-3.5" />
+              Gallery
+            </Link>
           )}
 
           {/* Search Box */}
