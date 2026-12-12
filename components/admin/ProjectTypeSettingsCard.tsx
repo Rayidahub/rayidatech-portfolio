@@ -1,21 +1,26 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { SlidersHorizontal, Check, RotateCcw } from 'lucide-react';
+import { SlidersHorizontal, Check, RotateCcw, Plus, Trash2 } from 'lucide-react';
 import { PROJECT_TYPES, type ProjectType } from '@/types/project';
 import {
   DEFAULT_PROJECT_TYPE_META,
   getProjectTypeOverrides,
   saveProjectTypeOverrides,
+  getCustomProjectTypes,
+  saveCustomProjectTypes,
   type ProjectTypeOverrides,
+  type CustomProjectTypeItem,
 } from '@/lib/project-type-config';
 
 export default function ProjectTypeSettingsCard() {
   const [overrides, setOverrides] = useState<ProjectTypeOverrides>({});
+  const [customTypes, setCustomTypes] = useState<CustomProjectTypeItem[]>([]);
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     setOverrides(getProjectTypeOverrides());
+    setCustomTypes(getCustomProjectTypes());
   }, []);
 
   const updateField = (
@@ -37,15 +42,35 @@ export default function ProjectTypeSettingsCard() {
 
   const handleSave = () => {
     saveProjectTypeOverrides(overrides);
+    saveCustomProjectTypes(customTypes);
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
   };
 
   const handleReset = () => {
     setOverrides({});
+    setCustomTypes([]);
     saveProjectTypeOverrides({});
+    saveCustomProjectTypes([]);
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
+  };
+
+  const handleAddCustomType = () => {
+    setCustomTypes((prev) => [
+      ...prev,
+      {
+        id: `custom-${Date.now()}`,
+        label: 'New Project Type',
+        description: 'Custom project workflow & deliverables',
+      },
+    ]);
+    setSaved(false);
+  };
+
+  const handleDeleteCustomType = (id: string) => {
+    setCustomTypes((prev) => prev.filter((item) => item.id !== id));
+    setSaved(false);
   };
 
   return (
@@ -62,6 +87,14 @@ export default function ProjectTypeSettingsCard() {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleAddCustomType}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#3b5bfa]/30 bg-[#3b5bfa]/10 text-[#3b5bfa] hover:bg-[#3b5bfa]/20 text-xs font-medium cursor-pointer"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            Add Type
+          </button>
           <button
             type="button"
             onClick={handleReset}
@@ -122,6 +155,63 @@ export default function ProjectTypeSettingsCard() {
             </div>
           );
         })}
+
+        {customTypes.map((item) => (
+          <div
+            key={item.id}
+            className="rounded-xl border border-[#3b5bfa]/30 p-4 space-y-2.5 bg-[#3b5bfa]/[0.03]"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-mono-tight uppercase text-[#3b5bfa]">
+                Custom Type
+              </span>
+              <button
+                type="button"
+                onClick={() => handleDeleteCustomType(item.id)}
+                className="inline-flex items-center gap-1 text-xs text-red-500 hover:text-red-400 cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                Delete
+              </button>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-700 mb-1">
+                Display Label
+              </label>
+              <input
+                type="text"
+                value={item.label}
+                onChange={(e) => {
+                  setCustomTypes((prev) =>
+                    prev.map((t) =>
+                      t.id === item.id ? { ...t, label: e.target.value } : t
+                    )
+                  );
+                  setSaved(false);
+                }}
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#3b5bfa]/30"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-700 mb-1">
+                Description
+              </label>
+              <input
+                type="text"
+                value={item.description}
+                onChange={(e) => {
+                  setCustomTypes((prev) =>
+                    prev.map((t) =>
+                      t.id === item.id ? { ...t, description: e.target.value } : t
+                    )
+                  );
+                  setSaved(false);
+                }}
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#3b5bfa]/30"
+              />
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
