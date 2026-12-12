@@ -130,9 +130,9 @@ export default function ProjectsFilter({
     <div className="space-y-8">
       {/* ── Search & Filter Controls Bar ── */}
       <Reveal>
-        <div className="glass rounded-2xl p-4 md:p-5 border border-(--line) space-y-4 md:space-y-0 md:flex md:items-center md:justify-between md:gap-6 shadow-xl">
-          {/* Category Filter Pills (Scrollable) */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none no-scrollbar w-full md:w-auto">
+        <div className="glass rounded-2xl p-4 md:p-5 border border-(--line) flex flex-col gap-3 shadow-xl">
+          {/* Category Filter Pills */}
+          <div className="flex flex-wrap items-center gap-2 w-full">
             {categories.map((cat) => {
               const isActive = category === cat;
               return (

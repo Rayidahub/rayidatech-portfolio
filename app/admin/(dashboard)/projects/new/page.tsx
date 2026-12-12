@@ -289,45 +289,57 @@ export default function NewProject() {
 
         {/* Step 2: General Project Details & Media */}
         {currentStep === 'details' && (
-          <ProjectDetailsCard
-            form={form}
-            onChange={(field, val) => setForm((p) => ({ ...p, [field]: val }))}
-            onTitleChange={handleTitleChange}
-            defaultOpen={true}
-            isGraphics={
-              form.category.toLowerCase().includes('graphic') ||
-              form.category.toLowerCase().includes('gallery')
-            }
-            companyName={
-              typeof (form.case_study as Record<string, unknown>)?.company_name === 'string'
-                ? ((form.case_study as Record<string, unknown>).company_name as string)
-                : ''
-            }
-            onCompanyChange={(company_name) =>
-              setForm((p) => ({
-                ...p,
-                case_study: {
-                  ...(p.case_study as Record<string, unknown>),
-                  company_name,
-                } as CaseStudy,
-              }))
-            }
-            existingCompanies={existingCompanies}
-            priceRange={
-              (form.case_study as Record<string, unknown>)?.price_range as
-                | ProjectPriceRange
-                | undefined
-            }
-            onPriceRangeChange={(price_range) =>
-              setForm((p) => ({
-                ...p,
-                case_study: {
-                  ...(p.case_study as Record<string, unknown>),
-                  price_range,
-                } as CaseStudy,
-              }))
-            }
-          />
+          <div className="space-y-6">
+            <ProjectDetailsCard
+              form={form}
+              onChange={(field, val) => setForm((p) => ({ ...p, [field]: val }))}
+              onTitleChange={handleTitleChange}
+              defaultOpen={true}
+              isGraphics={
+                form.category.toLowerCase().includes('graphic') ||
+                form.category.toLowerCase().includes('gallery')
+              }
+              companyName={
+                typeof (form.case_study as Record<string, unknown>)?.company_name === 'string'
+                  ? ((form.case_study as Record<string, unknown>).company_name as string)
+                  : ''
+              }
+              onCompanyChange={(company_name) =>
+                setForm((p) => ({
+                  ...p,
+                  case_study: {
+                    ...(p.case_study as Record<string, unknown>),
+                    company_name,
+                  } as CaseStudy,
+                }))
+              }
+              existingCompanies={existingCompanies}
+              priceRange={
+                (form.case_study as Record<string, unknown>)?.price_range as
+                  | ProjectPriceRange
+                  | undefined
+              }
+              onPriceRangeChange={(price_range) =>
+                setForm((p) => ({
+                  ...p,
+                  case_study: {
+                    ...(p.case_study as Record<string, unknown>),
+                    price_range,
+                  } as CaseStudy,
+                }))
+              }
+            />
+            {form.category.toLowerCase().includes('gallery') && (
+              <div className="rounded-xl border border-(--line) bg-white/[0.02] p-5">
+                <GraphicsGalleryFields
+                  value={form.case_study as Record<string, unknown>}
+                  onChange={(case_study) =>
+                    setForm((p) => ({ ...p, case_study: case_study as CaseStudy }))
+                  }
+                />
+              </div>
+            )}
+          </div>
         )}
 
         {/* Step 3: Dynamic Case Study Section */}
@@ -418,10 +430,24 @@ export default function NewProject() {
           saving={saving}
           mode="new"
           onBack={() => {
+            if (
+              currentStep === 'preview' &&
+              form.category.toLowerCase().includes('gallery')
+            ) {
+              setCurrentStep('details')
+              return
+            }
             const prev = getPrevStep(currentStep)
             if (prev) setCurrentStep(prev)
           }}
           onNext={() => {
+            if (
+              currentStep === 'details' &&
+              form.category.toLowerCase().includes('gallery')
+            ) {
+              setCurrentStep('preview')
+              return
+            }
             const next = getNextStep(currentStep)
             if (next) setCurrentStep(next)
           }}
