@@ -122,6 +122,34 @@ export interface CategoryCaseStudyConfig {
 }
 
 export const CATEGORY_CASE_STUDY_CONFIGS: Record<ServiceCategory, CategoryCaseStudyConfig> = {
+  Gallery: {
+    category: 'Gallery',
+    displayName: 'Gallery',
+    iconName: 'PenTool',
+    themeColor: 'secondary',
+    tagline: 'Bulk Visual Graphics & Creative Showcase',
+    description: 'Bulk upload visual graphics displayed in their natural proportions on the dedicated /gallery page.',
+    fields: {
+      overview: { sectionTitle: 'Overview', clientLabel: 'Client', durationLabel: 'Duration', roleLabel: 'Role', summaryLabel: 'Summary', summaryPlaceholder: '' },
+      problem: { sectionTitle: 'Problem', problemLabel: 'Problem', problemPlaceholder: '', painPointsLabel: 'Pain Points', painPointsPlaceholder: '' },
+      goals: { sectionTitle: 'Goals', goalsLabel: 'Goals', goalsPlaceholder: '' },
+      research: { sectionTitle: 'Research', researchLabel: 'Research', researchPlaceholder: '' },
+      architecture: { sectionTitle: 'Architecture', architectureLabel: 'Architecture', architecturePlaceholder: '' },
+      process: { sectionTitle: 'Process', processLabel: 'Process', processPlaceholder: '' },
+      features: { sectionTitle: 'Features', featuresLabel: 'Features', featuresPlaceholder: '' },
+      metrics: { sectionTitle: 'Metrics', metricsLabel: 'Metrics', metricsPlaceholder: '' },
+      deliverables: { sectionTitle: 'Deliverables', deliverablesLabel: 'Deliverables', deliverablesPlaceholder: '' },
+      reflection: { sectionTitle: 'Reflection', reflectionLabel: 'Reflection', reflectionPlaceholder: '' },
+    },
+    publicView: {
+      problemHeading: 'Overview',
+      processHeading: 'Process',
+      solutionHeading: 'Gallery',
+      impactHeading: 'Impact',
+      ctaHeading: 'Need custom visuals?',
+      ctaText: 'Let us design something memorable for your brand.',
+    },
+  },
   'Business Digital Upgrade': {
     category: 'Business Digital Upgrade',
     displayName: 'Business Digital Upgrade',

@@ -31,6 +31,7 @@ const CATEGORY_ICONS: Record<ServiceCategory, React.ComponentType<{ className?: 
   'Product Design': Package,
   'Brand Identity': Sparkles,
   'Graphic Design': PenTool,
+  Gallery: PenTool,
   'Website Design': Globe,
   'Tech Education': GraduationCap,
   'Social Media Management': Share2,
