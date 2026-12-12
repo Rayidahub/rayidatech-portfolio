@@ -44,7 +44,14 @@ export default async function GalleryPage() {
       const cat = typeof cs?.category === 'string' ? cs.category.toLowerCase() : '';
       const isGraphics =
         cat.includes('graphic') ||
-        Boolean(project.tags?.some((t) => t.toLowerCase().includes('graphic')));
+        cat.includes('gallery') ||
+        Boolean(
+          project.tags?.some(
+            (t) =>
+              t.toLowerCase().includes('graphic') ||
+              t.toLowerCase().includes('gallery')
+          )
+        );
       const img = project.card_image || project.cover_image;
       if (isGraphics && img) {
         allShots.push({

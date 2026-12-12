@@ -294,7 +294,10 @@ export default function NewProject() {
             onChange={(field, val) => setForm((p) => ({ ...p, [field]: val }))}
             onTitleChange={handleTitleChange}
             defaultOpen={true}
-            isGraphics={form.category.toLowerCase().includes('graphic')}
+            isGraphics={
+              form.category.toLowerCase().includes('graphic') ||
+              form.category.toLowerCase().includes('gallery')
+            }
             companyName={
               typeof (form.case_study as Record<string, unknown>)?.company_name === 'string'
                 ? ((form.case_study as Record<string, unknown>).company_name as string)
@@ -381,7 +384,8 @@ export default function NewProject() {
 
           {caseStudyOpen && (
             <div className="p-4 sm:p-6 border-t border-(--line) space-y-6 animate-fade-in">
-              {form.category.toLowerCase().includes('graphic') ? (
+              {form.category.toLowerCase().includes('graphic') ||
+              form.category.toLowerCase().includes('gallery') ? (
                 <GraphicsGalleryFields
                   value={form.case_study as Record<string, unknown>}
                   onChange={(case_study) =>

@@ -6,6 +6,7 @@ export const SERVICE_CATEGORIES = [
   'Product Design',
   'Brand Identity',
   'Graphic Design',
+  'Gallery',
   'Website Design',
   'Tech Education',
   'Social Media Management',
