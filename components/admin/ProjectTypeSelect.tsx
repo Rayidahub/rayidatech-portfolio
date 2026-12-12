@@ -62,7 +62,12 @@ export default function ProjectTypeSelect({
   className = '',
 }: ProjectTypeSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [overrides, setOverrides] = useState<ProjectTypeOverrides>({});
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setOverrides(getProjectTypeOverrides());
+  }, []);
 
   // Close when clicking outside
   useEffect(() => {
