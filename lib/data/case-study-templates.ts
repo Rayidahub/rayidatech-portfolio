@@ -121,34 +121,45 @@ export interface CategoryCaseStudyConfig {
   };
 }
 
+const GRAPHIC_DESIGN_CONFIG: CategoryCaseStudyConfig = {
+  category: 'Graphic Design',
+  displayName: 'Graphic Design',
+  iconName: 'PenTool',
+  themeColor: 'secondary',
+  tagline: 'High-Impact Visual Storytelling',
+  description: 'Bulk upload visual graphics displayed in their natural proportions.',
+  fields: {
+    overview: { sectionTitle: 'Overview', clientLabel: 'Client', clientPlaceholder: 'Client name', objectiveLabel: 'Objective', objectivePlaceholder: 'Campaign goal', targetAudienceLabel: 'Audience', targetAudiencePlaceholder: 'Target audience', overviewImageLabel: 'Cover', overviewImageDesc: 'Main visual' },
+    problem: { sectionTitle: 'Problem', problemLabel: 'Problem', problemPlaceholder: 'Challenge', userGoalsLabel: 'User Goals', userGoalsPlaceholder: 'User goals', businessGoalsLabel: 'Business Goals', businessGoalsPlaceholder: 'Business goals', problemImageLabel: 'Reference', problemImageDesc: 'Reference image' },
+    research: { sectionTitle: 'Research', researchLabel: 'Research', researchPlaceholder: 'Visual direction', researchImageLabel: 'Moodboard', researchImageDesc: 'Moodboard' },
+    architecture: { sectionTitle: 'Architecture', architectureLabel: 'Layout', architecturePlaceholder: 'Grid & composition', architectureImageLabel: 'Sketch', architectureImageDesc: 'Wireframe / sketch' },
+    process: { sectionTitle: 'Process', processLabel: 'Process', processPlaceholder: 'Design iterations', processImageLabel: 'WIP', processImageDesc: 'Work in progress' },
+    features: { sectionTitle: 'Deliverables', featuresLabel: 'Deliverables', featuresPlaceholder: 'Final assets', featuresImageLabel: 'Final', featuresImageDesc: 'Final shot' },
+    metrics: { sectionTitle: 'Impact', metricsLabel: 'Results', metricsPlaceholder: 'Engagement' },
+    reflection: { sectionTitle: 'Reflection', reflectionLabel: 'Notes', reflectionPlaceholder: 'Key takeaways', reflectionImageLabel: 'Showcase', reflectionImageDesc: 'Showcase' },
+  } as unknown as CategoryCaseStudyConfig['fields'],
+  publicView: {
+    sections: {
+      overview: { title: 'Overview', subtitle: 'Project brief' },
+      problem: { title: 'Challenge', subtitle: 'Creative direction' },
+      research: { title: 'Research', subtitle: 'Visual exploration' },
+      architecture: { title: 'Composition', subtitle: 'Layout & hierarchy' },
+      process: { title: 'Process', subtitle: 'Making of' },
+      features: { title: 'Deliverables', subtitle: 'Final assets' },
+      metrics: { title: 'Impact', subtitle: 'Results' },
+      reflection: { title: 'Reflection', subtitle: 'Takeaways' },
+    } as unknown as CategoryCaseStudyConfig['publicView']['sections'],
+    mockupLabels: { desktop: 'Desktop', mobile: 'Mobile', tablet: 'Tablet' } as unknown as CategoryCaseStudyConfig['publicView']['mockupLabels'],
+    resultsLabels: { primary: 'Impact', secondary: 'Reach' } as unknown as CategoryCaseStudyConfig['publicView']['resultsLabels'],
+  },
+};
+
 export const CATEGORY_CASE_STUDY_CONFIGS: Record<ServiceCategory, CategoryCaseStudyConfig> = {
   Gallery: {
+    ...GRAPHIC_DESIGN_CONFIG,
     category: 'Gallery',
     displayName: 'Gallery',
-    iconName: 'PenTool',
-    themeColor: 'secondary',
     tagline: 'Bulk Visual Graphics & Creative Showcase',
-    description: 'Bulk upload visual graphics displayed in their natural proportions on the dedicated /gallery page.',
-    fields: {
-      overview: { sectionTitle: 'Overview', clientLabel: 'Client', durationLabel: 'Duration', roleLabel: 'Role', summaryLabel: 'Summary', summaryPlaceholder: '' },
-      problem: { sectionTitle: 'Problem', problemLabel: 'Problem', problemPlaceholder: '', painPointsLabel: 'Pain Points', painPointsPlaceholder: '' },
-      goals: { sectionTitle: 'Goals', goalsLabel: 'Goals', goalsPlaceholder: '' },
-      research: { sectionTitle: 'Research', researchLabel: 'Research', researchPlaceholder: '' },
-      architecture: { sectionTitle: 'Architecture', architectureLabel: 'Architecture', architecturePlaceholder: '' },
-      process: { sectionTitle: 'Process', processLabel: 'Process', processPlaceholder: '' },
-      features: { sectionTitle: 'Features', featuresLabel: 'Features', featuresPlaceholder: '' },
-      metrics: { sectionTitle: 'Metrics', metricsLabel: 'Metrics', metricsPlaceholder: '' },
-      deliverables: { sectionTitle: 'Deliverables', deliverablesLabel: 'Deliverables', deliverablesPlaceholder: '' },
-      reflection: { sectionTitle: 'Reflection', reflectionLabel: 'Reflection', reflectionPlaceholder: '' },
-    },
-    publicView: {
-      problemHeading: 'Overview',
-      processHeading: 'Process',
-      solutionHeading: 'Gallery',
-      impactHeading: 'Impact',
-      ctaHeading: 'Need custom visuals?',
-      ctaText: 'Let us design something memorable for your brand.',
-    },
   },
   'Business Digital Upgrade': {
     category: 'Business Digital Upgrade',
