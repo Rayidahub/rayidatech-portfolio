@@ -127,19 +127,59 @@ export default function ProjectsFilter({
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 items-start">
-      {/* ── Left-Hand Filter Sidebar ── */}
+    <div className="space-y-8">
+      {/* ── Single-Line Dropdown Filter & Search Bar ── */}
       <Reveal>
-        <aside className="glass rounded-2xl p-4 sm:p-5 border border-(--line) flex flex-col gap-5 shadow-xl lg:sticky lg:top-24">
+        <div className="glass rounded-2xl p-4 border border-(--line) flex flex-col md:flex-row md:items-center gap-3 shadow-xl">
+          {/* Category Dropdown */}
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            aria-label="Filter by category"
+            className="bg-ink/80 border border-(--line) rounded-xl px-3.5 py-2.5 text-xs font-medium text-paper focus:outline-none focus:border-primary/50 cursor-pointer"
+          >
+            {categories.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat === 'All' ? 'All Categories' : cat}
+              </option>
+            ))}
+          </select>
+
+          {/* Company Dropdown */}
+          {companies.length > 0 && (
+            <select
+              value={selectedCompany}
+              onChange={(e) => setSelectedCompany(e.target.value)}
+              aria-label="Filter by company"
+              className="bg-ink/80 border border-(--line) rounded-xl px-3.5 py-2.5 text-xs font-medium text-paper focus:outline-none focus:border-secondary/50 cursor-pointer"
+            >
+              <option value="All">All Companies</option>
+              {companies.map((comp) => (
+                <option key={comp} value={comp}>
+                  {comp}
+                </option>
+              ))}
+            </select>
+          )}
+
+          {/* Gallery Link */}
+          <Link
+            href="/gallery"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary/15 hover:bg-primary/25 text-primary border border-primary/30 text-xs font-medium transition-colors shrink-0"
+          >
+            <Images className="w-4 h-4" />
+            Gallery
+          </Link>
+
           {/* Search Input */}
-          <div className="relative w-full">
+          <div className="relative flex-1 min-w-[200px] md:ml-auto">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-mist-2 pointer-events-none" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search projects..."
-              className="w-full pl-10 pr-9 py-2 rounded-xl bg-ink/60 border border-(--line) text-xs text-paper placeholder:text-mist-2 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+              placeholder="Search projects, roles, tags..."
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-ink/60 border border-(--line) text-xs text-paper placeholder:text-mist-2 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
             />
             {query && (
               <button
@@ -152,75 +192,10 @@ export default function ProjectsFilter({
               </button>
             )}
           </div>
-
-          {/* Category Filter Pills (Left Column) */}
-          <div className="space-y-2">
-            <span className="text-[11px] font-mono-tight uppercase tracking-wider text-mist-2 block">
-              Category
-            </span>
-            <div className="flex flex-wrap lg:flex-col gap-1.5">
-              {categories.map((cat) => {
-                const isActive = category === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setCategory(cat)}
-                    className={`px-3 py-2 rounded-xl text-xs font-medium text-left transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-primary text-white shadow-md shadow-primary/25 border border-primary'
-                        : 'bg-white/[0.03] border border-(--line) text-mist-1 hover:text-paper hover:border-primary/40'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Company Filter */}
-          {companies.length > 0 && (
-            <div className="space-y-2 pt-3 border-t border-(--line)/50">
-              <span className="text-[11px] font-mono-tight uppercase tracking-wider text-mist-2 block">
-                Company
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {['All', ...companies].map((comp) => {
-                  const isActive = selectedCompany === comp;
-                  return (
-                    <button
-                      key={comp}
-                      type="button"
-                      onClick={() => setSelectedCompany(comp)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
-                        isActive
-                          ? 'bg-secondary/20 text-secondary border border-secondary/40'
-                          : 'bg-white/5 border border-(--line) text-mist-2 hover:text-paper hover:border-secondary/30'
-                      }`}
-                    >
-                      {comp}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Dedicated Gallery Link */}
-          <div className="pt-3 border-t border-(--line)/50">
-            <Link
-              href="/gallery"
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary/15 hover:bg-primary/25 text-primary border border-primary/30 text-xs font-medium transition-colors"
-            >
-              <Images className="w-4 h-4" />
-              Open Visual Gallery
-            </Link>
-          </div>
-        </aside>
+        </div>
       </Reveal>
 
-      {/* ── Right-Hand Projects Grid ── */}
+      {/* ── Projects Grid ── */}
       <div className="space-y-6 min-w-0">
 
       {/* ── Meta Results Row ── */}
