@@ -243,7 +243,7 @@ export default function ProjectsFilter({
           {/* Gallery Link */}
           <Link
             href="/gallery"
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary/15 hover:bg-primary/25 text-primary border border-primary/30 text-xs font-medium transition-colors shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white shadow-md shadow-primary/25 text-xs font-medium transition-colors shrink-0"
           >
             <Images className="w-4 h-4" />
             Gallery
