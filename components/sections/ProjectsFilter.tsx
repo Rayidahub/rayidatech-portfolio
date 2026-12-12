@@ -1,8 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { Search, Briefcase, Calendar, Sparkles, Tag, X, FolderSearch, ArrowRight, Images } from 'lucide-react';
+import { Search, Briefcase, Calendar, Sparkles, Tag, X, FolderSearch, ArrowRight, Images, ChevronDown, Check } from 'lucide-react';
 import type { Project } from '@/types/project';
 import type { Service } from '@/types/service';
 import { SERVICE_CATEGORIES } from '@/lib/data/services';
@@ -32,6 +32,18 @@ export default function ProjectsFilter({
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [selectedCompany, setSelectedCompany] = useState('All');
+  const [openMenu, setOpenMenu] = useState<'category' | 'company' | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const companies = useMemo(
     () =>
@@ -128,38 +140,104 @@ export default function ProjectsFilter({
 
   return (
     <div className="space-y-8">
-      {/* ── Single-Line Dropdown Filter & Search Bar ── */}
+      {/* ── Single-Line Custom Dropdown Filter & Search Bar ── */}
       <Reveal>
-        <div className="glass rounded-2xl p-4 border border-(--line) flex flex-col md:flex-row md:items-center gap-3 shadow-xl">
-          {/* Category Dropdown */}
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            aria-label="Filter by category"
-            className="bg-ink/80 border border-(--line) rounded-xl px-3.5 py-2.5 text-xs font-medium text-paper focus:outline-none focus:border-primary/50 cursor-pointer"
-          >
-            {categories.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat === 'All' ? 'All Categories' : cat}
-              </option>
-            ))}
-          </select>
-
-          {/* Company Dropdown */}
-          {companies.length > 0 && (
-            <select
-              value={selectedCompany}
-              onChange={(e) => setSelectedCompany(e.target.value)}
-              aria-label="Filter by company"
-              className="bg-ink/80 border border-(--line) rounded-xl px-3.5 py-2.5 text-xs font-medium text-paper focus:outline-none focus:border-secondary/50 cursor-pointer"
+        <div
+          ref={menuRef}
+          className="glass rounded-2xl p-4 border border-(--line) flex flex-col md:flex-row md:items-center gap-3 shadow-xl relative z-20"
+        >
+          {/* Custom Category Dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setOpenMenu((m) => (m === 'category' ? null : 'category'))}
+              className={`w-full md:w-56 flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-ink/80 border text-xs font-medium text-paper transition-colors cursor-pointer ${
+                openMenu === 'category' ? 'border-primary' : 'border-(--line) hover:border-primary/50'
+              }`}
             >
-              <option value="All">All Companies</option>
-              {companies.map((comp) => (
-                <option key={comp} value={comp}>
-                  {comp}
-                </option>
-              ))}
-            </select>
+              <span className="truncate">
+                {category === 'All' ? 'All Categories' : category}
+              </span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-mist-2 transition-transform ${
+                  openMenu === 'category' ? 'rotate-180 text-primary' : ''
+                }`}
+              />
+            </button>
+
+            {openMenu === 'category' && (
+              <div className="absolute left-0 right-0 md:w-64 top-full mt-2 z-50 rounded-xl bg-[#16162a] border border-(--line) p-1.5 shadow-2xl shadow-black/80 max-h-72 overflow-y-auto space-y-0.5">
+                {categories.map((cat) => {
+                  const active = category === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => {
+                        setCategory(cat);
+                        setOpenMenu(null);
+                      }}
+                      className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs text-left transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-primary/20 text-primary font-medium'
+                          : 'text-mist-1 hover:bg-white/5 hover:text-paper'
+                      }`}
+                    >
+                      <span className="truncate">{cat === 'All' ? 'All Categories' : cat}</span>
+                      {active && <Check className="w-3.5 h-3.5 shrink-0" />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Custom Company Dropdown */}
+          {companies.length > 0 && (
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setOpenMenu((m) => (m === 'company' ? null : 'company'))}
+                className={`w-full md:w-48 flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-ink/80 border text-xs font-medium text-paper transition-colors cursor-pointer ${
+                  openMenu === 'company' ? 'border-secondary' : 'border-(--line) hover:border-secondary/50'
+                }`}
+              >
+                <span className="truncate">
+                  {selectedCompany === 'All' ? 'All Companies' : selectedCompany}
+                </span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-mist-2 transition-transform ${
+                    openMenu === 'company' ? 'rotate-180 text-secondary' : ''
+                  }`}
+                />
+              </button>
+
+              {openMenu === 'company' && (
+                <div className="absolute left-0 right-0 md:w-56 top-full mt-2 z-50 rounded-xl bg-[#16162a] border border-(--line) p-1.5 shadow-2xl shadow-black/80 max-h-72 overflow-y-auto space-y-0.5">
+                  {['All', ...companies].map((comp) => {
+                    const active = selectedCompany === comp;
+                    return (
+                      <button
+                        key={comp}
+                        type="button"
+                        onClick={() => {
+                          setSelectedCompany(comp);
+                          setOpenMenu(null);
+                        }}
+                        className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs text-left transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-secondary/20 text-secondary font-medium'
+                            : 'text-mist-1 hover:bg-white/5 hover:text-paper'
+                        }`}
+                      >
+                        <span className="truncate">{comp === 'All' ? 'All Companies' : comp}</span>
+                        {active && <Check className="w-3.5 h-3.5 shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           )}
 
           {/* Gallery Link */}
