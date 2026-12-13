@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { createClient as createServerClient } from '@/lib/supabase/server';
+import { createClient as createAdminClient } from '@supabase/supabase-js';
 
 export async function POST(req: NextRequest) {
   try {
@@ -22,7 +23,12 @@ export async function POST(req: NextRequest) {
     const toAddress = Array.isArray(eventData.to) ? eventData.to[0] : eventData.to;
     const cleanEmail = (toAddress || '').toLowerCase().trim();
 
-    const supabase = await createClient();
+    const serviceUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const supabase =
+      serviceUrl && serviceKey
+        ? createAdminClient(serviceUrl, serviceKey)
+        : await createServerClient();
 
     // 1. Find matching recipient by provider_message_id or email
     let recipient: any = null;
