@@ -47,6 +47,12 @@ export default async function AdminProjects({ searchParams }: AdminProjectsProps
         <div className="flex items-center gap-3">
           <ProjectImportModal />
           <Link
+            href="/admin/gallery"
+            className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg px-4 py-2 text-sm font-medium transition-colors shadow-xs"
+          >
+            <span>Manage Gallery</span>
+          </Link>
+          <Link
             href="/admin/projects/new"
             className="inline-flex items-center gap-2 bg-primary hover:bg-primary/80 text-white rounded-lg px-4 py-2 text-sm font-medium transition-colors shadow-sm"
           >
