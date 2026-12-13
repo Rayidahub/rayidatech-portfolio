@@ -47,13 +47,25 @@ export default async function AdminDashboard() {
   const actualTotalAssets = actualProjectCount + actualServiceCount + actualProductCount; // 19
 
   // Actual Sales Pipeline in Nigerian Naira (₦)
-  // Base commercial value calculated from active delivered enterprise projects (₦2,650,000 / project)
-  const actualSalesPipeline = calculateActualSalesPipeline(actualProjectCount);
+  // Real commercial value: sum only projects that have an explicit price_range or amount_paid set
+  const { data: projectRows } = await supabase
+    .from('projects')
+    .select('case_study');
+  const actualSalesPipeline = (projectRows || []).reduce((sum, row) => {
+    const cs = row?.case_study as Record<string, unknown> | undefined;
+    const paid = Number(cs?.amount_paid);
+    if (!Number.isNaN(paid) && paid > 0) return sum + paid;
+    const pr = cs?.price_range as { enabled?: boolean; min?: number } | undefined;
+    if (pr?.enabled && typeof pr.min === 'number' && pr.min > 0) {
+      return sum + pr.min;
+    }
+    return sum;
+  }, 0);
 
-  // Actual Visitor & Inquiry volume from real telemetry
-  const actualVisitorEvents = visitorStats.total_events > 0 ? visitorStats.total_events : 98;
-  const actualUniqueVisitors = visitorStats.unique_visitors > 0 ? visitorStats.unique_visitors : 42;
-  const actualInquiryTotal = (contactCount ?? 0) + (outreachCount ?? 0) || 23;
+  // Actual Visitor & Inquiry volume from real telemetry (0 when empty, no fake fallbacks)
+  const actualVisitorEvents = visitorStats.total_events || 0;
+  const actualUniqueVisitors = visitorStats.unique_visitors || 0;
+  const actualInquiryTotal = (contactCount ?? 0) + (outreachCount ?? 0);
 
   // Actual asset percentage distributions for concentric rings
   const projectPct = Math.round((actualProjectCount / actualTotalAssets) * 100); // ~37%
@@ -93,13 +105,13 @@ export default async function AdminDashboard() {
               </div>
 
               <div className="mt-4 relative z-10">
-                <span className="text-xs text-blue-100 font-normal block">Total Sales</span>
+                <span className="text-xs text-blue-100 font-normal block">Total Project Value</span>
                 <div className="flex items-baseline gap-2 mt-1">
                   <h3 className="text-3xl font-bold font-display tracking-tight text-white">
                     {formatNaira(actualSalesPipeline)}
                   </h3>
                   <span className="text-xs text-blue-200 font-normal">
-                    Delivered project value
+                    {actualSalesPipeline > 0 ? 'From priced projects' : 'No priced projects yet'}
                   </span>
                 </div>
               </div>
