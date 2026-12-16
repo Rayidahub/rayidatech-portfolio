@@ -54,8 +54,8 @@ describe('Admin Navigation & Categorized Menu Architecture', () => {
       expect(communicationCategory?.items.map((i) => i.href)).toEqual([
         '/admin/contacts',
         '/admin/subscribers',
-        '/admin/outreach',
         '/admin/outreach/research',
+        '/admin/outreach',
       ]);
 
       const systemCategory = ADMIN_NAV_CATEGORIES.find((c) => c.id === 'system');

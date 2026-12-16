@@ -55,7 +55,7 @@ describe('Team Email Personalization & Formatting', () => {
     expect(html).toContain('First paragraph with updates.');
     expect(html).toContain('Second paragraph with deliverables.');
     expect(html).toContain('Raymond Gaius');
-    expect(html).toContain('rayidatech.name.ng');
+    expect(html).toContain('rayidatech.org');
   });
 });
 
