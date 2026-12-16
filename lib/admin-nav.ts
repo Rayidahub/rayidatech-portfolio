@@ -218,6 +218,9 @@ export function isAdminRouteActive(pathname: string, href: string): boolean {
   if (href === '/admin') {
     return pathname === '/admin';
   }
+  if (href === '/admin/outreach' && pathname.startsWith('/admin/outreach/research')) {
+    return false;
+  }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
