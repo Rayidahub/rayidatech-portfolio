@@ -377,22 +377,7 @@ export default function ProspectResearchClient({
       )}
 
       {/* Main Header & Actions matching DealDeck Modern White */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#3b5bfa]">
-              <Compass className="w-4 h-4" />
-            </div>
-            <div>
-              <h2 className="text-xl font-display font-bold text-slate-900 tracking-tight">
-                Abuja Lead Research &amp; Prospect Finder
-              </h2>
-            </div>
-          </div>
-          <p className="text-xs text-slate-500 mt-1">
-            Curated and verifiable prospect directory with public emails, phone numbers, website audit scores, and 1-click addition to existing lists.
-          </p>
-        </div>
+      <div className="flex flex-wrap items-center justify-end gap-2.5">
 
         <div className="flex flex-wrap items-center gap-2.5">
           <button
