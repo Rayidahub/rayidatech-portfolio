@@ -403,56 +403,63 @@ export default function ProspectResearchClient({
 
           <button
             type="button"
-            onClick={() => exportProspectsToCsv(filteredProspects)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-xs transition-all cursor-pointer"
-            title="Download formatted CSV"
-          >
-            <Download className="w-3.5 h-3.5 text-slate-500" />
-            <span>Export CSV</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => exportProspectsToExcel(filteredProspects)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition-all shadow-xs cursor-pointer"
-            title="Download formatted Excel spreadsheet"
-          >
-            <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
-            <span>Download Excel (.xlsx)</span>
-          </button>
-
-          <button
-            type="button"
             onClick={() => setShowBattlecardsModal(true)}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition-all shadow-xs cursor-pointer"
             title="Open Objection Battlecards & Sales Call Cheatsheet"
           >
             <ShieldAlert className="w-4 h-4 text-amber-600" />
-            <span>🛡️ Objection Battlecards</span>
+            <span>Objection Battlecards</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => setShowSprintTracker((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all shadow-xs cursor-pointer ${
-              showSprintTracker
-                ? 'bg-[#3b5bfa] text-white shadow-sm'
-                : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200'
-            }`}
-            title="Toggle 30-Day Monetization Sprint & Revenue Engine Tracker"
-          >
-            <Target className="w-4 h-4" />
-            <span>{showSprintTracker ? 'Hide Sprint Tracker' : '🎯 30-Day Sprint'}</span>
-          </button>
-
-          <Link
-            href="/projects/crestfield-academy"
-            target="_blank"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#3b5bfa] border border-blue-200 text-xs font-semibold transition-all shadow-xs cursor-pointer"
-            title="Inspect live Crestfield Academy demo showcase weapon"
-          >
-            <GraduationCap className="w-4 h-4" />
-            <span>Live Academy Demo</span>
+          <details className="relative group">
+            <summary className="list-none inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-xs cursor-pointer">
+              <Download className="w-3.5 h-3.5 text-slate-500" />
+              <span>Tools &amp; Export</span>
+              <span className="text-[10px] text-slate-400">▾</span>
+            </summary>
+            <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-slate-200 shadow-xl p-1.5 z-40 space-y-1">
+              <button
+                type="button"
+                onClick={() => exportProspectsToCsv(filteredProspects)}
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 text-left cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5 text-slate-500" />
+                Export CSV
+              </button>
+              <button
+                type="button"
+                onClick={() => exportProspectsToExcel(filteredProspects)}
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-emerald-700 hover:bg-emerald-50 text-left cursor-pointer"
+              >
+                <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" />
+                Download Excel (.xlsx)
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowSprintTracker((prev) => !prev)}
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-indigo-700 hover:bg-indigo-50 text-left cursor-pointer"
+              >
+                <Target className="w-3.5 h-3.5 text-indigo-600" />
+                {showSprintTracker ? 'Hide Sprint Tracker' : '30-Day Sprint'}
+              </button>
+              <Link
+                href="/projects/crestfield-academy"
+                target="_blank"
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-[#3b5bfa] hover:bg-blue-50 text-left"
+              >
+                <GraduationCap className="w-3.5 h-3.5" />
+                Live Academy Demo
+              </Link>
+              <Link
+                href="/onboarding"
+                target="_blank"
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 text-left"
+              >
+                <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
+                Onboarding Portal
+              </Link>
+            </div>
+          </details>
             <ExternalLink className="w-3 h-3" />
           </Link>
 
