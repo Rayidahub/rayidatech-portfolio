@@ -94,6 +94,9 @@ export default function ProspectResearchClient({
 
   // 6. Selection for batch operations
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [pageSize, setPageSize] = useState<number>(10);
+  const [customPageSize, setCustomPageSize] = useState<string>('10');
+  const [currentPage, setCurrentPage] = useState<number>(1);
 
   // 7. Action states
   const [isPending, startTransition] = useTransition();
@@ -932,7 +935,12 @@ export default function ProspectResearchClient({
                   </td>
                 </tr>
               ) : (
-                filteredProspects.map((item) => {
+                (() => {
+                  const safeSize = Math.max(1, pageSize);
+                  const totalPages = Math.max(1, Math.ceil(filteredProspects.length / safeSize));
+                  const page = Math.min(currentPage, totalPages);
+                  return filteredProspects.slice((page - 1) * safeSize, page * safeSize);
+                })().map((item) => {
                   const isSelected = selectedIds.has(item.id);
                   const isImported = item.is_imported;
 
@@ -1165,6 +1173,84 @@ export default function ProspectResearchClient({
               )}
             </tbody>
           </table>
+          {filteredProspects.length > 0 && (() => {
+            const safeSize = Math.max(1, pageSize);
+            const totalPages = Math.max(1, Math.ceil(filteredProspects.length / safeSize));
+            const page = Math.min(currentPage, totalPages);
+            const start = (page - 1) * safeSize + 1;
+            const end = Math.min(filteredProspects.length, page * safeSize);
+
+            return (
+              <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 border-t border-slate-100 bg-slate-50/60">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                  <span>Rows per page:</span>
+                  {[10, 25, 50, 100].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => {
+                        setPageSize(preset);
+                        setCustomPageSize(String(preset));
+                        setCurrentPage(1);
+                      }}
+                      className={`px-2.5 py-1 rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
+                        pageSize === preset
+                          ? 'bg-[#3b5bfa] text-white border-[#3b5bfa]'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      {preset}
+                    </button>
+                  ))}
+                  <div className="inline-flex items-center gap-1 ml-1">
+                    <span className="text-[11px] text-slate-400">Custom:</span>
+                    <input
+                      type="number"
+                      min={1}
+                      value={customPageSize}
+                      onChange={(e) => {
+                        setCustomPageSize(e.target.value);
+                        const num = parseInt(e.target.value, 10);
+                        if (!Number.isNaN(num) && num >= 1) {
+                          setPageSize(num);
+                          setCurrentPage(1);
+                        }
+                      }}
+                      className="w-16 px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#3b5bfa]/30"
+                      aria-label="Custom rows per page"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 text-xs text-slate-600">
+                  <span>
+                    Showing <strong>{start}–{end}</strong> of <strong>{filteredProspects.length}</strong>
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={page <= 1}
+                      onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                      className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-medium disabled:opacity-40 cursor-pointer"
+                    >
+                      Previous
+                    </button>
+                    <span className="px-2 font-mono-tight text-slate-500">
+                      {page} / {totalPages}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={page >= totalPages}
+                      onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                      className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-medium disabled:opacity-40 cursor-pointer"
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </div>
 
