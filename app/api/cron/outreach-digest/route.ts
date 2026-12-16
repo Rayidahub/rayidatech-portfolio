@@ -73,7 +73,7 @@ export async function GET(req: NextRequest) {
         body: JSON.stringify({
           from: `Rayida Tech Outreach <${fromEmail}>`,
           to: [adminEmail],
-          subject: `[30-Min Digest] ${jobs.length} New Remote Roles Found — Review & Confirm`,
+          subject: `[Rayida Tech Career Intelligence] Your ${jobs.length} New Remote Job Matches`,
           html: `
             <h2>${jobs.length} New Remote Roles Discovered</h2>
             <ul>${jobListHtml}</ul>
