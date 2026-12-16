@@ -398,7 +398,7 @@ export default function ProspectResearchClient({
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-xs transition-all cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5 text-[#3b5bfa]" />
-            <span>+ Add Custom Lead</span>
+            <span>Add Custom Lead</span>
           </button>
 
           <button
@@ -411,8 +411,8 @@ export default function ProspectResearchClient({
             <span>Objection Battlecards</span>
           </button>
 
-          <details className="relative group">
-            <summary className="list-none inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-xs cursor-pointer">
+          <details className="relative group shrink-0">
+            <summary className="list-none inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-xs cursor-pointer whitespace-nowrap">
               <Download className="w-3.5 h-3.5 text-slate-500" />
               <span>Tools &amp; Export</span>
               <span className="text-[10px] text-slate-400">▾</span>
