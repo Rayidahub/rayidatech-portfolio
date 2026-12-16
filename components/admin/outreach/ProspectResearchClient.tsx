@@ -4,6 +4,7 @@ import { useState, useTransition, useMemo } from 'react';
 import Link from 'next/link';
 import {
   Compass,
+  Trash2,
   Search,
   Download,
   UploadCloud,
