@@ -14,7 +14,13 @@ import {
   Plus,
 } from 'lucide-react';
 
-const tabs = [
+const tabs: Array<{
+  href: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  exact?: boolean;
+  badge?: string;
+}> = [
   { href: '/admin/outreach', label: 'Overview', icon: BarChart3, exact: true },
   { href: '/admin/outreach/contacts', label: 'Prospects', icon: Users },
   { href: '/admin/outreach/import', label: 'Import (.xlsx / .csv)', icon: UploadCloud },
