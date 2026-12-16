@@ -10,7 +10,7 @@
   "crons": [
     {
       "path": "/api/cron/outreach-digest",
-      "schedule": "*/30 * * * *"
+      "schedule": "0 * * * *"
     }
   ]
 }
