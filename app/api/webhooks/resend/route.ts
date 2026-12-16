@@ -135,6 +135,29 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    if (mappedType === 'clicked' && process.env.RESEND_API_KEY && cleanEmail) {
+      const adminEmail = process.env.ADMIN_EMAIL || 'info@rayidatech.org';
+      const fromEmail = process.env.RESEND_FROM_EMAIL || 'contact@rayidatech.org';
+      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rayidatech.org';
+      await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: `Rayida Tech Alerts <${fromEmail}>`,
+          to: [adminEmail],
+          subject: `[HOT LEAD] ${cleanEmail} engaged with your outreach email`,
+          html: `
+            <h2>High-Intent Prospect Activity</h2>
+            <p><strong>${cleanEmail}</strong> just clicked a link in your outreach campaign.</p>
+            <p><a href="${siteUrl}/admin/outreach/contacts" style="display:inline-block;padding:10px 18px;background:#3b5bfa;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">Open Prospect CRM →</a></p>
+          `,
+        }),
+      }).catch(() => {});
+    }
+
     return NextResponse.json({ received: true });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
