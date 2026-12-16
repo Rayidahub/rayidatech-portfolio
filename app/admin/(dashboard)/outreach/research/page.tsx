@@ -1,5 +1,4 @@
 import { createClient } from '@/lib/supabase/server';
-import OutreachNav from '@/components/admin/outreach/OutreachNav';
 import ProspectResearchClient from '@/components/admin/outreach/ProspectResearchClient';
 import RemoteJobsResearchPanel from '@/components/admin/outreach/RemoteJobsResearchPanel';
 import OsmDiscoveryPanel from '@/components/admin/outreach/OsmDiscoveryPanel';

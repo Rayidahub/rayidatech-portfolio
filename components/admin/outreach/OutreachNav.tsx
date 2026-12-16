@@ -15,10 +15,9 @@ import {
 } from 'lucide-react';
 
 const tabs = [
-  { href: '/admin/outreach/research', label: 'Lead Discovery', icon: Compass, badge: 'New' },
+  { href: '/admin/outreach', label: 'Overview', icon: BarChart3, exact: true },
   { href: '/admin/outreach/contacts', label: 'Prospects', icon: Users },
   { href: '/admin/outreach/import', label: 'Import (.xlsx / .csv)', icon: UploadCloud },
-  { href: '/admin/outreach', label: 'Outreach Overview', icon: BarChart3, exact: true },
   { href: '/admin/outreach/campaigns', label: 'Campaigns', icon: SendHorizontal },
   { href: '/admin/outreach/templates', label: 'Templates', icon: FileText },
   { href: '/admin/outreach/suppressions', label: 'Suppressions', icon: ShieldBan },
