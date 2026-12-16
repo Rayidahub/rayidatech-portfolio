@@ -471,7 +471,7 @@ export default function ProspectResearchClient({
                 onChange={(e) => {
                   const svc = e.target.value;
                   if (!svc) return;
-                  setProspects((prev) =>
+                  setProspectsList((prev) =>
                     prev.map((p) =>
                       selectedIds.has(p.id)
                         ? { ...p, category: svc }
@@ -496,7 +496,7 @@ export default function ProspectResearchClient({
               <button
                 type="button"
                 onClick={() => {
-                  setProspects((prev) => prev.filter((p) => !selectedIds.has(p.id)));
+                  setProspectsList((prev) => prev.filter((p) => !selectedIds.has(p.id)));
                   setSelectedIds(new Set());
                 }}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-semibold transition-all cursor-pointer"
