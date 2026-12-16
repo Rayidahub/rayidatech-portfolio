@@ -32,9 +32,6 @@ export default async function ProspectResearchPage() {
         </div>
       </div>
 
-      {/* Navigation Sub-Tabs */}
-      <OutreachNav />
-
       {/* Interactive Research Workspace */}
       <ProspectResearchClient existingEmails={existingEmails} />
 
