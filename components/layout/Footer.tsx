@@ -60,7 +60,7 @@ const socialLinks = [
     icon: MessageCircle,
   },
   {
-    href: 'mailto:info@rayidatech.name.ng',
+    href: 'mailto:info@rayidatech.org',
     label: 'Email',
     icon: Mail,
   },
@@ -173,11 +173,11 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="mailto:info@rayidatech.name.ng"
+                  href="mailto:info@rayidatech.org"
                   className="flex items-start gap-2 text-sm text-mist-1 hover:text-paper transition-colors duration-300"
                 >
                   <Mail className="w-3.5 h-3.5 text-secondary mt-0.5 shrink-0" />
-                  <span>info@rayidatech.name.ng</span>
+                  <span>info@rayidatech.org</span>
                 </a>
               </li>
               <li>

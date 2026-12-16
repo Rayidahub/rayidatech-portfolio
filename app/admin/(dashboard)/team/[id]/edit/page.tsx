@@ -164,7 +164,7 @@ export default function EditTeamMember() {
               value={form.email}
               onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
               className="w-full bg-white/5 border border-(--line) rounded-lg px-3 py-2.5 text-sm text-paper placeholder:text-mist-2 focus:outline-none focus:border-primary/50 transition-colors font-mono-tight"
-              placeholder="member@rayidatech.name.ng"
+              placeholder="member@rayidatech.org"
             />
           </div>
 

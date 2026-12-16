@@ -32,7 +32,7 @@ export interface SendEmailResponse {
 }
 
 const DEFAULT_SENDER_NAME = 'Raymond Gaius';
-const DEFAULT_SENDER_EMAIL = 'info@rayidatech.name.ng';
+const DEFAULT_SENDER_EMAIL = 'info@rayidatech.org';
 const DEFAULT_COMPANY_NAME = 'Rayida Tech';
 const DEFAULT_COMPANY_LOCATION = 'Abuja, Nigeria';
 
@@ -82,7 +82,7 @@ export function verifyUnsubscribeToken(email: string, token: string): boolean {
  * Generates the unsubscribe URL with signed token.
  */
 export function getUnsubscribeUrl(email: string, campaignId?: string): string {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rayidatech.name.ng';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rayidatech.org';
   const token = generateUnsubscribeToken(email);
   const params = new URLSearchParams({
     email: email.trim().toLowerCase(),
@@ -287,7 +287,7 @@ function getZohoSmtpTransporter() {
   const host = process.env.ZOHO_MAIL_HOST || 'smtppro.zoho.com';
   const port = Number(process.env.ZOHO_MAIL_PORT || '465');
   const secure = port === 465;
-  const user = process.env.ZOHO_MAIL_USER || process.env.ZOHO_MAIL_USERNAME || 'info@rayidatech.name.ng';
+  const user = process.env.ZOHO_MAIL_USER || process.env.ZOHO_MAIL_USERNAME || 'info@rayidatech.org';
   const pass = process.env.ZOHO_MAIL_PASSWORD || process.env.ZOHO_MAIL_APP_PASSWORD || '';
 
   if (!pass) {

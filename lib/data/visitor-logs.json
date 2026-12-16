@@ -1,5 +1,1013 @@
 [
   {
+    "session_id": "ses_mx6mtkqt_gxc436m",
+    "visitor_id": "vis_mw2mkj8u_opurl7c",
+    "event_type": "page_view",
+    "path": "/",
+    "page_title": "Raymond Gaius | Product Designer & AI Engineer",
+    "referrer": "",
+    "action_label": "Viewed Home page",
+    "metadata": {
+      "client_geo": null,
+      "environment": {
+        "network": {
+          "effective_type": "3g",
+          "downlink_mbps": 1.35,
+          "rtt_ms": 350,
+          "save_data": false
+        },
+        "display": {
+          "screen_resolution": "1920 × 1080",
+          "viewport": "1864 × 977",
+          "pixel_ratio": 1,
+          "color_depth": "24-bit",
+          "orientation": "landscape-primary",
+          "touch_points": 10,
+          "has_touch": true
+        },
+        "hardware": {
+          "cpu_cores": 4,
+          "device_memory_gb": 16
+        },
+        "locale": {
+          "language": "en-GB",
+          "languages": "en-GB, en-US, en",
+          "client_timezone": "Africa/Lagos",
+          "timezone_offset_minutes": -60
+        }
+      },
+      "attribution": {
+        "referrer_domain": "Direct Visit"
+      },
+      "session_action_index": 1,
+      "timestamp_local": "2026-12-02T21:22:35.830Z",
+      "address": {
+        "formatted_address": "Localhost, Local Network",
+        "city": "Localhost",
+        "region": "Local Network",
+        "postal_code": "",
+        "country": "Local",
+        "country_code": "",
+        "country_flag": "🌐",
+        "isp": "Local Host / Loopback",
+        "organization": "",
+        "timezone": ""
+      }
+    },
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_address": "::1",
+    "country": "Local",
+    "country_code": "",
+    "country_flag": "🌐",
+    "city": "Localhost",
+    "region": "Local Network",
+    "postal_code": "",
+    "formatted_address": "Localhost, Local Network",
+    "isp": "Local Host / Loopback",
+    "organization": "",
+    "timezone": "",
+    "id": "c484e1f3-92d1-449b-a6d1-7b187e33faa1",
+    "created_at": "2026-12-02T21:22:40.025Z"
+  },
+  {
+    "event_type": "page_view",
+    "path": "/",
+    "page_title": "Raymond Gaius | Product Designer & AI Engineer",
+    "referrer": "",
+    "action_label": "Viewed Home page",
+    "visitor_id": "vis_mw2mkj8u_opurl7c",
+    "session_id": "ses_mx6mtkqt_gxc436m",
+    "metadata": {
+      "client_geo": null,
+      "environment": {
+        "network": {
+          "effective_type": "3g",
+          "downlink_mbps": 1.35,
+          "rtt_ms": 350,
+          "save_data": false
+        },
+        "display": {
+          "screen_resolution": "1920 × 1080",
+          "viewport": "1864 × 977",
+          "pixel_ratio": 1,
+          "color_depth": "24-bit",
+          "orientation": "landscape-primary",
+          "touch_points": 10,
+          "has_touch": true
+        },
+        "hardware": {
+          "cpu_cores": 4,
+          "device_memory_gb": 16
+        },
+        "locale": {
+          "language": "en-GB",
+          "languages": "en-GB, en-US, en",
+          "client_timezone": "Africa/Lagos",
+          "timezone_offset_minutes": -60
+        }
+      },
+      "attribution": {
+        "referrer_domain": "Direct Visit"
+      },
+      "session_action_index": 1,
+      "timestamp_local": "2026-12-02T21:22:35.830Z",
+      "address": {
+        "formatted_address": "Localhost, Local Network",
+        "city": "Localhost",
+        "region": "Local Network",
+        "postal_code": "",
+        "country": "Local",
+        "country_code": "",
+        "country_flag": "🌐",
+        "isp": "Local Host / Loopback",
+        "organization": "",
+        "timezone": ""
+      }
+    },
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_address": "::1",
+    "country": "Local",
+    "country_code": "",
+    "country_flag": "🌐",
+    "city": "Localhost",
+    "region": "Local Network",
+    "postal_code": "",
+    "formatted_address": "Localhost, Local Network",
+    "isp": "Local Host / Loopback",
+    "organization": "",
+    "timezone": "",
+    "id": "ae665b27-2f6b-4270-b6dc-20a7962b2db3",
+    "created_at": "2026-12-02T21:22:40.001Z"
+  },
+  {
+    "session_id": "ses_mwuxdxn6_henbzwi",
+    "visitor_id": "vis_mw2mkj8u_opurl7c",
+    "event_type": "page_view",
+    "path": "/onboarding",
+    "page_title": "Raymond Gaius | Product Designer & AI Engineer",
+    "referrer": "http://localhost:3000/admin/outreach/research",
+    "action_label": "Viewed /onboarding",
+    "metadata": {
+      "client_geo": null,
+      "environment": {
+        "network": {
+          "effective_type": "3g",
+          "downlink_mbps": 1.3,
+          "rtt_ms": 550,
+          "save_data": false
+        },
+        "display": {
+          "screen_resolution": "1920 × 1080",
+          "viewport": "1864 × 977",
+          "pixel_ratio": 1,
+          "color_depth": "24-bit",
+          "orientation": "landscape-primary",
+          "touch_points": 10,
+          "has_touch": true
+        },
+        "hardware": {
+          "cpu_cores": 4,
+          "device_memory_gb": 16
+        },
+        "locale": {
+          "language": "en-GB",
+          "languages": "en-GB, en-US, en",
+          "client_timezone": "Africa/Lagos",
+          "timezone_offset_minutes": -60
+        }
+      },
+      "attribution": {
+        "referrer_domain": "localhost"
+      },
+      "session_action_index": 1,
+      "timestamp_local": "2026-11-24T16:45:12.600Z",
+      "address": {
+        "formatted_address": "Localhost, Local Network",
+        "city": "Localhost",
+        "region": "Local Network",
+        "postal_code": "",
+        "country": "Local",
+        "country_code": "",
+        "country_flag": "🌐",
+        "isp": "Local Host / Loopback",
+        "organization": "",
+        "timezone": ""
+      }
+    },
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_address": "::1",
+    "country": "Local",
+    "country_code": "",
+    "country_flag": "🌐",
+    "city": "Localhost",
+    "region": "Local Network",
+    "postal_code": "",
+    "formatted_address": "Localhost, Local Network",
+    "isp": "Local Host / Loopback",
+    "organization": "",
+    "timezone": "",
+    "id": "cab05fbd-a73c-4ce6-b8a8-ba940bb8679d",
+    "created_at": "2026-11-24T16:45:36.943Z"
+  },
+  {
+    "event_type": "page_view",
+    "path": "/onboarding",
+    "page_title": "Raymond Gaius | Product Designer & AI Engineer",
+    "referrer": "http://localhost:3000/admin/outreach/research",
+    "action_label": "Viewed /onboarding",
+    "visitor_id": "vis_mw2mkj8u_opurl7c",
+    "session_id": "ses_mwuxdxn6_henbzwi",
+    "metadata": {
+      "client_geo": null,
+      "environment": {
+        "network": {
+          "effective_type": "3g",
+          "downlink_mbps": 1.3,
+          "rtt_ms": 550,
+          "save_data": false
+        },
+        "display": {
+          "screen_resolution": "1920 × 1080",
+          "viewport": "1864 × 977",
+          "pixel_ratio": 1,
+          "color_depth": "24-bit",
+          "orientation": "landscape-primary",
+          "touch_points": 10,
+          "has_touch": true
+        },
+        "hardware": {
+          "cpu_cores": 4,
+          "device_memory_gb": 16
+        },
+        "locale": {
+          "language": "en-GB",
+          "languages": "en-GB, en-US, en",
+          "client_timezone": "Africa/Lagos",
+          "timezone_offset_minutes": -60
+        }
+      },
+      "attribution": {
+        "referrer_domain": "localhost"
+      },
+      "session_action_index": 1,
+      "timestamp_local": "2026-11-24T16:45:12.600Z",
+      "address": {
+        "formatted_address": "Localhost, Local Network",
+        "city": "Localhost",
+        "region": "Local Network",
+        "postal_code": "",
+        "country": "Local",
+        "country_code": "",
+        "country_flag": "🌐",
+        "isp": "Local Host / Loopback",
+        "organization": "",
+        "timezone": ""
+      }
+    },
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_address": "::1",
+    "country": "Local",
+    "country_code": "",
+    "country_flag": "🌐",
+    "city": "Localhost",
+    "region": "Local Network",
+    "postal_code": "",
+    "formatted_address": "Localhost, Local Network",
+    "isp": "Local Host / Loopback",
+    "organization": "",
+    "timezone": "",
+    "id": "a5b38fcd-fc34-4bbf-aeba-2da789e5fca9",
+    "created_at": "2026-11-24T16:45:36.430Z"
+  },
+  {
+    "event_type": "page_view",
+    "path": "/projects/crestfield-academy",
+    "page_title": "Raymond Gaius | Product Designer & AI Engineer",
+    "referrer": "http://localhost:3000/admin/outreach/research",
+    "action_label": "Viewed /projects/crestfield-academy",
+    "visitor_id": "vis_mw2mkj8u_opurl7c",
+    "session_id": "ses_mwuws8fr_j423dqx",
+    "metadata": {
+      "client_geo": null,
+      "environment": {
+        "network": {
+          "effective_type": "3g",
+          "downlink_mbps": 1.35,
+          "rtt_ms": 300,
+          "save_data": false
+        },
+        "display": {
+          "screen_resolution": "1920 × 1080",
+          "viewport": "1864 × 977",
+          "pixel_ratio": 1,
+          "color_depth": "24-bit",
+          "orientation": "landscape-primary",
+          "touch_points": 10,
+          "has_touch": true
+        },
+        "hardware": {
+          "cpu_cores": 4,
+          "device_memory_gb": 16
+        },
+        "locale": {
+          "language": "en-GB",
+          "languages": "en-GB, en-US, en",
+          "client_timezone": "Africa/Lagos",
+          "timezone_offset_minutes": -60
+        }
+      },
+      "attribution": {
+        "referrer_domain": "localhost"
+      },
+      "session_action_index": 1,
+      "timestamp_local": "2026-11-24T16:28:15.219Z",
+      "address": {
+        "formatted_address": "Localhost, Local Network",
+        "city": "Localhost",
+        "region": "Local Network",
+        "postal_code": "",
+        "country": "Local",
+        "country_code": "",
+        "country_flag": "🌐",
+        "isp": "Local Host / Loopback",
+        "organization": "",
+        "timezone": ""
+      }
+    },
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_address": "::1",
+    "country": "Local",
+    "country_code": "",
+    "country_flag": "🌐",
+    "city": "Localhost",
+    "region": "Local Network",
+    "postal_code": "",
+    "formatted_address": "Localhost, Local Network",
+    "isp": "Local Host / Loopback",
+    "organization": "",
+    "timezone": "",
+    "id": "ad3c6344-08bc-493f-b122-0b3320349243",
+    "created_at": "2026-11-24T16:29:46.657Z"
+  },
+  {
+    "session_id": "ses_mwuws8fr_j423dqx",
+    "visitor_id": "vis_mw2mkj8u_opurl7c",
+    "event_type": "page_view",
+    "path": "/projects/crestfield-academy",
+    "page_title": "Raymond Gaius | Product Designer & AI Engineer",
+    "referrer": "http://localhost:3000/admin/outreach/research",
+    "action_label": "Viewed /projects/crestfield-academy",
+    "metadata": {
+      "client_geo": null,
+      "environment": {
+        "network": {
+          "effective_type": "3g",
+          "downlink_mbps": 1.35,
+          "rtt_ms": 300,
+          "save_data": false
+        },
+        "display": {
+          "screen_resolution": "1920 × 1080",
+          "viewport": "1864 × 977",
+          "pixel_ratio": 1,
+          "color_depth": "24-bit",
+          "orientation": "landscape-primary",
+          "touch_points": 10,
+          "has_touch": true
+        },
+        "hardware": {
+          "cpu_cores": 4,
+          "device_memory_gb": 16
+        },
+        "locale": {
+          "language": "en-GB",
+          "languages": "en-GB, en-US, en",
+          "client_timezone": "Africa/Lagos",
+          "timezone_offset_minutes": -60
+        }
+      },
+      "attribution": {
+        "referrer_domain": "localhost"
+      },
+      "session_action_index": 1,
+      "timestamp_local": "2026-11-24T16:28:15.219Z",
+      "address": {
+        "formatted_address": "Localhost, Local Network",
+        "city": "Localhost",
+        "region": "Local Network",
+        "postal_code": "",
+        "country": "Local",
+        "country_code": "",
+        "country_flag": "🌐",
+        "isp": "Local Host / Loopback",
+        "organization": "",
+        "timezone": ""
+      }
+    },
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_address": "::1",
+    "country": "Local",
+    "country_code": "",
+    "country_flag": "🌐",
+    "city": "Localhost",
+    "region": "Local Network",
+    "postal_code": "",
+    "formatted_address": "Localhost, Local Network",
+    "isp": "Local Host / Loopback",
+    "organization": "",
+    "timezone": "",
+    "id": "ba544f3e-f085-4916-9282-6a0380306a8a",
+    "created_at": "2026-11-24T16:29:10.788Z"
+  },
+  {
+    "event_type": "page_view",
+    "path": "/projects",
+    "page_title": "Projects & Case Studies | Raymond Gaius",
+    "referrer": "http://localhost:3000/admin/outreach/research",
+    "action_label": "Viewed /projects",
+    "visitor_id": "vis_mw2mkj8u_opurl7c",
+    "session_id": "ses_mwuwidet_l835enk",
+    "metadata": {
+      "client_geo": null,
+      "environment": {
+        "network": {
+          "effective_type": "3g",
+          "downlink_mbps": 1.3,
+          "rtt_ms": 300,
+          "save_data": false
+        },
+        "display": {
+          "screen_resolution": "1920 × 1080",
+          "viewport": "1864 × 977",
+          "pixel_ratio": 1,
+          "color_depth": "24-bit",
+          "orientation": "landscape-primary",
+          "touch_points": 10,
+          "has_touch": true
+        },
+        "hardware": {
+          "cpu_cores": 4,
+          "device_memory_gb": 16
+        },
+        "locale": {
+          "language": "en-GB",
+          "languages": "en-GB, en-US, en",
+          "client_timezone": "Africa/Lagos",
+          "timezone_offset_minutes": -60
+        }
+      },
+      "attribution": {
+        "referrer_domain": "localhost"
+      },
+      "session_action_index": 4,
+      "timestamp_local": "2026-11-24T16:25:04.466Z",
+      "address": {
+        "formatted_address": "Localhost, Local Network",
+        "city": "Localhost",
+        "region": "Local Network",
+        "postal_code": "",
+        "country": "Local",
+        "country_code": "",
+        "country_flag": "🌐",
+        "isp": "Local Host / Loopback",
+        "organization": "",
+        "timezone": ""
+      }
+    },
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_address": "::1",
+    "country": "Local",
+    "country_code": "",
+    "country_flag": "🌐",
+    "city": "Localhost",
+    "region": "Local Network",
+    "postal_code": "",
+    "formatted_address": "Localhost, Local Network",
+    "isp": "Local Host / Loopback",
+    "organization": "",
+    "timezone": "",
+    "id": "bc374782-b0d0-4213-aa7d-f34cbeef3206",
+    "created_at": "2026-11-24T16:28:03.198Z"
+  },
+  {
+    "session_id": "ses_mwuwidet_l835enk",
+    "visitor_id": "vis_mw2mkj8u_opurl7c",
+    "event_type": "page_view",
+    "path": "/projects",
+    "page_title": "Projects & Case Studies | Raymond Gaius",
+    "referrer": "http://localhost:3000/admin/outreach/research",
+    "action_label": "Viewed /projects",
+    "metadata": {
+      "client_geo": null,
+      "environment": {
+        "network": {
+          "effective_type": "3g",
+          "downlink_mbps": 1.3,
+          "rtt_ms": 300,
+          "save_data": false
+        },
+        "display": {
+          "screen_resolution": "1920 × 1080",
+          "viewport": "1864 × 977",
+          "pixel_ratio": 1,
+          "color_depth": "24-bit",
+          "orientation": "landscape-primary",
+          "touch_points": 10,
+          "has_touch": true
+        },
+        "hardware": {
+          "cpu_cores": 4,
+          "device_memory_gb": 16
+        },
+        "locale": {
+          "language": "en-GB",
+          "languages": "en-GB, en-US, en",
+          "client_timezone": "Africa/Lagos",
+          "timezone_offset_minutes": -60
+        }
+      },
+      "attribution": {
+        "referrer_domain": "localhost"
+      },
+      "session_action_index": 4,
+      "timestamp_local": "2026-11-24T16:25:04.466Z",
+      "address": {
+        "formatted_address": "Localhost, Local Network",
+        "city": "Localhost",
+        "region": "Local Network",
+        "postal_code": "",
+        "country": "Local",
+        "country_code": "",
+        "country_flag": "🌐",
+        "isp": "Local Host / Loopback",
+        "organization": "",
+        "timezone": ""
+      }
+    },
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_address": "::1",
+    "country": "Local",
+    "country_code": "",
+    "country_flag": "🌐",
+    "city": "Localhost",
+    "region": "Local Network",
+    "postal_code": "",
+    "formatted_address": "Localhost, Local Network",
+    "isp": "Local Host / Loopback",
+    "organization": "",
+    "timezone": "",
+    "id": "491a342e-34b6-4683-b7e3-b15aa991b522",
+    "created_at": "2026-11-24T16:28:00.107Z"
+  },
+  {
+    "event_type": "dwell_time",
+    "path": "/projects/crestfield-academy",
+    "action_label": "Spent 269s on /projects/crestfield-academy",
+    "visitor_id": "vis_mw2mkj8u_opurl7c",
+    "session_id": "ses_mwuwidet_l835enk",
+    "metadata": {
+      "duration_seconds": 269,
+      "client_geo": null,
+      "environment": {
+        "network": {
+          "effective_type": "3g",
+          "downlink_mbps": 1.3,
+          "rtt_ms": 300,
+          "save_data": false
+        },
+        "display": {
+          "screen_resolution": "1920 × 1080",
+          "viewport": "1864 × 977",
+          "pixel_ratio": 1,
+          "color_depth": "24-bit",
+          "orientation": "landscape-primary",
+          "touch_points": 10,
+          "has_touch": true
+        },
+        "hardware": {
+          "cpu_cores": 4,
+          "device_memory_gb": 16
+        },
+        "locale": {
+          "language": "en-GB",
+          "languages": "en-GB, en-US, en",
+          "client_timezone": "Africa/Lagos",
+          "timezone_offset_minutes": -60
+        }
+      },
+      "attribution": {
+        "referrer_domain": "localhost"
+      },
+      "session_action_index": 4,
+      "timestamp_local": "2026-11-24T16:25:04.459Z",
+      "address": {
+        "formatted_address": "Localhost, Local Network",
+        "city": "Localhost",
+        "region": "Local Network",
+        "postal_code": "",
+        "country": "Local",
+        "country_code": "",
+        "country_flag": "🌐",
+        "isp": "Local Host / Loopback",
+        "organization": "",
+        "timezone": ""
+      }
+    },
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_address": "::1",
+    "country": "Local",
+    "country_code": "",
+    "country_flag": "🌐",
+    "city": "Localhost",
+    "region": "Local Network",
+    "postal_code": "",
+    "formatted_address": "Localhost, Local Network",
+    "isp": "Local Host / Loopback",
+    "organization": "",
+    "timezone": "",
+    "id": "d298f1c8-9a8e-4d50-b245-b53c7fb5267c",
+    "created_at": "2026-11-24T16:27:45.285Z"
+  },
+  {
+    "session_id": "ses_mwuwidet_l835enk",
+    "visitor_id": "vis_mw2mkj8u_opurl7c",
+    "event_type": "dwell_time",
+    "path": "/projects/crestfield-academy",
+    "page_title": "",
+    "referrer": "",
+    "action_label": "Spent 269s on /projects/crestfield-academy",
+    "metadata": {
+      "duration_seconds": 269,
+      "client_geo": null,
+      "environment": {
+        "network": {
+          "effective_type": "3g",
+          "downlink_mbps": 1.3,
+          "rtt_ms": 300,
+          "save_data": false
+        },
+        "display": {
+          "screen_resolution": "1920 × 1080",
+          "viewport": "1864 × 977",
+          "pixel_ratio": 1,
+          "color_depth": "24-bit",
+          "orientation": "landscape-primary",
+          "touch_points": 10,
+          "has_touch": true
+        },
+        "hardware": {
+          "cpu_cores": 4,
+          "device_memory_gb": 16
+        },
+        "locale": {
+          "language": "en-GB",
+          "languages": "en-GB, en-US, en",
+          "client_timezone": "Africa/Lagos",
+          "timezone_offset_minutes": -60
+        }
+      },
+      "attribution": {
+        "referrer_domain": "localhost"
+      },
+      "session_action_index": 4,
+      "timestamp_local": "2026-11-24T16:25:04.459Z",
+      "address": {
+        "formatted_address": "Localhost, Local Network",
+        "city": "Localhost",
+        "region": "Local Network",
+        "postal_code": "",
+        "country": "Local",
+        "country_code": "",
+        "country_flag": "🌐",
+        "isp": "Local Host / Loopback",
+        "organization": "",
+        "timezone": ""
+      }
+    },
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_address": "::1",
+    "country": "Local",
+    "country_code": "",
+    "country_flag": "🌐",
+    "city": "Localhost",
+    "region": "Local Network",
+    "postal_code": "",
+    "formatted_address": "Localhost, Local Network",
+    "isp": "Local Host / Loopback",
+    "organization": "",
+    "timezone": "",
+    "id": "0bbea32d-d65d-4301-b3e3-4166c7711ed8",
+    "created_at": "2026-11-24T16:26:22.581Z"
+  },
+  {
+    "event_type": "external_link",
+    "path": "/projects/crestfield-academy",
+    "action_label": "External Link: https://wa.me/2348123456789?text=Hello%20Crestfield%20Academy%20Admissions%2C%20I%20would%20like%20to%20book%20a%20physical%20school%20tour%20this%20week.",
+    "visitor_id": "vis_mw2mkj8u_opurl7c",
+    "session_id": "ses_mwuwidet_l835enk",
+    "metadata": {
+      "href": "https://wa.me/2348123456789?text=Hello%20Crestfield%20Academy%20Admissions%2C%20I%20would%20like%20to%20book%20a%20physical%20school%20tour%20this%20week.",
+      "client_geo": null,
+      "environment": {
+        "network": {
+          "effective_type": "3g",
+          "downlink_mbps": 1.3,
+          "rtt_ms": 300,
+          "save_data": false
+        },
+        "display": {
+          "screen_resolution": "1920 × 1080",
+          "viewport": "1864 × 977",
+          "pixel_ratio": 1,
+          "color_depth": "24-bit",
+          "orientation": "landscape-primary",
+          "touch_points": 10,
+          "has_touch": true
+        },
+        "hardware": {
+          "cpu_cores": 4,
+          "device_memory_gb": 16
+        },
+        "locale": {
+          "language": "en-GB",
+          "languages": "en-GB, en-US, en",
+          "client_timezone": "Africa/Lagos",
+          "timezone_offset_minutes": -60
+        }
+      },
+      "attribution": {
+        "referrer_domain": "localhost"
+      },
+      "session_action_index": 2,
+      "timestamp_local": "2026-11-24T16:22:37.233Z",
+      "address": {
+        "formatted_address": "Localhost, Local Network",
+        "city": "Localhost",
+        "region": "Local Network",
+        "postal_code": "",
+        "country": "Local",
+        "country_code": "",
+        "country_flag": "🌐",
+        "isp": "Local Host / Loopback",
+        "organization": "",
+        "timezone": ""
+      }
+    },
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_address": "::1",
+    "country": "Local",
+    "country_code": "",
+    "country_flag": "🌐",
+    "city": "Localhost",
+    "region": "Local Network",
+    "postal_code": "",
+    "formatted_address": "Localhost, Local Network",
+    "isp": "Local Host / Loopback",
+    "organization": "",
+    "timezone": "",
+    "id": "1e7014ce-9660-498b-8173-6d5ec2eed350",
+    "created_at": "2026-11-24T16:22:48.431Z"
+  },
+  {
+    "session_id": "ses_mwuwidet_l835enk",
+    "visitor_id": "vis_mw2mkj8u_opurl7c",
+    "event_type": "external_link",
+    "path": "/projects/crestfield-academy",
+    "page_title": "",
+    "referrer": "",
+    "action_label": "External Link: https://wa.me/2348123456789?text=Hello%20Crestfield%20Academy%20Admissions%2C%20I%20would%20like%20to%20book%20a%20physical%20school%20tour%20this%20week.",
+    "metadata": {
+      "href": "https://wa.me/2348123456789?text=Hello%20Crestfield%20Academy%20Admissions%2C%20I%20would%20like%20to%20book%20a%20physical%20school%20tour%20this%20week.",
+      "client_geo": null,
+      "environment": {
+        "network": {
+          "effective_type": "3g",
+          "downlink_mbps": 1.3,
+          "rtt_ms": 300,
+          "save_data": false
+        },
+        "display": {
+          "screen_resolution": "1920 × 1080",
+          "viewport": "1864 × 977",
+          "pixel_ratio": 1,
+          "color_depth": "24-bit",
+          "orientation": "landscape-primary",
+          "touch_points": 10,
+          "has_touch": true
+        },
+        "hardware": {
+          "cpu_cores": 4,
+          "device_memory_gb": 16
+        },
+        "locale": {
+          "language": "en-GB",
+          "languages": "en-GB, en-US, en",
+          "client_timezone": "Africa/Lagos",
+          "timezone_offset_minutes": -60
+        }
+      },
+      "attribution": {
+        "referrer_domain": "localhost"
+      },
+      "session_action_index": 2,
+      "timestamp_local": "2026-11-24T16:22:37.233Z",
+      "address": {
+        "formatted_address": "Localhost, Local Network",
+        "city": "Localhost",
+        "region": "Local Network",
+        "postal_code": "",
+        "country": "Local",
+        "country_code": "",
+        "country_flag": "🌐",
+        "isp": "Local Host / Loopback",
+        "organization": "",
+        "timezone": ""
+      }
+    },
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_address": "::1",
+    "country": "Local",
+    "country_code": "",
+    "country_flag": "🌐",
+    "city": "Localhost",
+    "region": "Local Network",
+    "postal_code": "",
+    "formatted_address": "Localhost, Local Network",
+    "isp": "Local Host / Loopback",
+    "organization": "",
+    "timezone": "",
+    "id": "803e6f48-06e7-4f0b-8872-3029f36726df",
+    "created_at": "2026-11-24T16:22:43.823Z"
+  },
+  {
+    "event_type": "page_view",
+    "path": "/projects/crestfield-academy",
+    "page_title": "Raymond Gaius | Product Designer & AI Engineer",
+    "referrer": "http://localhost:3000/admin/outreach/research",
+    "action_label": "Viewed /projects/crestfield-academy",
+    "visitor_id": "vis_mw2mkj8u_opurl7c",
+    "session_id": "ses_mwuwidet_l835enk",
+    "metadata": {
+      "client_geo": null,
+      "environment": {
+        "network": {
+          "effective_type": "4g",
+          "downlink_mbps": 3.8,
+          "rtt_ms": 200,
+          "save_data": false
+        },
+        "display": {
+          "screen_resolution": "1920 × 1080",
+          "viewport": "1864 × 977",
+          "pixel_ratio": 1,
+          "color_depth": "24-bit",
+          "orientation": "landscape-primary",
+          "touch_points": 10,
+          "has_touch": true
+        },
+        "hardware": {
+          "cpu_cores": 4,
+          "device_memory_gb": 16
+        },
+        "locale": {
+          "language": "en-GB",
+          "languages": "en-GB, en-US, en",
+          "client_timezone": "Africa/Lagos",
+          "timezone_offset_minutes": -60
+        }
+      },
+      "attribution": {
+        "referrer_domain": "localhost"
+      },
+      "session_action_index": 1,
+      "timestamp_local": "2026-11-24T16:20:35.193Z",
+      "address": {
+        "formatted_address": "Localhost, Local Network",
+        "city": "Localhost",
+        "region": "Local Network",
+        "postal_code": "",
+        "country": "Local",
+        "country_code": "",
+        "country_flag": "🌐",
+        "isp": "Local Host / Loopback",
+        "organization": "",
+        "timezone": ""
+      }
+    },
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_address": "::1",
+    "country": "Local",
+    "country_code": "",
+    "country_flag": "🌐",
+    "city": "Localhost",
+    "region": "Local Network",
+    "postal_code": "",
+    "formatted_address": "Localhost, Local Network",
+    "isp": "Local Host / Loopback",
+    "organization": "",
+    "timezone": "",
+    "id": "f8c877b3-7f97-4499-9620-1ed16de50d18",
+    "created_at": "2026-11-24T16:20:45.868Z"
+  },
+  {
+    "session_id": "ses_mwuwidet_l835enk",
+    "visitor_id": "vis_mw2mkj8u_opurl7c",
+    "event_type": "page_view",
+    "path": "/projects/crestfield-academy",
+    "page_title": "Raymond Gaius | Product Designer & AI Engineer",
+    "referrer": "http://localhost:3000/admin/outreach/research",
+    "action_label": "Viewed /projects/crestfield-academy",
+    "metadata": {
+      "client_geo": null,
+      "environment": {
+        "network": {
+          "effective_type": "4g",
+          "downlink_mbps": 3.8,
+          "rtt_ms": 200,
+          "save_data": false
+        },
+        "display": {
+          "screen_resolution": "1920 × 1080",
+          "viewport": "1864 × 977",
+          "pixel_ratio": 1,
+          "color_depth": "24-bit",
+          "orientation": "landscape-primary",
+          "touch_points": 10,
+          "has_touch": true
+        },
+        "hardware": {
+          "cpu_cores": 4,
+          "device_memory_gb": 16
+        },
+        "locale": {
+          "language": "en-GB",
+          "languages": "en-GB, en-US, en",
+          "client_timezone": "Africa/Lagos",
+          "timezone_offset_minutes": -60
+        }
+      },
+      "attribution": {
+        "referrer_domain": "localhost"
+      },
+      "session_action_index": 1,
+      "timestamp_local": "2026-11-24T16:20:35.193Z",
+      "address": {
+        "formatted_address": "Localhost, Local Network",
+        "city": "Localhost",
+        "region": "Local Network",
+        "postal_code": "",
+        "country": "Local",
+        "country_code": "",
+        "country_flag": "🌐",
+        "isp": "Local Host / Loopback",
+        "organization": "",
+        "timezone": ""
+      }
+    },
+    "device_type": "desktop",
+    "browser": "Chrome",
+    "os": "Windows",
+    "ip_address": "::1",
+    "country": "Local",
+    "country_code": "",
+    "country_flag": "🌐",
+    "city": "Localhost",
+    "region": "Local Network",
+    "postal_code": "",
+    "formatted_address": "Localhost, Local Network",
+    "isp": "Local Host / Loopback",
+    "organization": "",
+    "timezone": "",
+    "id": "7b2331f0-173a-4255-b68e-c57d1f8b4ed9",
+    "created_at": "2026-11-24T16:20:39.474Z"
+  },
+  {
     "event_type": "page_view",
     "path": "/login",
     "page_title": "Raymond Gaius | Product Designer & AI Engineer",

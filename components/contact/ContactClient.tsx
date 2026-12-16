@@ -297,16 +297,16 @@ export default function ContactClient({ settings }: ContactClientProps) {
                       <div className="min-w-0">
                         <h4 className="font-semibold text-paper text-sm sm:text-base">Email Us</h4>
                         <a
-                          href={`mailto:${settings.email || 'info@rayidatech.name.ng'}`}
+                          href={`mailto:${settings.email || 'info@rayidatech.org'}`}
                           className="text-xs sm:text-sm text-mist-1 hover:text-secondary transition-colors mt-0.5 block truncate"
                         >
-                          {settings.email || 'info@rayidatech.name.ng'}
+                          {settings.email || 'info@rayidatech.org'}
                         </a>
                         <a
-                          href="mailto:contact@rayidatech.name.ng"
+                          href="mailto:contact@rayidatech.org"
                           className="text-xs text-mist-2 hover:text-secondary transition-colors block truncate"
                         >
-                          contact@rayidatech.name.ng
+                          contact@rayidatech.org
                         </a>
                       </div>
                     </div>

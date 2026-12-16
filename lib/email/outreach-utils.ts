@@ -5,7 +5,7 @@
 import type { OutreachContact } from '@/types/outreach';
 
 export const DEFAULT_SENDER_NAME = 'Raymond Gaius';
-export const DEFAULT_SENDER_EMAIL = 'info@rayidatech.name.ng';
+export const DEFAULT_SENDER_EMAIL = 'info@rayidatech.org';
 export const DEFAULT_COMPANY_NAME = 'Rayida Tech';
 export const DEFAULT_COMPANY_LOCATION = 'Abuja, Nigeria';
 

@@ -1478,7 +1478,7 @@ export default function ProspectResearchClient({
         const proposalPath = `/proposals/${proposalData.slug}`;
         const whatsappNumber = activeProposalProspect.phone ? activeProposalProspect.phone.replace(/[^0-9]/g, '') : '';
         const whatsappShareUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-          `Hello, here is the official 1-Page Scope of Work & Proposal for ${activeProposalProspect.business_name} (${proposalData.formattedPrice}):\nhttps://rayidatech.name.ng${proposalPath}\n\nKey Highlights:\n• Package: ${proposalData.packageName}\n• Turnaround: ${proposalData.deliveryTimeline}\n• Milestones: 50% Kickoff (₦${Math.round(proposalData.totalPrice / 2).toLocaleString()}), 50% Live Launch\n\nYou can review deliverables and accept with 1 click directly on the link above.`
+          `Hello, here is the official 1-Page Scope of Work & Proposal for ${activeProposalProspect.business_name} (${proposalData.formattedPrice}):\nhttps://rayidatech.org${proposalPath}\n\nKey Highlights:\n• Package: ${proposalData.packageName}\n• Turnaround: ${proposalData.deliveryTimeline}\n• Milestones: 50% Kickoff (₦${Math.round(proposalData.totalPrice / 2).toLocaleString()}), 50% Live Launch\n\nYou can review deliverables and accept with 1 click directly on the link above.`
         )}`;
 
         return (
@@ -1587,13 +1587,13 @@ export default function ProspectResearchClient({
                   <input
                     type="text"
                     readOnly
-                    value={`https://rayidatech.name.ng${proposalPath}`}
+                    value={`https://rayidatech.org${proposalPath}`}
                     className="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 font-mono text-xs text-slate-700 outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => {
-                      navigator.clipboard.writeText(`https://rayidatech.name.ng${proposalPath}`);
+                      navigator.clipboard.writeText(`https://rayidatech.org${proposalPath}`);
                       setCopiedProposalLink(true);
                       showToast('success', 'Proposal link copied to clipboard.');
                       setTimeout(() => setCopiedProposalLink(false), 2500);
@@ -1642,7 +1642,7 @@ export default function ProspectResearchClient({
                 <button
                   type="button"
                   onClick={() => {
-                    const text = `PROPOSAL & AGREEMENT: ${activeProposalProspect.business_name}\nPackage: ${proposalData.packageName} (${proposalData.formattedPrice})\nLink: https://rayidatech.name.ng${proposalPath}\nMilestones: 50% Kickoff, 50% Launch`;
+                    const text = `PROPOSAL & AGREEMENT: ${activeProposalProspect.business_name}\nPackage: ${proposalData.packageName} (${proposalData.formattedPrice})\nLink: https://rayidatech.org${proposalPath}\nMilestones: 50% Kickoff, 50% Launch`;
                     navigator.clipboard.writeText(text);
                     setCopiedProposalText(true);
                     showToast('success', 'Proposal summary copied to clipboard.');
@@ -1685,7 +1685,7 @@ export default function ProspectResearchClient({
         const invoicePath = `/invoices/${invoiceData.id}`;
         const whatsappNumber = activeInvoiceProspect.phone ? activeInvoiceProspect.phone.replace(/[^0-9]/g, '') : '';
         const whatsappShareUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-          `Hello, here is the official Milestone Invoice ${invoiceData.invoiceNumber} for ${activeInvoiceProspect.business_name} (${invoiceData.formattedAmount}):\nhttps://rayidatech.name.ng${invoicePath}\n\nBank Remittance Instructions:\n• Bank: ${invoiceData.bankDetails.bankName}\n• Account: ${invoiceData.bankDetails.accountNumber} (${invoiceData.bankDetails.accountName})\n• Reference: ${invoiceData.bankDetails.paymentReference}\n\nPlease reply with proof of payment receipt to initiate development immediately.`
+          `Hello, here is the official Milestone Invoice ${invoiceData.invoiceNumber} for ${activeInvoiceProspect.business_name} (${invoiceData.formattedAmount}):\nhttps://rayidatech.org${invoicePath}\n\nBank Remittance Instructions:\n• Bank: ${invoiceData.bankDetails.bankName}\n• Account: ${invoiceData.bankDetails.accountNumber} (${invoiceData.bankDetails.accountName})\n• Reference: ${invoiceData.bankDetails.paymentReference}\n\nPlease reply with proof of payment receipt to initiate development immediately.`
         )}`;
 
         return (
@@ -1794,13 +1794,13 @@ export default function ProspectResearchClient({
                   <input
                     type="text"
                     readOnly
-                    value={`https://rayidatech.name.ng${invoicePath}`}
+                    value={`https://rayidatech.org${invoicePath}`}
                     className="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 font-mono text-xs text-slate-700 outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => {
-                      navigator.clipboard.writeText(`https://rayidatech.name.ng${invoicePath}`);
+                      navigator.clipboard.writeText(`https://rayidatech.org${invoicePath}`);
                       setCopiedInvoiceLink(true);
                       showToast('success', 'Invoice link copied to clipboard.');
                       setTimeout(() => setCopiedInvoiceLink(false), 2500);
@@ -1847,7 +1847,7 @@ export default function ProspectResearchClient({
                 <button
                   type="button"
                   onClick={() => {
-                    const text = `INVOICE ${invoiceData.invoiceNumber}: ${activeInvoiceProspect.business_name}\nAmount: ${invoiceData.formattedAmount}\nBank: ${invoiceData.bankDetails.bankName}\nAccount: ${invoiceData.bankDetails.accountNumber} (${invoiceData.bankDetails.accountName})\nRef: ${invoiceData.bankDetails.paymentReference}\nLink: https://rayidatech.name.ng${invoicePath}`;
+                    const text = `INVOICE ${invoiceData.invoiceNumber}: ${activeInvoiceProspect.business_name}\nAmount: ${invoiceData.formattedAmount}\nBank: ${invoiceData.bankDetails.bankName}\nAccount: ${invoiceData.bankDetails.accountNumber} (${invoiceData.bankDetails.accountName})\nRef: ${invoiceData.bankDetails.paymentReference}\nLink: https://rayidatech.org${invoicePath}`;
                     navigator.clipboard.writeText(text);
                     setCopiedInvoiceSummary(true);
                     showToast('success', 'Invoice details copied to clipboard.');

@@ -73,7 +73,7 @@ Would you be open to a brief 5-minute conversation or seeing a free visual conce
 Best regards,
 Raymond Gaius
 Founder, Rayida Tech
-https://rayidatech.name.ng`;
+https://rayidatech.org`;
 
 export default function CampaignWizardClient({
   contacts,
@@ -99,8 +99,8 @@ export default function CampaignWizardClient({
   const [body, setBody] = useState(templates[0]?.body || DEFAULT_ABUJA_TEMPLATE_BODY);
   const [provider, setProvider] = useState<EmailProvider>(settings.default_provider || 'resend');
   const [senderName, setSenderName] = useState(settings.sender_name || 'Raymond Gaius');
-  const [senderEmail, setSenderEmail] = useState(settings.sender_email || 'info@rayidatech.name.ng');
-  const [replyTo, setReplyTo] = useState(settings.reply_to || 'info@rayidatech.name.ng');
+  const [senderEmail, setSenderEmail] = useState(settings.sender_email || 'info@rayidatech.org');
+  const [replyTo, setReplyTo] = useState(settings.reply_to || 'info@rayidatech.org');
 
   // Step 3: Personalization preview index
   const [previewContactIdx, setPreviewContactIdx] = useState(0);

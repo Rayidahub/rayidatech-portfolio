@@ -370,7 +370,7 @@ export default function TeamManagementClient({
                               type="email"
                               value={tempEmailValue}
                               onChange={(e) => setTempEmailValue(e.target.value)}
-                              placeholder="name@rayidatech.name.ng"
+                              placeholder="name@rayidatech.org"
                               className="bg-white/5 border border-primary/50 rounded px-2 py-1 text-xs text-paper focus:outline-none font-mono-tight"
                               autoFocus
                               onKeyDown={(e) => {

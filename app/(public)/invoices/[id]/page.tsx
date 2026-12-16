@@ -97,7 +97,7 @@ export default async function InvoiceDetailPage({ params }: InvoicePageProps) {
                   <br />
                   Digital Architecture &amp; Conversion Systems
                   <br />
-                  contact@rayidatech.name.ng
+                  contact@rayidatech.org
                 </p>
               </div>
 

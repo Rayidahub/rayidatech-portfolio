@@ -70,7 +70,7 @@ export default function ProviderSettingsClient({ initialSettings }: ProviderSett
 
   const webhookUrl = typeof window !== 'undefined'
     ? `${window.location.origin}/api/webhooks/resend`
-    : 'https://rayidatech.name.ng/api/webhooks/resend';
+    : 'https://rayidatech.org/api/webhooks/resend';
 
   const handleCopyWebhook = () => {
     navigator.clipboard.writeText(webhookUrl);
@@ -102,7 +102,7 @@ export default function ProviderSettingsClient({ initialSettings }: ProviderSett
             </div>
 
             <p className="text-xs text-mist-1 mb-4 leading-relaxed">
-              High-throughput transactional &amp; outreach delivery with verified DKIM/SPF domain (<code className="text-secondary">rayidatech.name.ng</code>).
+              High-throughput transactional &amp; outreach delivery with verified DKIM/SPF domain (<code className="text-secondary">rayidatech.org</code>).
             </p>
           </div>
 
@@ -153,7 +153,7 @@ export default function ProviderSettingsClient({ initialSettings }: ProviderSett
             </div>
 
             <p className="text-xs text-mist-1 mb-4 leading-relaxed">
-              Direct dispatch from your Zoho business mailbox (<code className="text-amber-300">info@rayidatech.name.ng</code>) via secure SSL (port 465) or OAuth2 API.
+              Direct dispatch from your Zoho business mailbox (<code className="text-amber-300">info@rayidatech.org</code>) via secure SSL (port 465) or OAuth2 API.
             </p>
           </div>
 

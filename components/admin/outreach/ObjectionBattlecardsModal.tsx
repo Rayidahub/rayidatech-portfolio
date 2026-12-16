@@ -30,7 +30,7 @@ export const OBJECTION_BATTLECARDS: ObjectionBattlecard[] = [
 
 A parent trying to check your curriculum, fee structure, or book an admission tour at 10 PM cannot do that smoothly through Instagram DMs. A website doesn't replace your Instagram; it catches all the parents who leave Instagram and Google because there was no instant booking system.
 
-Take a look at this 30-second live demo we built for Abuja schools: https://rayidatech.name.ng/projects/crestfield-academy. Notice how parents can book a campus tour in 1 click? That's what turns casual viewers into enrolled students.`,
+Take a look at this 30-second live demo we built for Abuja schools: https://rayidatech.org/projects/crestfield-academy. Notice how parents can book a campus tour in 1 click? That's what turns casual viewers into enrolled students.`,
   },
   {
     id: 'economy_hard',
@@ -86,7 +86,7 @@ Would you prefer we secure your staging slot now so your admissions system is ca
     wordForWordScript: `I appreciate you asking that! Because we commit dedicated engineering time and server infrastructure to each client, we never build unpaid spec work.
 
 However, we eliminate 100% of your risk in two ways:
-1. You can inspect our live interactive simulation right now: https://rayidatech.name.ng/projects/crestfield-academy. That is the exact high caliber of work you will receive.
+1. You can inspect our live interactive simulation right now: https://rayidatech.org/projects/crestfield-academy. That is the exact high caliber of work you will receive.
 2. We use a 50/50 milestone agreement. Your final 50% payment is ONLY due after you have reviewed and approved your live system on our staging server.
 
 Shall I send the 1-page agreement for your review?`,

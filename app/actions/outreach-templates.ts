@@ -101,15 +101,15 @@ export async function getEmailSettings(): Promise<EmailSettings> {
   const defaults: EmailSettings = {
     default_provider: 'resend',
     sender_name: 'Raymond Gaius',
-    sender_email: 'info@rayidatech.name.ng',
-    reply_to: 'info@rayidatech.name.ng',
+    sender_email: 'info@rayidatech.org',
+    reply_to: 'info@rayidatech.org',
     test_recipient_email: 'rayidagaius@gmail.com',
     company_name: 'Rayida Tech',
     company_address: 'Abuja, Nigeria',
     zoho_host: 'smtppro.zoho.com',
     zoho_port: 465,
     zoho_secure: true,
-    zoho_username: 'info@rayidatech.name.ng',
+    zoho_username: 'info@rayidatech.org',
     resend_rate_limit_per_sec: 5,
     zoho_rate_limit_per_min: 30,
   };

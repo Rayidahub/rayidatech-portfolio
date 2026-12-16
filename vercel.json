@@ -2,8 +2,8 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.rayidatech.name.ng" }],
-      "destination": "https://rayidatech.name.ng/$1",
+      "has": [{ "type": "host", "value": "www.rayidatech.org" }],
+      "destination": "https://rayidatech.org/$1",
       "permanent": true
     }
   ]

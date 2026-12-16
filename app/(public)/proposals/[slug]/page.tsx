@@ -302,7 +302,7 @@ export default async function ProposalPage({ params }: ProposalPageProps) {
             </div>
 
             <p className="text-[11px] font-mono-tight text-slate-500 pt-2">
-              Rayida Tech • RC Registered • rayidatech.name.ng • Abuja, Nigeria
+              Rayida Tech • RC Registered • rayidatech.org • Abuja, Nigeria
             </p>
           </div>
         </Reveal>

@@ -71,7 +71,7 @@ const SAMPLE_PROJECT_ROW: Record<string, string> = {
   'Project Cover Image': 'https://rayidatech.wordpress.com/wp-content/uploads/2026/04/vertical-business-card-mockup.png',
   'Role': 'Lead Product Designer',
   'Duration': '4 Weeks',
-  'Live Link': 'https://rayidatech.name.ng/projects/flavorease-mobile-food-discovery-app',
+  'Live Link': 'https://rayidatech.org/projects/flavorease-mobile-food-discovery-app',
   'Service Category *': 'UI/UX Design',
   'Additional Tags (comma-separated)': 'Mobile App, FoodTech, Concept',
   'Featured project': 'Yes',

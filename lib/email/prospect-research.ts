@@ -785,7 +785,7 @@ export const OUTREACH_PITCH_TEMPLATES = {
     badge: 'Initial Hook',
     description: 'Initial WhatsApp outreach to open a conversation and offer a concept demo.',
     buildText: (businessName: string) =>
-      `Hello, good day.\n\nI came across ${businessName} and wanted to reach out because I noticed an opportunity to improve how your business presents itself online and how potential customers access your services.\n\nAt Rayida Tech, we help businesses build professional websites and simple digital systems that make it easier for customers to discover their services, make inquiries, and connect with them.\n\nI have a few ideas that could work particularly well for ${businessName}. I can also share a quick concept of what your digital presence could look like (similar to our Crestfield Academy prototype: https://rayidatech.name.ng/projects/crestfield-academy).\n\nWould you be open to seeing it?`,
+      `Hello, good day.\n\nI came across ${businessName} and wanted to reach out because I noticed an opportunity to improve how your business presents itself online and how potential customers access your services.\n\nAt Rayida Tech, we help businesses build professional websites and simple digital systems that make it easier for customers to discover their services, make inquiries, and connect with them.\n\nI have a few ideas that could work particularly well for ${businessName}. I can also share a quick concept of what your digital presence could look like (similar to our Crestfield Academy prototype: https://rayidatech.org/projects/crestfield-academy).\n\nWould you be open to seeing it?`,
   },
   version_b: {
     key: 'version_b',
@@ -793,7 +793,7 @@ export const OUTREACH_PITCH_TEMPLATES = {
     badge: 'Follow-Up',
     description: 'Message sent after they reply positively, linking the live concept demo.',
     buildText: (businessName: string) =>
-      `Thank you for getting back to me.\n\nOur approach is to make ${businessName} more accessible and professional online without introducing unnecessary complexity.\n\nDepending on your needs, we can create a professional website, organize your service information, integrate WhatsApp inquiries, and build a simple system for collecting customer leads or registrations.\n\nYou can inspect our live academy demonstration concept here: https://rayidatech.name.ng/projects/crestfield-academy\n\nI can show you a short tailored concept for ${businessName} so you can see the direction before making any decision.`,
+      `Thank you for getting back to me.\n\nOur approach is to make ${businessName} more accessible and professional online without introducing unnecessary complexity.\n\nDepending on your needs, we can create a professional website, organize your service information, integrate WhatsApp inquiries, and build a simple system for collecting customer leads or registrations.\n\nYou can inspect our live academy demonstration concept here: https://rayidatech.org/projects/crestfield-academy\n\nI can show you a short tailored concept for ${businessName} so you can see the direction before making any decision.`,
   },
   version_c: {
     key: 'version_c',

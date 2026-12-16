@@ -284,7 +284,7 @@ const DECK_SLIDES = [
         { num: '03', title: 'Scale with Confidence', desc: 'Transition into a recurring monthly retainer or fixed-scope rollout.' },
       ],
       contacts: {
-        email: 'info@rayidatech.name.ng',
+        email: 'info@rayidatech.org',
         altEmail: 'rayidagaius@gmail.com',
         whatsapp: 'https://wa.link/tlezg8',
       },
@@ -535,11 +535,11 @@ export default function CapabilitiesViewer() {
                 <div className="font-semibold text-paper print-title text-sm mb-1">Company Details</div>
                 <div className="flex items-center gap-2 text-mist-1 print-muted">
                   <Globe className="w-3.5 h-3.5 text-secondary" />
-                  <span>rayidatech.name.ng</span>
+                  <span>rayidatech.org</span>
                 </div>
                 <div className="flex items-center gap-2 text-mist-1 print-muted">
                   <Mail className="w-3.5 h-3.5 text-secondary" />
-                  <span>info@rayidatech.name.ng</span>
+                  <span>info@rayidatech.org</span>
                 </div>
                 <div className="flex items-center gap-2 text-mist-1 print-muted">
                   <MessageCircle className="w-3.5 h-3.5 text-secondary" />

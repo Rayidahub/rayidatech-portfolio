@@ -115,7 +115,7 @@ export function buildTeamHtmlEmail({
                 Sent by <strong>${senderName}</strong> via ${companyName} Admin Console
               </p>
               <p style="margin: 0; font-size: 11px; color: #a0aec0;">
-                Abuja, Nigeria &bull; <a href="https://rayidatech.name.ng" style="color: #8000ff; text-decoration: none;">rayidatech.name.ng</a>
+                Abuja, Nigeria &bull; <a href="https://rayidatech.org" style="color: #8000ff; text-decoration: none;">rayidatech.org</a>
               </p>
             </td>
           </tr>

@@ -25,8 +25,8 @@ function loadEnvLocal() {
 loadEnvLocal();
 
 const apiKey = process.env.RESEND_API_KEY;
-const from = process.env.EMAIL_FROM || 'Rayida Tech <info@rayidatech.name.ng>';
-const adminEmail = process.env.ADMIN_EMAIL || 'info@rayidatech.name.ng';
+const from = process.env.EMAIL_FROM || 'Rayida Tech <info@rayidatech.org>';
+const adminEmail = process.env.ADMIN_EMAIL || 'info@rayidatech.org';
 
 console.log('\n=========================================');
 console.log(' Rayida Tech — Transactional Email Test  ');
@@ -115,7 +115,7 @@ async function runLiveTest() {
             </div>
             <div class="row" style="border-bottom: none;">
               <div class="label">Message</div>
-              <div class="message-box">Hi Raymond, testing the outbound delivery pipeline from rayidatech.name.ng to info@rayidatech.name.ng. Looking forward to connecting.</div>
+              <div class="message-box">Hi Raymond, testing the outbound delivery pipeline from rayidatech.org to info@rayidatech.org. Looking forward to connecting.</div>
             </div>
             <div class="reply-banner">
               💡 <strong>Reply-To Verified:</strong> Hitting <em>Reply</em> in Zoho Mail directly replies to <strong>test.client@example.com</strong>.
@@ -138,7 +138,7 @@ async function runLiveTest() {
       `Submitted:        ${submittedAt}`,
       ``,
       `Message:`,
-      `Hi Raymond, testing the outbound delivery pipeline from rayidatech.name.ng to info@rayidatech.name.ng.`,
+      `Hi Raymond, testing the outbound delivery pipeline from rayidatech.org to info@rayidatech.org.`,
       ``,
       `Reply-To: test.client@example.com`,
     ].join('\n'),

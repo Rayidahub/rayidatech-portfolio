@@ -111,7 +111,7 @@ export default function TermsAndConditionsPage() {
                   These Terms and Conditions (&ldquo;Terms&rdquo;) constitute a legally binding agreement between you (&ldquo;User&rdquo;, &ldquo;Visitor&rdquo;, or &ldquo;Client&rdquo;) and <strong>Rayida Tech</strong> (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;).
                 </p>
                 <p>
-                  By accessing, browsing, or utilizing our website (<Link href="https://rayidatech.name.ng" className="text-secondary hover:underline">rayidatech.name.ng</Link>), or by submitting inquiries through our contact forms, you confirm that you have read, understood, and agreed to be bound by these Terms and our <Link href="/privacy-policy" className="text-secondary hover:underline">Privacy Policy</Link>. If you do not agree, you must immediately cease using the website.
+                  By accessing, browsing, or utilizing our website (<Link href="https://rayidatech.org" className="text-secondary hover:underline">rayidatech.org</Link>), or by submitting inquiries through our contact forms, you confirm that you have read, understood, and agreed to be bound by these Terms and our <Link href="/privacy-policy" className="text-secondary hover:underline">Privacy Policy</Link>. If you do not agree, you must immediately cease using the website.
                 </p>
               </div>
             </section>
@@ -308,8 +308,8 @@ export default function TermsAndConditionsPage() {
                 </p>
                 <div className="p-6 rounded-2xl bg-[#141428] border border-(--line) space-y-2 text-sm">
                   <div className="font-semibold text-paper">Rayida Tech — Legal Desk</div>
-                  <div className="text-mist-1">Email: <a href="mailto:info@rayidatech.name.ng" className="text-secondary hover:underline">info@rayidatech.name.ng</a></div>
-                  <div className="text-mist-1">Website: <a href="https://rayidatech.name.ng" className="text-secondary hover:underline">rayidatech.name.ng</a></div>
+                  <div className="text-mist-1">Email: <a href="mailto:info@rayidatech.org" className="text-secondary hover:underline">info@rayidatech.org</a></div>
+                  <div className="text-mist-1">Website: <a href="https://rayidatech.org" className="text-secondary hover:underline">rayidatech.org</a></div>
                   <div className="text-mist-1">Jurisdiction: Lagos, Federal Republic of Nigeria</div>
                 </div>
               </div>

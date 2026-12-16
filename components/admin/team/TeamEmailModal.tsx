@@ -116,7 +116,7 @@ export default function TeamEmailModal({
 
   const [provider, setProvider] = useState<EmailProvider>('resend');
   const [senderName, setSenderName] = useState('Raymond Gaius');
-  const [senderEmail, setSenderEmail] = useState('info@rayidatech.name.ng');
+  const [senderEmail, setSenderEmail] = useState('info@rayidatech.org');
   const [subject, setSubject] = useState(PRESET_TEMPLATES[0].subject);
   const [body, setBody] = useState(PRESET_TEMPLATES[0].body);
   const [previewMode, setPreviewMode] = useState(false);
@@ -185,7 +185,7 @@ export default function TeamEmailModal({
     memberId: 'sample',
     name: 'Team Member',
     role: 'Product Engineer',
-    email: 'team@rayidatech.name.ng',
+    email: 'team@rayidatech.org',
   };
 
   const renderedSubjectPreview = personalizeTeamMessage(subject, previewMember, {

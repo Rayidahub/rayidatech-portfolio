@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     title: 'Capabilities Statement & Pitch Deck | Rayida Tech',
     description:
       'High-velocity Product Design and AI Engineering. Download our 1-page capability statement or view our agency pitch deck.',
-    url: 'https://rayidatech.name.ng/capabilities',
+    url: 'https://rayidatech.org/capabilities',
     siteName: 'Rayida Tech',
     type: 'website',
   },

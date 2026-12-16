@@ -323,8 +323,8 @@ export default function CookiePolicyPage() {
                 </p>
                 <div className="p-6 rounded-2xl bg-[#141428] border border-(--line) space-y-2 text-sm">
                   <div className="font-semibold text-paper">Rayida Tech — Privacy Architecture</div>
-                  <div className="text-mist-1">Email: <a href="mailto:info@rayidatech.name.ng" className="text-secondary hover:underline">info@rayidatech.name.ng</a></div>
-                  <div className="text-mist-1">Website: <a href="https://rayidatech.name.ng" className="text-secondary hover:underline">rayidatech.name.ng</a></div>
+                  <div className="text-mist-1">Email: <a href="mailto:info@rayidatech.org" className="text-secondary hover:underline">info@rayidatech.org</a></div>
+                  <div className="text-mist-1">Website: <a href="https://rayidatech.org" className="text-secondary hover:underline">rayidatech.org</a></div>
                   <div className="text-mist-1">Jurisdiction: Lagos, Federal Republic of Nigeria</div>
                 </div>
               </div>

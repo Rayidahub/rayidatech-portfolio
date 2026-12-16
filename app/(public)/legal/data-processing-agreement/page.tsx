@@ -90,7 +90,7 @@ export default function DataProcessingAgreementPage() {
               <div className="mt-6 pt-6 border-t border-(--line) text-xs text-mist-2 space-y-2">
                 <p>Executing an enterprise client contract?</p>
                 <a
-                  href="mailto:info@rayidatech.name.ng?subject=DPA%20Execution%20Request"
+                  href="mailto:info@rayidatech.org?subject=DPA%20Execution%20Request"
                   className="inline-flex items-center gap-1.5 text-secondary hover:underline font-medium"
                 >
                   <Mail className="w-3.5 h-3.5" />

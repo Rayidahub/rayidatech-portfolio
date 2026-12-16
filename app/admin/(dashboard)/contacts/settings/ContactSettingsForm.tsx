@@ -380,7 +380,7 @@ export default function ContactSettingsForm({ initialSettings }: ContactSettings
               value={settings.website_url}
               onChange={(e) => handleInputChange('website_url', e.target.value)}
               className={inputClass}
-              placeholder="https://rayidatech.name.ng"
+              placeholder="https://rayidatech.org"
             />
           </div>
         </div>

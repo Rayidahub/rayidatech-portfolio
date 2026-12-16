@@ -21,8 +21,8 @@ export interface EmailResult {
   error?: string;
 }
 
-const DEFAULT_ADMIN_EMAIL = 'info@rayidatech.name.ng';
-const DEFAULT_EMAIL_FROM = 'Rayida Tech <info@rayidatech.name.ng>';
+const DEFAULT_ADMIN_EMAIL = 'info@rayidatech.org';
+const DEFAULT_EMAIL_FROM = 'Rayida Tech <info@rayidatech.org>';
 const BRAND_VIOLET = '#8000ff';
 const BRAND_CYAN = '#00d1ff';
 const BRAND_BG = '#1a1a2e';
@@ -104,7 +104,7 @@ export async function sendEmail({
 }
 
 /**
- * Dispatches an internal admin lead alert to info@rayidatech.name.ng
+ * Dispatches an internal admin lead alert to info@rayidatech.org
  * and an auto-acknowledgment reply to the visitor.
  */
 export async function sendContactNotification(
@@ -180,7 +180,7 @@ export async function sendContactNotification(
         </div>
       </div>
       <div class="footer">
-        Dispatched automatically from <a href="https://rayidatech.name.ng" style="color: ${BRAND_CYAN}; text-decoration: none;">Rayida Tech Portfolio</a> to ${escapeHtml(adminEmail)}.
+        Dispatched automatically from <a href="https://rayidatech.org" style="color: ${BRAND_CYAN}; text-decoration: none;">Rayida Tech Portfolio</a> to ${escapeHtml(adminEmail)}.
       </div>
     </body>
   </html>
@@ -191,7 +191,7 @@ export async function sendContactNotification(
     `RAYIDA TECH — NEW INQUIRY ALERT`,
     `============================================================`,
     ``,
-    `You have received a new contact inquiry from rayidatech.name.ng:`,
+    `You have received a new contact inquiry from rayidatech.org:`,
     ``,
     `VISITOR DETAILS:`,
     `------------------------------------------------------------`,
@@ -260,7 +260,7 @@ export async function sendContactNotification(
         </p>
       </div>
       <div class="footer">
-        Rayida Tech • Building digital experiences people can trust • <a href="https://rayidatech.name.ng" style="color: ${BRAND_CYAN}; text-decoration: none;">rayidatech.name.ng</a>
+        Rayida Tech • Building digital experiences people can trust • <a href="https://rayidatech.org" style="color: ${BRAND_CYAN}; text-decoration: none;">rayidatech.org</a>
       </div>
     </body>
   </html>
@@ -287,7 +287,7 @@ export async function sendContactNotification(
     `Best regards,`,
     `Raymond Gaius`,
     `Product Designer & AI Engineer — Rayida Tech`,
-    `Website: https://rayidatech.name.ng`,
+    `Website: https://rayidatech.org`,
     `Email: ${adminEmail}`,
   ].join('\n');
 
@@ -351,7 +351,7 @@ export async function sendNewsletterWelcome(email: string): Promise<EmailResult>
           Zero spam, pure signal. In the meantime, feel free to explore recent articles and case studies:
         </p>
         <div style="text-align: center;">
-          <a href="https://rayidatech.name.ng/blog" class="btn">Read Latest Articles</a>
+          <a href="https://rayidatech.org/blog" class="btn">Read Latest Articles</a>
         </div>
         <p style="margin-top: 20px; font-size: 14px;">
           Warmly,<br />
@@ -360,7 +360,7 @@ export async function sendNewsletterWelcome(email: string): Promise<EmailResult>
         </p>
       </div>
       <div class="footer">
-        Rayida Tech • <a href="https://rayidatech.name.ng" style="color: ${BRAND_CYAN}; text-decoration: none;">rayidatech.name.ng</a>
+        Rayida Tech • <a href="https://rayidatech.org" style="color: ${BRAND_CYAN}; text-decoration: none;">rayidatech.org</a>
       </div>
     </body>
   </html>
@@ -377,7 +377,7 @@ export async function sendNewsletterWelcome(email: string): Promise<EmailResult>
     `• AI Engineering, LLM integrations & intelligent agents`,
     `• Case studies of scalable web applications`,
     ``,
-    `Explore recent articles: https://rayidatech.name.ng/blog`,
+    `Explore recent articles: https://rayidatech.org/blog`,
     ``,
     `Warmly,`,
     `Raymond Gaius — Rayida Tech`,

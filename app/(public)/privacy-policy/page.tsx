@@ -90,11 +90,11 @@ export default function PrivacyPolicyPage() {
               <div className="mt-6 pt-6 border-t border-(--line) text-xs text-mist-2">
                 <p className="mb-2">Questions regarding your personal information?</p>
                 <a
-                  href="mailto:info@rayidatech.name.ng"
+                  href="mailto:info@rayidatech.org"
                   className="inline-flex items-center gap-1.5 text-secondary hover:underline font-medium"
                 >
                   <Mail className="w-3.5 h-3.5" />
-                  <span>info@rayidatech.name.ng</span>
+                  <span>info@rayidatech.org</span>
                 </a>
               </div>
             </GlassCard>
@@ -112,7 +112,7 @@ export default function PrivacyPolicyPage() {
                   Rayida Tech (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) is a digital technology studio and engineering consultancy registered and operating in Nigeria. We specialize in bespoke product design, artificial intelligence systems, full-stack software development, and technical consultation.
                 </p>
                 <p>
-                  This Privacy Policy outlines how we collect, store, utilize, protect, and disclose personal data when you interact with our website (<Link href="https://rayidatech.name.ng" className="text-secondary hover:underline">rayidatech.name.ng</Link>), submit project inquiries, engage our engineering services, or communicate with our team.
+                  This Privacy Policy outlines how we collect, store, utilize, protect, and disclose personal data when you interact with our website (<Link href="https://rayidatech.org" className="text-secondary hover:underline">rayidatech.org</Link>), submit project inquiries, engage our engineering services, or communicate with our team.
                 </p>
                 <p>
                   We are deeply committed to respecting your privacy, upholding data minimization, and complying with the <strong>Nigeria Data Protection Act (NDPA) 2023</strong> and the regulatory directives issued by the <strong>Nigeria Data Protection Commission (NDPC)</strong>.
@@ -194,7 +194,7 @@ export default function PrivacyPolicyPage() {
                 <p>We collect personal information through the following mechanisms:</p>
                 <ul className="list-disc pl-6 space-y-2">
                   <li><strong>Direct Submission:</strong> Information submitted via our website contact form (<Link href="/contact" className="text-secondary hover:underline">/contact</Link>) or newsletter subscription input.</li>
-                  <li><strong>Electronic Communications:</strong> Communications conducted via email (<a href="mailto:info@rayidatech.name.ng" className="text-secondary hover:underline">info@rayidatech.name.ng</a>) or verified business messaging channels (WhatsApp).</li>
+                  <li><strong>Electronic Communications:</strong> Communications conducted via email (<a href="mailto:info@rayidatech.org" className="text-secondary hover:underline">info@rayidatech.org</a>) or verified business messaging channels (WhatsApp).</li>
                   <li><strong>Automated Technologies:</strong> Client-side logging and session beacons triggered during page visits (only activated upon your consent via our Cookie Preferences system).</li>
                 </ul>
               </div>
@@ -271,7 +271,7 @@ export default function PrivacyPolicyPage() {
                 <ul className="list-disc pl-6 space-y-2">
                   <li><strong>Supabase Inc.:</strong> Cloud-hosted managed PostgreSQL database providing authenticated Row-Level Security (RLS) data storage.</li>
                   <li><strong>Resend Inc.:</strong> Transactional email delivery service utilized to dispatch administrative alerts and confirmation messages.</li>
-                  <li><strong>Zoho Corporation:</strong> Professional business email hosting (<code className="text-secondary font-mono text-xs">info@rayidatech.name.ng</code>) for client correspondence.</li>
+                  <li><strong>Zoho Corporation:</strong> Professional business email hosting (<code className="text-secondary font-mono text-xs">info@rayidatech.org</code>) for client correspondence.</li>
                   <li><strong>Vercel Inc.:</strong> Cloud application hosting, edge middleware routing, and deployment infrastructure.</li>
                   <li><strong>Public Authorities:</strong> Law enforcement, courts, or regulatory bodies (including the NDPC) solely when compelled by applicable Nigerian law or court order.</li>
                 </ul>
@@ -401,7 +401,7 @@ export default function PrivacyPolicyPage() {
                 <div className="p-4 rounded-xl bg-primary/10 border border-primary/25 mt-4">
                   <h4 className="font-semibold text-paper text-sm mb-1">How to Exercise Your Rights</h4>
                   <p className="text-xs text-mist-1 leading-relaxed">
-                    To exercise any of your statutory rights, please send an email to <a href="mailto:info@rayidatech.name.ng" className="text-secondary font-medium hover:underline">info@rayidatech.name.ng</a> with the subject line <em>&ldquo;Data Subject Rights Request&rdquo;</em>. We will acknowledge your request within 48 hours and provide a full resolution within 30 calendar days as required by the NDPA 2023.
+                    To exercise any of your statutory rights, please send an email to <a href="mailto:info@rayidatech.org" className="text-secondary font-medium hover:underline">info@rayidatech.org</a> with the subject line <em>&ldquo;Data Subject Rights Request&rdquo;</em>. We will acknowledge your request within 48 hours and provide a full resolution within 30 calendar days as required by the NDPA 2023.
                   </p>
                   <p className="text-xs text-mist-2 mt-2">
                     You also have the right to lodge a complaint with the <strong>Nigeria Data Protection Commission (NDPC)</strong> at <a href="https://ndpc.gov.ng" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">ndpc.gov.ng</a> if you believe your rights have been violated.
@@ -420,7 +420,7 @@ export default function PrivacyPolicyPage() {
                   Our website and technology services are directed exclusively at business professionals, adult clients, and individuals aged 18 and older. We do not knowingly collect, solicit, or maintain personal data from minors under the age of 18 without verifiable parental or guardian consent.
                 </p>
                 <p>
-                  If you become aware that a minor has provided us with personal information, please notify us immediately at <a href="mailto:info@rayidatech.name.ng" className="text-secondary hover:underline">info@rayidatech.name.ng</a> so we can delete such records.
+                  If you become aware that a minor has provided us with personal information, please notify us immediately at <a href="mailto:info@rayidatech.org" className="text-secondary hover:underline">info@rayidatech.org</a> so we can delete such records.
                 </p>
               </div>
             </section>
@@ -457,9 +457,9 @@ export default function PrivacyPolicyPage() {
                 </p>
                 <div className="p-6 rounded-2xl bg-[#141428] border border-(--line) space-y-2 text-sm">
                   <div className="font-semibold text-paper">Rayida Tech — Data Protection Desk</div>
-                  <div className="text-mist-1">Email: <a href="mailto:info@rayidatech.name.ng" className="text-secondary hover:underline">info@rayidatech.name.ng</a></div>
-                  <div className="text-mist-1">Data Protection Officer Designation: <span className="font-mono text-xs text-mist-2">[Designated Privacy Officer — info@rayidatech.name.ng]</span></div>
-                  <div className="text-mist-1">Website: <a href="https://rayidatech.name.ng" className="text-secondary hover:underline">rayidatech.name.ng</a></div>
+                  <div className="text-mist-1">Email: <a href="mailto:info@rayidatech.org" className="text-secondary hover:underline">info@rayidatech.org</a></div>
+                  <div className="text-mist-1">Data Protection Officer Designation: <span className="font-mono text-xs text-mist-2">[Designated Privacy Officer — info@rayidatech.org]</span></div>
+                  <div className="text-mist-1">Website: <a href="https://rayidatech.org" className="text-secondary hover:underline">rayidatech.org</a></div>
                   <div className="text-mist-1">Operating Jurisdiction: Lagos, Federal Republic of Nigeria</div>
                 </div>
               </div>

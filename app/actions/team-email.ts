@@ -69,8 +69,8 @@ export async function sendTeamDirectEmailAction(
     body,
     provider,
     senderName = 'Raymond Gaius',
-    senderEmail = 'info@rayidatech.name.ng',
-    replyTo = 'info@rayidatech.name.ng',
+    senderEmail = 'info@rayidatech.org',
+    replyTo = 'info@rayidatech.org',
   } = params;
 
   if (!recipients || recipients.length === 0) {

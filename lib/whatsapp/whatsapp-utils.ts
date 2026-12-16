@@ -36,7 +36,7 @@ Loved your offerings in {{business_type}}. Are you currently accepting new clien
 
 I help growing Abuja brands establish a standout online presence with fast, mobile-friendly websites that build instant customer trust.
 
-Feel free to check out some of our recent case studies at https://rayidatech.name.ng
+Feel free to check out some of our recent case studies at https://rayidatech.org
 
 Let me know if this is something on your radar for {{clean_business_name}}!`,
   },
