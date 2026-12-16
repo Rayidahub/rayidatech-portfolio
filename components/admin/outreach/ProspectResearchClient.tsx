@@ -463,6 +463,49 @@ export default function ProspectResearchClient({
               <span>Add Selected to Existing List ({selectedIds.size})</span>
             </button>
           )}
+
+          {selectedIds.size > 0 && (
+            <>
+              <select
+                defaultValue=""
+                onChange={(e) => {
+                  const svc = e.target.value;
+                  if (!svc) return;
+                  setProspects((prev) =>
+                    prev.map((p) =>
+                      selectedIds.has(p.id)
+                        ? { ...p, category: svc }
+                        : p
+                    )
+                  );
+                  e.target.value = '';
+                }}
+                aria-label="Tailor service for selected prospects"
+                className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-xs cursor-pointer"
+              >
+                <option value="" disabled>
+                  Tailor Service ({selectedIds.size})...
+                </option>
+                <option value="Website Design">Website Design</option>
+                <option value="Business Digital Upgrade">Business Digital Upgrade</option>
+                <option value="Brand Identity">Brand Identity</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="Social Media Management">Social Media Management</option>
+              </select>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setProspects((prev) => prev.filter((p) => !selectedIds.has(p.id)));
+                  setSelectedIds(new Set());
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-semibold transition-all cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>Delete Selected</span>
+              </button>
+            </>
+          )}
         </div>
       </div>
 
