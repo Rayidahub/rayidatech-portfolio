@@ -6,11 +6,5 @@
       "destination": "https://rayidatech.org/$1",
       "permanent": true
     }
-  ],
-  "crons": [
-    {
-      "path": "/api/cron/outreach-digest",
-      "schedule": "0 * * * *"
-    }
   ]
 }
