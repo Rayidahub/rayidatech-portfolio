@@ -460,19 +460,6 @@ export default function ProspectResearchClient({
               </Link>
             </div>
           </details>
-            <ExternalLink className="w-3 h-3" />
-          </Link>
-
-          <Link
-            href="/onboarding"
-            target="_blank"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition-all shadow-xs cursor-pointer"
-            title="Open 24-Hour Client Rapid Onboarding Portal"
-          >
-            <ClipboardList className="w-4 h-4" />
-            <span>Onboarding Portal</span>
-            <ExternalLink className="w-3 h-3" />
-          </Link>
 
           {selectedIds.size > 0 && (
             <button
