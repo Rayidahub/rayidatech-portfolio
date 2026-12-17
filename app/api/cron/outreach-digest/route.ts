@@ -11,12 +11,43 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const remotiveRes = await fetch(
-      'https://remotive.com/api/remote-jobs?limit=25',
-      { cache: 'no-store' }
-    );
-    const remotiveJson = remotiveRes.ok ? await remotiveRes.json() : { jobs: [] };
-    const allJobs = Array.isArray(remotiveJson?.jobs) ? remotiveJson.jobs : [];
+    const allJobs: Array<{ company_name: string; title: string; url: string }> = [];
+
+    try {
+      const remotiveRes = await fetch('https://remotive.com/api/remote-jobs?limit=15', { cache: 'no-store' });
+      if (remotiveRes.ok) {
+        const rJson = await remotiveRes.json();
+        for (const j of Array.isArray(rJson?.jobs) ? rJson.jobs : []) {
+          if (j?.url && j?.title) {
+            allJobs.push({ company_name: String(j.company_name || 'Company'), title: String(j.title), url: String(j.url) });
+          }
+        }
+      }
+    } catch { /* non-fatal */ }
+
+    try {
+      const rokRes = await fetch('https://remoteok.com/api', { headers: { 'User-Agent': 'RayidaTech-Digest/1.0' }, cache: 'no-store' });
+      if (rokRes.ok) {
+        const rokJson = await rokRes.json();
+        for (const j of Array.isArray(rokJson) ? rokJson.slice(1, 15) : []) {
+          if (j?.url && j?.position) {
+            allJobs.push({ company_name: String(j.company || 'Company'), title: String(j.position), url: String(j.url) });
+          }
+        }
+      }
+    } catch { /* non-fatal */ }
+
+    try {
+      const arbRes = await fetch('https://www.arbeitnow.com/api/job-board-api', { cache: 'no-store' });
+      if (arbRes.ok) {
+        const arbJson = await arbRes.json();
+        for (const j of Array.isArray(arbJson?.data) ? arbJson.data.slice(0, 15) : []) {
+          if (j?.url && j?.title) {
+            allJobs.push({ company_name: String(j.company_name || 'Company'), title: String(j.title), url: String(j.url) });
+          }
+        }
+      }
+    } catch { /* non-fatal */ }
 
     // Filter out jobs already notified in previous digests
     const serviceUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -85,7 +116,7 @@ export async function GET(req: NextRequest) {
       const jobListHtml = jobs
         .map(
           (j: Record<string, string>) =>
-            `<li><strong>${j.company_name}</strong> — ${j.title} (<a href="${j.url}">View</a>)</li>`
+            `<li><strong>${j.company_name}</strong> — ${j.title} (<a href="${siteUrl}/admin/outreach/jobs?company=${encodeURIComponent(j.company_name)}&title=${encodeURIComponent(j.title)}&url=${encodeURIComponent(j.url)}">Open &amp; Draft Apply →</a>)</li>`
         )
         .join('');
 
