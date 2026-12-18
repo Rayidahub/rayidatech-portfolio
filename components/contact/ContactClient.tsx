@@ -90,6 +90,7 @@ export default function ContactClient({ settings }: ContactClientProps) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [selectedBudget, setSelectedBudget] = useState<string>('');
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
@@ -514,6 +515,40 @@ export default function ContactClient({ settings }: ContactClientProps) {
                     </div>
 
                     {/* Row 4: Message */}
+                    <div>
+                      <span className="block text-xs font-medium text-mist-1 mb-2">
+                        Project Budget (Optional)
+                      </span>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        {[
+                          'Not Sure',
+                          'Below ₦150k',
+                          '₦150k – ₦350k',
+                          '₦350k – ₦750k',
+                          '₦750k – ₦1.5M',
+                          '₦1.5M+',
+                        ].map((b) => {
+                          const active = selectedBudget === b;
+                          return (
+                            <button
+                              key={b}
+                              type="button"
+                              onClick={() =>
+                                setSelectedBudget((prev) => (prev === b ? '' : b))
+                              }
+                              className={`px-3 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
+                                active
+                                  ? 'bg-primary text-white border-primary shadow-sm shadow-primary/25'
+                                  : 'bg-white/5 border-(--line) text-mist-1 hover:border-primary/40 hover:text-paper'
+                              }`}
+                            >
+                              {b}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
                     <div>
                       <label htmlFor="message" className="block text-xs font-medium text-mist-1 mb-1.5">
                         Message <span className="text-secondary">*</span>

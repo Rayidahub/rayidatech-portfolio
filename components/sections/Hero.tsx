@@ -22,6 +22,15 @@ export default function Hero({ slides, settings }: HeroProps) {
   const heroSlides = slides && slides.length > 0 ? slides : defaultHeroSlides;
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState(1);
+  const INDUSTRIES = ['Fintech', 'Education', 'SaaS', 'Healthcare', 'E-Commerce'];
+  const [industryIdx, setIndustryIdx] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setIndustryIdx((i) => (i + 1) % INDUSTRIES.length);
+    }, 2500);
+    return () => clearInterval(id);
+  }, []);
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotionSafe();
   const activeTheme = useActiveTheme();

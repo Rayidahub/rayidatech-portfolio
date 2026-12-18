@@ -4,6 +4,7 @@ import Services from '@/components/sections/Services';
 import PortfolioTeaser from '@/components/sections/PortfolioTeaser';
 import ComingSoon from '@/components/sections/ComingSoon';
 import Testimonials from '@/components/sections/Testimonials';
+import FAQSection from '@/components/sections/FAQSection';
 import FinalCTA from '@/components/sections/FinalCTA';
 import { createClient } from '@/lib/supabase/server';
 import { toHeroSlides, type HeroSlideRow } from '@/lib/data/hero-slides';
@@ -34,6 +35,7 @@ export default async function Home() {
       <PortfolioTeaser />
       <ComingSoon />
       <Testimonials />
+      <FAQSection />
       <FinalCTA />
     </main>
   );
