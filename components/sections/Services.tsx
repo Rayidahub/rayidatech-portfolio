@@ -99,12 +99,36 @@ export default async function Services() {
                     <p className="text-sm text-mist-1 leading-relaxed">
                       {service.description}
                     </p>
+                    <div className="mt-5 pt-3 border-t border-(--line) flex items-center justify-between text-xs font-medium text-mist-2 group-hover:text-secondary transition-colors">
+                      <span>Explore service</span>
+                      <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                    </div>
                   </GlassCard>
                 </Link>
               </Reveal>
             );
           })}
         </div>
+
+        <Reveal>
+          <div className="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-(--line)">
+            <div>
+              <p className="font-display text-lg font-semibold text-paper">
+                Not sure which service fits your goals?
+              </p>
+              <p className="text-sm text-mist-1 mt-1">
+                Get a free 15-minute website &amp; brand audit with a clear timeline and quote.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="btn-glow inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-paper transition-all hover:bg-primary/80 shrink-0 w-full sm:w-auto"
+            >
+              Request Free Audit
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </Reveal>
       </Container>
     </Section>
   );
