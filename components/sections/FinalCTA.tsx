@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Container from '@/components/ui/Container';
 import Section from '@/components/ui/Section';
 import Reveal from '@/components/ui/Reveal';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 
 export default function FinalCTA() {
   return (
@@ -43,22 +43,33 @@ export default function FinalCTA() {
               {/* Left: copy + CTA */}
               <div className="p-6 sm:p-10 md:p-14 lg:p-16 order-2 md:order-1">
                 <p className="font-mono-tight text-xs uppercase tracking-[0.25em] text-secondary mb-3">
-                  Start a project
+                  Free 15-min discovery call
                 </p>
                 <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-semibold mb-4 text-paper">
-                  Ready to Build{' '}
-                  <span className="gradient-text">Something Great?</span>
+                  Ready to Launch a Site That{' '}
+                  <span className="gradient-text">Actually Converts?</span>
                 </h2>
                 <p className="text-mist-1 text-base sm:text-lg mb-8 max-w-md leading-relaxed">
-                  Let&apos;s turn your idea into a digital solution that works.
+                  Book a free 15-minute strategy call or message me on WhatsApp—get a clear roadmap, timeline, and quote within 24 hours.
                 </p>
-                <Link
-                  href="/contact"
-                  className="btn-glow inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-sm font-semibold text-paper transition-all hover:bg-primary/80 w-full sm:w-auto text-center"
-                >
-                  Start Your Project
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <Link
+                    href="/contact"
+                    className="btn-glow inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-sm font-semibold text-paper transition-all hover:bg-primary/80 text-center"
+                  >
+                    Book Free Discovery Call
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href="https://wa.link/tlezg8"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-(--line) bg-white/5 px-6 py-3.5 text-sm font-semibold text-paper transition-all hover:bg-white/10 hover:border-(--line-strong) text-center"
+                  >
+                    <MessageCircle className="h-4 w-4 text-secondary" />
+                    Chat on WhatsApp
+                  </a>
+                </div>
               </div>
 
               {/* Right: image + glow */}
