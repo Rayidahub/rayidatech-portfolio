@@ -336,6 +336,23 @@ export default function ContactsTableClient({
             </button>
             <button
               type="button"
+              onClick={async () => {
+                const ids = Array.from(selectedIds);
+                if (ids.length === 0) return;
+                if (!confirm(`Delete ${ids.length} selected prospect(s) permanently?`)) return;
+                const res = await Promise.all(ids.map((id) => deleteOutreachContact(id)));
+                if (res.some((r) => r.success)) {
+                  setContacts((prev) => prev.filter((c) => !selectedIds.has(c.id)));
+                  setSelectedIds(new Set());
+                }
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Delete Selected ({selectedIds.size})</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setSelectedIds(new Set())}
               className="px-2.5 py-1.5 rounded-lg text-xs text-mist-2 hover:text-paper hover:bg-white/5 transition-colors cursor-pointer"
             >
