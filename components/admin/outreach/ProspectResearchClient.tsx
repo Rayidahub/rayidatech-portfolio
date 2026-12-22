@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition, useMemo } from 'react';
+import { useState, useEffect, useTransition, useMemo } from 'react';
 import Link from 'next/link';
 import {
   Compass,
@@ -75,6 +75,20 @@ export default function ProspectResearchClient({
       is_imported: p.email ? existingEmailSet.has(p.email.toLowerCase().trim()) : false,
     }));
   });
+
+  // Persist deleted curated/research prospect IDs across page reloads
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('rayida_deleted_research_prospect_ids');
+      if (!raw) return;
+      const deletedIds = new Set<string>(JSON.parse(raw));
+      if (deletedIds.size > 0) {
+        setProspectsList((prev) => prev.filter((p) => !deletedIds.has(p.id)));
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
 
   // 3. Staged newly discovered leads tray (for immediate verification and adding to existing list)
   const [stagedDiscoveredLeads, setStagedDiscoveredLeads] = useState<ProspectResearchItem[]>([]);
@@ -497,6 +511,14 @@ export default function ProspectResearchClient({
               <button
                 type="button"
                 onClick={() => {
+                  try {
+                    const raw = localStorage.getItem('rayida_deleted_research_prospect_ids');
+                    const existing: string[] = raw ? JSON.parse(raw) : [];
+                    const merged = Array.from(new Set([...existing, ...Array.from(selectedIds)]));
+                    localStorage.setItem('rayida_deleted_research_prospect_ids', JSON.stringify(merged));
+                  } catch {
+                    // Ignore storage errors
+                  }
                   setProspectsList((prev) => prev.filter((p) => !selectedIds.has(p.id)));
                   setSelectedIds(new Set());
                 }}
