@@ -19,6 +19,8 @@ import {
   AlertCircle,
   Building,
   MessageSquare,
+  Briefcase,
+  Copy,
 } from 'lucide-react';
 import type { OutreachContact, OutreachStatus } from '@/types/outreach';
 import {
@@ -78,6 +80,14 @@ export default function ContactsTableClient({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isWhatsAppModalOpen, setIsWhatsAppModalOpen] = useState(false);
   const [whatsAppContacts, setWhatsAppContacts] = useState<OutreachContact[]>([]);
+  const [linkedInContact, setLinkedInContact] = useState<OutreachContact | null>(null);
+  const [copiedField, setCopiedField] = useState<string | null>(null);
+
+  const handleCopyText = (key: string, text: string) => {
+    navigator.clipboard?.writeText(text);
+    setCopiedField(key);
+    setTimeout(() => setCopiedField(null), 2000);
+  };
   const [isPending, startTransition] = useTransition();
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -207,8 +217,47 @@ export default function ContactsTableClient({
     }
   };
 
+  const totalCount = contacts.length;
+  const contactedCount = contacts.filter((c) =>
+    ['Email Sent', 'Contacted via WhatsApp', 'Replied', 'Interested', 'Follow-Up Required'].includes(c.outreach_status)
+  ).length;
+  const repliedCount = contacts.filter((c) =>
+    ['Replied', 'Interested'].includes(c.outreach_status)
+  ).length;
+  const convertedCount = contacts.filter((c) =>
+    c.outreach_status === 'Interested'
+  ).length;
+  const replyRate = contactedCount > 0 ? Math.round((repliedCount / contactedCount) * 100) : 0;
+  const conversionRate = contactedCount > 0 ? Math.round((convertedCount / contactedCount) * 100) : 0;
+
   return (
     <div>
+      {/* Outreach Performance & ROI Summary */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+        <div className="glass rounded-xl p-4 border border-(--line)">
+          <p className="text-[11px] font-mono-tight uppercase tracking-wider text-mist-2">Total Prospects</p>
+          <p className="text-2xl font-display font-semibold text-paper mt-1">{totalCount}</p>
+        </div>
+        <div className="glass rounded-xl p-4 border border-(--line)">
+          <p className="text-[11px] font-mono-tight uppercase tracking-wider text-mist-2">Contacted</p>
+          <p className="text-2xl font-display font-semibold text-secondary mt-1">{contactedCount}</p>
+        </div>
+        <div className="glass rounded-xl p-4 border border-(--line)">
+          <p className="text-[11px] font-mono-tight uppercase tracking-wider text-mist-2">Replied</p>
+          <div className="flex items-baseline gap-2 mt-1">
+            <p className="text-2xl font-display font-semibold text-emerald-400">{repliedCount}</p>
+            <span className="text-xs text-mist-2">({replyRate}%)</span>
+          </div>
+        </div>
+        <div className="glass rounded-xl p-4 border border-(--line)">
+          <p className="text-[11px] font-mono-tight uppercase tracking-wider text-mist-2">Converted</p>
+          <div className="flex items-baseline gap-2 mt-1">
+            <p className="text-2xl font-display font-semibold text-primary">{convertedCount}</p>
+            <span className="text-xs text-mist-2">({conversionRate}%)</span>
+          </div>
+        </div>
+      </div>
+
       {/* Controls & Search Bar */}
       <div className="glass rounded-xl p-4 sm:p-5 border border-(--line) mb-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -506,6 +555,14 @@ export default function ContactsTableClient({
                             <MessageSquare className="w-3.5 h-3.5" />
                           </button>
                         )}
+                        <button
+                          type="button"
+                          onClick={() => setLinkedInContact(contact)}
+                          className="p-1.5 rounded-lg text-sky-400 hover:text-sky-300 hover:bg-sky-500/10 transition-colors cursor-pointer"
+                          title={`Generate LinkedIn pitch for ${contact.business_name}`}
+                        >
+                          <Briefcase className="w-3.5 h-3.5" />
+                        </button>
                         <button
                           type="button"
                           onClick={() => handleOpenEditModal(contact)}
@@ -828,6 +885,96 @@ export default function ContactsTableClient({
           );
         }}
       />
+
+      {/* LinkedIn Pitch Generator Modal */}
+      {linkedInContact && (() => {
+        const firstName = linkedInContact.contact_name?.split(' ')[0] || 'there';
+        const niche = linkedInContact.business_type || 'your business';
+        const area = linkedInContact.location ? ` in ${linkedInContact.location}` : '';
+        const connectionNote = `Hi ${firstName}, I came across ${linkedInContact.business_name}${area} and love what you're doing in ${niche}. I help businesses like yours turn visitors into paying clients with high-converting websites & AI workflows—would love to connect!`;
+        const followUpDm = `Thanks for connecting, ${firstName}! I noticed ${linkedInContact.business_name} has strong potential${linkedInContact.website ? ' to convert even more traffic from your current site' : ' to capture more leads with a dedicated, high-converting website'}.\n\nI run Rayida Tech (rayidatech.name.ng), where we build fast, conversion-focused web platforms for ${niche} brands. Happy to share a quick 2-minute audit with 3 specific wins for ${linkedInContact.business_name}—open to taking a look?`;
+        const searchUrl = `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(linkedInContact.business_name)}`;
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+            <div className="glass-strong rounded-2xl border border-(--line) w-full max-w-lg p-6 space-y-5 shadow-2xl">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <div className="flex items-center gap-2 text-sky-400 text-xs font-semibold uppercase tracking-wider">
+                    <Briefcase className="w-4 h-4" />
+                    <span>LinkedIn Pitch Generator</span>
+                  </div>
+                  <h3 className="text-lg font-display font-semibold text-paper mt-1">
+                    {linkedInContact.business_name}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLinkedInContact(null)}
+                  className="p-1.5 rounded-lg text-mist-2 hover:text-paper hover:bg-white/5 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="space-y-4">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-mist-1">1. Connection Request Note</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyText('note', connectionNote)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:text-secondary/80 cursor-pointer"
+                    >
+                      {copiedField === 'note' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copiedField === 'note' ? 'Copied!' : 'Copy Note'}</span>
+                    </button>
+                  </div>
+                  <p className="text-xs text-mist-1 bg-white/5 border border-(--line) rounded-xl p-3 leading-relaxed">
+                    {connectionNote}
+                  </p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-mist-1">2. Follow-Up DM</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyText('dm', followUpDm)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:text-secondary/80 cursor-pointer"
+                    >
+                      {copiedField === 'dm' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copiedField === 'dm' ? 'Copied!' : 'Copy DM'}</span>
+                    </button>
+                  </div>
+                  <p className="text-xs text-mist-1 bg-white/5 border border-(--line) rounded-xl p-3 leading-relaxed whitespace-pre-line">
+                    {followUpDm}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-(--line)">
+                <button
+                  type="button"
+                  onClick={() => setLinkedInContact(null)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-mist-2 hover:text-paper hover:bg-white/5 cursor-pointer"
+                >
+                  Close
+                </button>
+                <a
+                  href={searchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-semibold transition-all"
+                >
+                  <span>Search on LinkedIn</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
