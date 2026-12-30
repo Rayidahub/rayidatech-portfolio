@@ -21,8 +21,8 @@ export const defaultHeroSettings: HeroSettings = {
   headline: 'Technology That Moves Your Business Forward.',
   subheadline:
     'We help businesses transform ideas into practical digital solutions through software development, business automation, and technology consulting.',
-  model_url: null,
-  model_filename: null,
+  model_url: '/models/rayida-tech-logo.glb',
+  model_filename: 'rayida-tech-logo.glb',
   model_fallback_image: null,
   show_3d_model: true,
   enable_floating: true,

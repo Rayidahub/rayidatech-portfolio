@@ -92,7 +92,7 @@ export default function Hero({ settings }: HeroProps) {
           <div className="lg:col-span-6">
             {show3D ? (
               <Hero3DCanvas
-                modelUrl={settings?.model_url}
+                modelUrl={settings?.model_url || '/models/rayida-tech-logo.glb'}
                 fallbackImage={settings?.model_fallback_image}
                 enableFloating={settings?.enable_floating ?? true}
                 enableMouseInteraction={settings?.enable_mouse_interaction ?? true}
