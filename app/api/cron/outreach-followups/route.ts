@@ -34,6 +34,7 @@ export async function GET(req: NextRequest) {
   const now = Date.now();
   let day3Sent = 0;
   let day7Sent = 0;
+  let day14Sent = 0;
   let skipped = 0;
 
   for (const contact of contacts || []) {
@@ -47,8 +48,10 @@ export async function GET(req: NextRequest) {
     const firstName = contact.contact_name?.split(' ')[0] || 'there';
     const niche = contact.business_type || 'your business';
 
-    let step: 'day3' | 'day7' | null = null;
-    if (daysSince >= 7 && !tags.includes('followup_day7')) {
+    let step: 'day3' | 'day7' | 'day14' | null = null;
+    if (daysSince >= 14 && !tags.includes('followup_day14')) {
+      step = 'day14';
+    } else if (daysSince >= 7 && daysSince < 14 && !tags.includes('followup_day7')) {
       step = 'day7';
     } else if (daysSince >= 3 && daysSince < 7 && !tags.includes('followup_day3')) {
       step = 'day3';
@@ -62,7 +65,9 @@ export async function GET(req: NextRequest) {
     const subject =
       step === 'day3'
         ? `Quick follow-up: ${contact.business_name} website & growth ideas`
-        : `Final check-in: 2-min audit for ${contact.business_name}`;
+        : step === 'day7'
+          ? `2-min growth opportunity for ${contact.business_name}`
+          : `Final check-in: 2-min audit for ${contact.business_name}`;
 
     const html =
       step === 'day3'
@@ -70,10 +75,15 @@ export async function GET(req: NextRequest) {
            <p>Just bumping my previous note in case it got buried. I put together a few quick ideas on how <strong>${contact.business_name}</strong> can attract and convert more ${niche} clients online.</p>
            <p>Would you be open to a quick 15-minute call this week? You can reply here or message me directly on <a href="https://wa.link/tlezg8">WhatsApp</a>.</p>
            <p>Best,<br/>Raymond Gaius — Rayida Tech</p>`
-        : `<p>Hi ${firstName},</p>
-           <p>I won't keep filling your inbox—just wanted to leave the door open if <strong>${contact.business_name}</strong> is looking to upgrade its website or digital presence this quarter.</p>
-           <p>Whenever you're ready, you can book a free 15-minute strategy call at <a href="https://rayidatech.org/contact">rayidatech.org/contact</a> or chat on <a href="https://wa.link/tlezg8">WhatsApp</a>.</p>
-           <p>Wishing you continued growth,<br/>Raymond Gaius — Rayida Tech</p>`;
+        : step === 'day7'
+          ? `<p>Hi ${firstName},</p>
+             <p>I wanted to share a quick example of how we help ${niche} businesses turn visitors into paying clients with high-converting websites and automated workflows: <a href="https://rayidatech.org/projects/rayida-tech-automated-outreach-lead-engine">see our latest case study</a>.</p>
+             <p>Happy to walk you through a tailored 2-minute audit for <strong>${contact.business_name}</strong>—just reply here or message me on <a href="https://wa.link/tlezg8">WhatsApp</a>.</p>
+             <p>Best,<br/>Raymond Gaius — Rayida Tech</p>`
+          : `<p>Hi ${firstName},</p>
+             <p>I won't keep filling your inbox—just wanted to leave the door open if <strong>${contact.business_name}</strong> is looking to upgrade its website or digital presence this quarter.</p>
+             <p>Whenever you're ready, you can book a free 15-minute strategy call at <a href="https://rayidatech.org/contact">rayidatech.org/contact</a> or chat on <a href="https://wa.link/tlezg8">WhatsApp</a>.</p>
+             <p>Wishing you continued growth,<br/>Raymond Gaius — Rayida Tech</p>`;
 
     if (resendKey) {
       const res = await fetch('https://api.resend.com/emails', {
@@ -96,19 +106,20 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    const nextTag = step === 'day3' ? 'followup_day3' : 'followup_day7';
+    const nextTag = `followup_${step}`;
     const nextTags = Array.from(new Set([...tags, nextTag]));
 
     await supabase
       .from('outreach_contacts')
       .update({
         tags: nextTags,
-        ...(step === 'day7' ? { outreach_status: 'Follow-Up Required' } : {}),
+        ...(step === 'day14' ? { outreach_status: 'Follow-Up Required' } : {}),
       })
       .eq('id', contact.id);
 
     if (step === 'day3') day3Sent++;
-    else day7Sent++;
+    else if (step === 'day7') day7Sent++;
+    else day14Sent++;
   }
 
   return NextResponse.json({
@@ -116,6 +127,7 @@ export async function GET(req: NextRequest) {
     checked: contacts?.length || 0,
     day3Sent,
     day7Sent,
+    day14Sent,
     skipped,
   });
 }
