@@ -1,4 +1,10 @@
 {
+  "crons": [
+    {
+      "path": "/api/cron/outreach-followups",
+      "schedule": "0 9 * * *"
+    }
+  ],
   "redirects": [
     {
       "source": "/(.*)",
