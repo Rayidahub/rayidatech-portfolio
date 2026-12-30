@@ -33,7 +33,7 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://grtvnrqzmbndbjljramm.supabase.co https://*.wordpress.com https://*.google.com",
       "font-src 'self' data:",
-      "connect-src 'self' https://grtvnrqzmbndbjljramm.supabase.co https://api.resend.com https://ipwhois.app https://*.supabase.co",
+      "connect-src 'self' https://grtvnrqzmbndbjljramm.supabase.co https://api.resend.com https://ipwhois.app https://freeipapi.com https://www.gstatic.com https://*.supabase.co",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
