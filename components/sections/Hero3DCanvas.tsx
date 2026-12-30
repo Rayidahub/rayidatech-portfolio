@@ -76,18 +76,22 @@ export default function Hero3DCanvas({
     container.appendChild(renderer.domElement);
 
     // Brand-complementing studio lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
-    scene.add(ambientLight);
+    const hemiLight = new THREE.HemisphereLight(0xccccff, 0x1a1a2e, 1.1);
+    scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
-    keyLight.position.set(4, 6, 5);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    keyLight.position.set(3, 5, 6);
     scene.add(keyLight);
 
-    const purpleRim = new THREE.PointLight(0x8000ff, 2.2 * ambientGlowIntensity, 15);
-    purpleRim.position.set(-3.5, 2, -2);
+    const fillLight = new THREE.DirectionalLight(0xccccff, 1.0);
+    fillLight.position.set(-4, -2, 4);
+    scene.add(fillLight);
+
+    const purpleRim = new THREE.PointLight(0x8000ff, 2.5 * ambientGlowIntensity, 15);
+    purpleRim.position.set(-3.5, 2, 1);
     scene.add(purpleRim);
 
-    const cyanFill = new THREE.PointLight(0x00d1ff, 1.8 * ambientGlowIntensity, 15);
+    const cyanFill = new THREE.PointLight(0x00d1ff, 2.0 * ambientGlowIntensity, 15);
     cyanFill.position.set(3.5, -2, 2);
     scene.add(cyanFill);
 
@@ -161,17 +165,17 @@ export default function Hero3DCanvas({
             pivot.scale.setScalar(normalizedScale * (0.85 + 0.15 * eased));
           }
 
-          // Gentle floating motion
+          // Gentle floating motion + subtle front-facing oscillation (never flips backwards)
           if (enableFloating && !prefersReducedMotion) {
             pivot.position.y = Math.sin(elapsed * 1.4) * 0.14 * floatingIntensity;
-            pivot.rotation.y += 0.004 * rotationSpeed;
+            pivot.rotation.y = Math.sin(elapsed * 0.65 * Math.max(0.2, rotationSpeed)) * 0.28;
           }
 
           // Smooth mouse perspective
           currentMouseX += (targetMouseX - currentMouseX) * 0.06;
           currentMouseY += (targetMouseY - currentMouseY) * 0.06;
           pivot.rotation.x = currentMouseY;
-          pivot.rotation.z = -currentMouseX * 0.25;
+          pivot.rotation.z = -currentMouseX * 0.2;
 
           renderer.render(scene, camera);
         };
