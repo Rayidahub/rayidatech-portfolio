@@ -49,6 +49,24 @@ export interface HeroSettings {
   secondary_cta_label: string;
   secondary_cta_link: string;
 
+  // 3D Hero Experience fields
+  hero_mode?: '3d' | 'slides';
+  brand_identifier?: string;
+  headline?: string;
+  subheadline?: string;
+  model_url?: string | null;
+  model_filename?: string | null;
+  model_fallback_image?: string | null;
+  show_3d_model?: boolean;
+  enable_floating?: boolean;
+  enable_mouse_interaction?: boolean;
+  enable_entrance_animation?: boolean;
+  floating_intensity?: number;
+  rotation_speed?: number;
+  model_scale?: number;
+  ambient_glow_intensity?: number;
+  is_published?: boolean;
+
   show_floating_stat: boolean;
   floating_stat_value: string;
   floating_stat_label: string;

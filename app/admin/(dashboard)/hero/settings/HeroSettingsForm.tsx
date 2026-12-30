@@ -29,7 +29,11 @@ import {
   RotateCcw,
   Eye,
   SlidersHorizontal,
+  Upload,
+  Box,
+  Trash2,
 } from 'lucide-react';
+import { supabase } from '@/lib/supabase/client';
 import { updateHeroSettingsAction } from '@/app/actions/hero-settings';
 import type { HeroSettings, HeroGradientSettings } from '@/types/hero-settings';
 import type { HeroSlide } from '@/lib/data/hero-slides';
@@ -50,6 +54,49 @@ export default function HeroSettingsForm({ initialSettings, slides = [] }: HeroS
     ...initialSettings,
     gradient: mergeHeroGradientSettings(initialSettings.gradient),
   }));
+  const [uploadingModel, setUploadingModel] = useState(false);
+  const [modelError, setModelError] = useState<string | null>(null);
+
+  const handleModelUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setModelError(null);
+
+    const ext = file.name.split('.').pop()?.toLowerCase();
+    if (ext !== 'glb' && ext !== 'gltf') {
+      setModelError('Please upload a valid .glb or .gltf 3D model file.');
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      setModelError('3D model file must be under 25MB.');
+      return;
+    }
+
+    setUploadingModel(true);
+    try {
+      const filePath = `hero-models/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      const { error: uploadError } = await supabase.storage
+        .from('media')
+        .upload(filePath, file, { upsert: true });
+
+      if (uploadError) {
+        setModelError(uploadError.message);
+        return;
+      }
+
+      const { data: urlData } = supabase.storage.from('media').getPublicUrl(filePath);
+      setSettings((prev) => ({
+        ...prev,
+        model_url: urlData.publicUrl,
+        model_filename: file.name,
+        show_3d_model: true,
+      }));
+    } catch {
+      setModelError('Failed to upload 3D model.');
+    } finally {
+      setUploadingModel(false);
+    }
+  };
 
   const [isPending, startTransition] = useTransition();
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -142,6 +189,162 @@ export default function HeroSettingsForm({ initialSettings, slides = [] }: HeroS
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8 pb-16">
+      {/* ── 3D Hero Content & Model Management ── */}
+      <div className="glass rounded-2xl p-6 border border-(--line) space-y-6">
+        <div className="flex items-center justify-between gap-4 border-b border-(--line) pb-4">
+          <div className="flex items-center gap-2.5">
+            <Box className="w-5 h-5 text-secondary" />
+            <div>
+              <h2 className="font-display text-lg font-semibold text-paper">
+                3D Hero &amp; Brand Introduction
+              </h2>
+              <p className="text-xs text-mist-2">
+                Manage the two-column 3D hero headline, GLB/GLTF model, and animation controls.
+              </p>
+            </div>
+          </div>
+          <label className="inline-flex items-center gap-2 text-xs font-medium text-mist-1 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={settings.show_3d_model !== false}
+              onChange={(e) => setSettings({ ...settings, show_3d_model: e.target.checked })}
+              className="rounded border-(--line)"
+            />
+            Show 3D Model
+          </label>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-medium text-mist-1 mb-1.5">Brand Identifier</label>
+            <input
+              type="text"
+              value={settings.brand_identifier ?? 'RAYIDA TECH'}
+              onChange={(e) => setSettings({ ...settings, brand_identifier: e.target.value })}
+              className="w-full bg-white/5 border border-(--line) rounded-xl px-3.5 py-2.5 text-sm text-paper"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-mist-1 mb-1.5">Main Headline</label>
+            <input
+              type="text"
+              value={settings.headline ?? 'Technology That Moves Your Business Forward.'}
+              onChange={(e) => setSettings({ ...settings, headline: e.target.value })}
+              className="w-full bg-white/5 border border-(--line) rounded-xl px-3.5 py-2.5 text-sm text-paper"
+            />
+          </div>
+          <div className="md:col-span-2">
+            <label className="block text-xs font-medium text-mist-1 mb-1.5">Supporting Description</label>
+            <textarea
+              rows={2}
+              value={
+                settings.subheadline ??
+                'We help businesses transform ideas into practical digital solutions through software development, business automation, and technology consulting.'
+              }
+              onChange={(e) => setSettings({ ...settings, subheadline: e.target.value })}
+              className="w-full bg-white/5 border border-(--line) rounded-xl px-3.5 py-2.5 text-sm text-paper"
+            />
+          </div>
+        </div>
+
+        {/* 3D Model Upload */}
+        <div className="rounded-xl border border-(--line) bg-white/[0.02] p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold text-paper">3D Logo Model (.glb / .gltf)</p>
+              <p className="text-[11px] text-mist-2">
+                {settings.model_filename
+                  ? `Current file: ${settings.model_filename}`
+                  : settings.model_url
+                    ? 'External model URL active'
+                    : 'No 3D model uploaded yet'}
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary/85 text-white text-xs font-semibold cursor-pointer">
+                {uploadingModel ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+                <span>{uploadingModel ? 'Uploading...' : 'Upload GLB/GLTF'}</span>
+                <input
+                  type="file"
+                  accept=".glb,.gltf"
+                  onChange={handleModelUpload}
+                  className="hidden"
+                  disabled={uploadingModel}
+                />
+              </label>
+              {settings.model_url && (
+                <button
+                  type="button"
+                  onClick={() => setSettings({ ...settings, model_url: null, model_filename: null })}
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 text-xs font-semibold cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>Remove</span>
+                </button>
+              )}
+            </div>
+          </div>
+          {modelError && <p className="text-xs text-red-400">{modelError}</p>}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <input
+              type="text"
+              placeholder="Or paste GLB/GLTF URL..."
+              value={settings.model_url ?? ''}
+              onChange={(e) => setSettings({ ...settings, model_url: e.target.value || null })}
+              className="w-full bg-white/5 border border-(--line) rounded-lg px-3 py-2 text-xs text-paper"
+            />
+            <input
+              type="text"
+              placeholder="Fallback image URL (optional)..."
+              value={settings.model_fallback_image ?? ''}
+              onChange={(e) => setSettings({ ...settings, model_fallback_image: e.target.value || null })}
+              className="w-full bg-white/5 border border-(--line) rounded-lg px-3 py-2 text-xs text-paper"
+            />
+          </div>
+        </div>
+
+        {/* Animation & Visual Controls */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+          <label className="flex items-center gap-2 text-xs text-mist-1 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={settings.enable_floating !== false}
+              onChange={(e) => setSettings({ ...settings, enable_floating: e.target.checked })}
+            />
+            Floating Motion
+          </label>
+          <label className="flex items-center gap-2 text-xs text-mist-1 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={settings.enable_mouse_interaction !== false}
+              onChange={(e) => setSettings({ ...settings, enable_mouse_interaction: e.target.checked })}
+            />
+            Mouse Interaction
+          </label>
+          <label className="flex items-center gap-2 text-xs text-mist-1 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={settings.enable_entrance_animation !== false}
+              onChange={(e) => setSettings({ ...settings, enable_entrance_animation: e.target.checked })}
+            />
+            Entrance Reveal
+          </label>
+          <div>
+            <label className="block text-[11px] text-mist-2 mb-1">
+              Model Scale ({settings.model_scale ?? 1}x)
+            </label>
+            <input
+              type="range"
+              min="0.5"
+              max="1.8"
+              step="0.1"
+              value={settings.model_scale ?? 1}
+              onChange={(e) => setSettings({ ...settings, model_scale: Number(e.target.value) })}
+              className="w-full"
+            />
+          </div>
+        </div>
+      </div>
       {/* Top Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-(--line)">
         <div className="flex items-center gap-3">
