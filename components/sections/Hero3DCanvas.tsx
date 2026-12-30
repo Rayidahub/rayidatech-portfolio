@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export interface Hero3DCanvasProps {
   modelUrl?: string | null;
@@ -70,7 +71,12 @@ export default function Hero3DCanvas({
     renderer.setSize(width, height);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.25;
+
+    // Add studio environment reflections so 3D surfaces look rich & dimensional
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const envTexture = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTexture;
 
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
@@ -143,7 +149,21 @@ export default function Hero3DCanvas({
         box.getCenter(center);
 
         const maxDim = Math.max(size.x, size.y, size.z) || 1;
-        const normalizedScale = (2.6 / maxDim) * modelScale;
+        const normalizedScale = (3.1 / maxDim) * modelScale;
+
+        // Enhance material richness so the 3D logo isn't flat grey
+        model.traverse((child) => {
+          if ((child as THREE.Mesh).isMesh) {
+            const mesh = child as THREE.Mesh;
+            const mat = mesh.material as THREE.MeshStandardMaterial;
+            if (mat && mat.isMeshStandardMaterial) {
+              mat.metalness = Math.max(mat.metalness ?? 0, 0.35);
+              mat.roughness = Math.min(mat.roughness ?? 0.5, 0.28);
+              mat.envMapIntensity = 1.4;
+              mat.needsUpdate = true;
+            }
+          }
+        });
 
         model.position.sub(center);
         pivot.add(model);
@@ -160,22 +180,28 @@ export default function Hero3DCanvas({
 
           // Smooth entrance scale
           if (entranceProgress < 1) {
-            entranceProgress = Math.min(1, entranceProgress + 0.035);
+            entranceProgress = Math.min(1, entranceProgress + 0.04);
             const eased = 1 - Math.pow(1 - entranceProgress, 3);
             pivot.scale.setScalar(normalizedScale * (0.85 + 0.15 * eased));
           }
 
-          // Gentle floating motion + subtle front-facing oscillation (never flips backwards)
+          // Smooth suspended hover + gentle front-facing sway
+          let idleY = 0;
+          let idleRotY = 0;
+          let idleRotZ = 0;
           if (enableFloating && !prefersReducedMotion) {
-            pivot.position.y = Math.sin(elapsed * 1.4) * 0.14 * floatingIntensity;
-            pivot.rotation.y = Math.sin(elapsed * 0.65 * Math.max(0.2, rotationSpeed)) * 0.28;
+            idleY = Math.sin(elapsed * 1.5) * 0.16 * floatingIntensity;
+            idleRotY = Math.sin(elapsed * 0.75 * Math.max(0.25, rotationSpeed)) * 0.32;
+            idleRotZ = Math.cos(elapsed * 1.1) * 0.035;
           }
 
           // Smooth mouse perspective
-          currentMouseX += (targetMouseX - currentMouseX) * 0.06;
-          currentMouseY += (targetMouseY - currentMouseY) * 0.06;
-          pivot.rotation.x = currentMouseY;
-          pivot.rotation.z = -currentMouseX * 0.2;
+          currentMouseX += (targetMouseX - currentMouseX) * 0.08;
+          currentMouseY += (targetMouseY - currentMouseY) * 0.08;
+          pivot.position.y = idleY;
+          pivot.rotation.y = idleRotY + currentMouseX * 0.45;
+          pivot.rotation.x = currentMouseY * 0.35;
+          pivot.rotation.z = idleRotZ - currentMouseX * 0.12;
 
           renderer.render(scene, camera);
         };
@@ -206,6 +232,8 @@ export default function Hero3DCanvas({
       container.removeEventListener('pointermove', handlePointerMove);
       container.removeEventListener('pointerleave', handlePointerLeave);
       dracoLoader.dispose();
+      envTexture.dispose();
+      pmremGenerator.dispose();
       renderer.dispose();
     };
   }, [
