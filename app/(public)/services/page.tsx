@@ -19,6 +19,7 @@ import type { Service } from '@/types/service';
 import { defaultServices } from '@/lib/data/services';
 import { ServiceIcon } from '@/lib/service-icons';
 import ServicePricingPackages from '@/components/sections/ServicePricingPackages';
+import MaintenanceCarePlans from '@/components/sections/MaintenanceCarePlans';
 
 export const revalidate = 3600;
 
@@ -239,6 +240,7 @@ export default async function ServicesPage() {
 
       {/* ── Productized Pricing Packages & Retainers ── */}
       <ServicePricingPackages />
+      <MaintenanceCarePlans />
 
       {/* ── The Rayida Standard / Principles ── */}
       <Section className="bg-[var(--ink-deep)] relative overflow-hidden border-y border-(--line)">
