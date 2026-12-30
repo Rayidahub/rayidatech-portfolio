@@ -501,11 +501,13 @@ export default function ProspectResearchClient({
                 <option value="" disabled>
                   Tailor Service ({selectedIds.size})...
                 </option>
-                <option value="Website Design">Website Design</option>
-                <option value="Business Digital Upgrade">Business Digital Upgrade</option>
+                <option value="Business Automation">Business Automation</option>
+                <option value="Custom Software Development">Custom Software Development</option>
+                <option value="Website & E-commerce">Website &amp; E-commerce</option>
+                <option value="AI Integration">AI Integration</option>
+                <option value="IT Consultancy">IT Consultancy</option>
+                <option value="Software Maintenance">Software Maintenance</option>
                 <option value="Brand Identity">Brand Identity</option>
-                <option value="UI/UX Design">UI/UX Design</option>
-                <option value="Social Media Management">Social Media Management</option>
               </select>
 
               <button
