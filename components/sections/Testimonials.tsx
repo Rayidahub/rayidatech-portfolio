@@ -65,6 +65,24 @@ export default async function Testimonials() {
           </div>
         </Reveal>
 
+        {/* Client Impact & Results Strip */}
+        <Reveal>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+            <div className="glass rounded-xl p-5 text-center border border-(--line)">
+              <p className="font-display text-2xl sm:text-3xl font-semibold text-secondary">3x</p>
+              <p className="text-xs text-mist-1 mt-1">Average faster load &amp; conversion flow</p>
+            </div>
+            <div className="glass rounded-xl p-5 text-center border border-(--line)">
+              <p className="font-display text-2xl sm:text-3xl font-semibold text-paper">24h</p>
+              <p className="text-xs text-mist-1 mt-1">Project roadmap &amp; quote turnaround</p>
+            </div>
+            <div className="glass rounded-xl p-5 text-center border border-(--line)">
+              <p className="font-display text-2xl sm:text-3xl font-semibold text-secondary">100%</p>
+              <p className="text-xs text-mist-1 mt-1">Mobile-first, SEO-ready architecture</p>
+            </div>
+          </div>
+        </Reveal>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {testimonials.map((item, index) => (
             <Reveal
