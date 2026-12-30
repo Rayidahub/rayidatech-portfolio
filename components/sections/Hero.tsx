@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Code2, MessageCircle } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import type { HeroSlide } from '@/lib/data/hero-slides';
 import type { HeroSettings } from '@/types/hero-settings';
@@ -85,6 +85,28 @@ export default function Hero({ settings }: HeroProps) {
               >
                 {secondaryLabel}
               </Link>
+            </div>
+
+            <div className="flex items-center gap-4 pt-2 text-xs text-mist-2">
+              <a
+                href="https://github.com/Rayidahub"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-paper transition-colors"
+              >
+                <Code2 className="w-4 h-4" />
+                <span>GitHub</span>
+              </a>
+              <span aria-hidden="true" className="text-(--line-strong)">•</span>
+              <a
+                href="https://wa.link/tlezg8"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-secondary transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp</span>
+              </a>
             </div>
           </div>
 

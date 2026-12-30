@@ -240,6 +240,14 @@ export default function Hero3DCanvas({
         }`}
       />
 
+      {/* Soft suspended ground shadow */}
+      {loadState === 'ready' && (
+        <div
+          className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 w-44 sm:w-56 h-6 rounded-full bg-black/60 blur-xl"
+          aria-hidden="true"
+        />
+      )}
+
       {/* Fallback Image or Clean Stage */}
       {loadState !== 'ready' && (
         <div className="absolute inset-0 z-10 flex items-center justify-center">
