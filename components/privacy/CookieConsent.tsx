@@ -166,7 +166,7 @@ export default function CookieConsent() {
           aria-labelledby="cookie-preferences-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200"
         >
-          <div className="bg-[#181832] border border-(--line) rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+          <div className="bg-[var(--ink-deep)] in-data-[theme=dark]:bg-[#181832] border border-(--line) rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
             {/* Modal Header */}
             <div className="p-6 border-b border-(--line) flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -204,11 +204,11 @@ export default function CookieConsent() {
               </p>
 
               {/* Category 1: Strictly Necessary */}
-              <div className="p-4 rounded-2xl bg-[#141428] border border-(--line) flex items-start justify-between gap-4">
+              <div className="p-4 rounded-2xl bg-ink in-data-[theme=dark]:bg-[#141428] border border-(--line) flex items-start justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-paper">1. Strictly Necessary</span>
-                    <span className="text-[10px] font-mono-tight px-2 py-0.5 rounded-full bg-primary/20 text-accent-soft border border-primary/30 uppercase">
+                    <span className="text-[10px] font-mono-tight px-2 py-0.5 rounded-full bg-primary/20 text-primary in-data-[theme=dark]:text-accent-soft border border-primary/30 uppercase">
                       Always Active
                     </span>
                   </div>
@@ -225,7 +225,7 @@ export default function CookieConsent() {
               </div>
 
               {/* Category 2: Functional & Preferences */}
-              <div className="p-4 rounded-2xl bg-[#141428] border border-(--line) flex items-start justify-between gap-4">
+              <div className="p-4 rounded-2xl bg-ink in-data-[theme=dark]:bg-[#141428] border border-(--line) flex items-start justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-paper">2. Functional & Theme</span>
@@ -253,7 +253,7 @@ export default function CookieConsent() {
               </div>
 
               {/* Category 3: Analytics & Performance */}
-              <div className="p-4 rounded-2xl bg-[#141428] border border-(--line) flex items-start justify-between gap-4">
+              <div className="p-4 rounded-2xl bg-ink in-data-[theme=dark]:bg-[#141428] border border-(--line) flex items-start justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-paper">3. Analytics & Telemetry</span>
@@ -282,11 +282,11 @@ export default function CookieConsent() {
               </div>
 
               {/* Category 4: Marketing & Advertising */}
-              <div className="p-4 rounded-2xl bg-[#141428] border border-(--line) flex items-start justify-between gap-4">
+              <div className="p-4 rounded-2xl bg-ink in-data-[theme=dark]:bg-[#141428] border border-(--line) flex items-start justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-paper">4. Marketing & Ad Tracking</span>
-                    <span className="text-[10px] font-mono-tight px-2 py-0.5 rounded-full bg-paper/10 text-mist-2 border border-(--line) uppercase">
+                    <span className="text-[10px] font-mono-tight px-2 py-0.5 rounded-full bg-paper/10 text-mist-1 border border-(--line) uppercase">
                       Not Used
                     </span>
                   </div>
@@ -331,7 +331,7 @@ export default function CookieConsent() {
             </div>
 
             {/* Modal Footer */}
-            <div className="p-6 border-t border-(--line) bg-[#141428]/50 flex flex-wrap items-center justify-between gap-3">
+            <div className="p-6 border-t border-(--line) bg-ink in-data-[theme=dark]:bg-[#141428]/50 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={handleRejectNonEssential}
