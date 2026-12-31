@@ -779,12 +779,25 @@ export default function ProspectResearchClient({
                             <span className="truncate">{lead.email}</span>
                           </div>
                         )}
-                        {lead.phone && (
-                          <div className="flex items-center gap-1.5">
-                            <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                            <span>{lead.phone}</span>
-                          </div>
-                        )}
+                        {lead.phone && (() => {
+                          const cleanDigits = lead.phone.replace(/[^\d]/g, '').replace(/^0/, '234');
+                          const waText = encodeURIComponent(
+                            `Hi ${lead.business_name}, I'm Raymond from Rayida Tech (rayidatech.org). ${lead.recommended_pitch || 'We help businesses grow with modern websites, flyers, and automation.'} Would love to connect!`
+                          );
+                          const waUrl = `https://wa.me/${cleanDigits}?text=${waText}`;
+                          return (
+                            <a
+                              href={waUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 font-medium hover:underline"
+                              title={`Send direct WhatsApp message to ${lead.business_name}`}
+                            >
+                              <Phone className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                              <span>{lead.phone}</span>
+                            </a>
+                          );
+                        })()}
                       </div>
 
                       <div className="mt-2.5 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
@@ -793,22 +806,40 @@ export default function ProspectResearchClient({
                       </div>
                     </div>
 
-                    {/* Dedicated Add to Existing List Button requested by user */}
-                    <div className="pt-2">
+                    {/* Direct WhatsApp + Add to Existing List Actions */}
+                    <div className="pt-2 flex items-center gap-2">
+                      {lead.phone && (() => {
+                        const cleanDigits = lead.phone.replace(/[^\d]/g, '').replace(/^0/, '234');
+                        const waText = encodeURIComponent(
+                          `Hi ${lead.business_name}, I'm Raymond from Rayida Tech (rayidatech.org). ${lead.recommended_pitch || 'We help businesses grow with modern websites, flyers, and automation.'} Would love to connect!`
+                        );
+                        return (
+                          <a
+                            href={`https://wa.me/${cleanDigits}?text=${waText}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all shadow-xs shrink-0"
+                            title="Open direct WhatsApp chat"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5" />
+                            <span>WhatsApp</span>
+                          </a>
+                        );
+                      })()}
                       {isImported ? (
-                        <div className="w-full py-1.5 px-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5">
+                        <div className="flex-1 py-1.5 px-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5">
                           <Check className="w-3.5 h-3.5 text-emerald-600" />
-                          <span>Added to Existing List</span>
+                          <span>Added</span>
                         </div>
                       ) : (
                         <button
                           type="button"
                           onClick={() => handleImportSingle(lead)}
                           disabled={isPending}
-                          className="w-full py-2 px-3 rounded-xl bg-[#3b5bfa] hover:bg-blue-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
+                          className="flex-1 py-2 px-3 rounded-xl bg-[#3b5bfa] hover:bg-blue-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
                         >
                           <UserPlus className="w-3.5 h-3.5" />
-                          <span>+ Add to Existing List</span>
+                          <span>+ Add</span>
                         </button>
                       )}
                     </div>

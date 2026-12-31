@@ -512,22 +512,26 @@ export default function ContactsTableClient({
                       )}
                     </td>
                     <td className="px-4 py-3 text-xs font-mono-tight text-mist-1">
-                      {contact.phone ? (
-                        <div className="flex items-center gap-1.5">
-                          <span>{contact.phone}</span>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setWhatsAppContacts([contact]);
-                              setIsWhatsAppModalOpen(true);
-                            }}
-                            className="p-1 rounded text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 transition-colors cursor-pointer"
-                            title={`Chat with ${contact.business_name} on WhatsApp`}
-                          >
-                            <MessageSquare className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      ) : (
+                      {contact.phone ? (() => {
+                        const cleanDigits = contact.phone.replace(/[^\d]/g, '').replace(/^0/, '234');
+                        const waText = encodeURIComponent(
+                          `Hi ${contact.business_name}, I'm Raymond from Rayida Tech (rayidatech.org). Reaching out regarding how we can help grow your business online—are you open to a quick chat?`
+                        );
+                        return (
+                          <div className="flex items-center gap-1.5">
+                            <a
+                              href={`https://wa.me/${cleanDigits}?text=${waText}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-emerald-600 hover:text-emerald-500 hover:underline font-medium inline-flex items-center gap-1"
+                              title={`Send direct WhatsApp message to ${contact.business_name}`}
+                            >
+                              <span>{contact.phone}</span>
+                              <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+                            </a>
+                          </div>
+                        );
+                      })() : (
                         '—'
                       )}
                     </td>
