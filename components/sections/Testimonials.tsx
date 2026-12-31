@@ -46,7 +46,7 @@ export default async function Testimonials() {
 
         {/* Unified Client Impact Bar */}
         <Reveal>
-          <div className="bg-white rounded-2xl p-6 sm:p-8 mb-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 shadow-[0_1px_3px_rgba(15,17,21,0.04),0_4px_12px_rgba(15,17,21,0.03)]">
+          <div className="glass rounded-2xl p-6 sm:p-8 mb-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             <div>
               <p className="font-display text-3xl font-semibold text-paper tracking-tight">3x</p>
               <p className="text-sm text-mist-1 mt-1">Faster page load &amp; conversion flow</p>

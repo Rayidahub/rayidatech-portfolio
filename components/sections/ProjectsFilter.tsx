@@ -166,7 +166,7 @@ export default function ProjectsFilter({
             </button>
 
             {openMenu === 'category' && (
-              <div className="absolute left-0 right-0 md:w-64 top-full mt-2 z-50 rounded-xl bg-white p-1.5 shadow-xl shadow-black/10 max-h-72 overflow-y-auto space-y-0.5">
+              <div className="absolute left-0 right-0 md:w-64 top-full mt-2 z-50 rounded-xl bg-[var(--ink-deep)] p-1.5 shadow-xl shadow-black/15 max-h-72 overflow-y-auto space-y-0.5">
                 {categories.map((cat) => {
                   const active = category === cat;
                   return (
@@ -213,7 +213,7 @@ export default function ProjectsFilter({
               </button>
 
               {openMenu === 'company' && (
-                <div className="absolute left-0 right-0 md:w-56 top-full mt-2 z-50 rounded-xl bg-white p-1.5 shadow-xl shadow-black/10 max-h-72 overflow-y-auto space-y-0.5">
+                <div className="absolute left-0 right-0 md:w-56 top-full mt-2 z-50 rounded-xl bg-[var(--ink-deep)] p-1.5 shadow-xl shadow-black/15 max-h-72 overflow-y-auto space-y-0.5">
                   {['All', ...companies].map((comp) => {
                     const active = selectedCompany === comp;
                     return (
