@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Geist, Geist_Mono } from 'next/font/google';
 import { getBaseUrl } from '@/lib/url';
 import { getSiteSettings } from '@/lib/data/site-settings';
+import { buildThemeScript } from '@/lib/theme-script';
 import ActivityTracker from '@/components/analytics/ActivityTracker';
 import './globals.css';
 
@@ -107,23 +108,10 @@ export default async function RootLayout({
       <body
         className={`${inter.variable} ${geist.variable} ${geistMono.variable} text-paper antialiased`}
       >
-        {/* Prevent theme flash before hydration with admin default fallback */}
+        {/* Set the theme before first paint: light, or the visitor's own choice */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var defaultTheme = '${defaultTheme}';
-                  var allowToggle = ${allowToggle ? 'true' : 'false'};
-                  var currentVersion = ${themeVersion};
-                  var storedVersion = parseInt(localStorage.getItem('theme_version') || '0', 10);
-                  var storedTheme = localStorage.getItem('theme');
-
-                  localStorage.setItem('theme', 'light');
-                  document.documentElement.setAttribute('data-theme', 'light');
-                } catch (e) {}
-              })();
-            `,
+            __html: buildThemeScript(allowToggle, themeVersion),
           }}
         />
 

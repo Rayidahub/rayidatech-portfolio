@@ -183,6 +183,13 @@ export default function CookiePolicyPage() {
                         <td className="p-3">Remembers the visitor&apos;s preferred theme (&apos;dark&apos; or &apos;light&apos;).</td>
                       </tr>
                       <tr>
+                        <td className="p-3 font-mono text-secondary text-xs">theme_choice</td>
+                        <td className="p-3">localStorage</td>
+                        <td className="p-3"><span className="px-2 py-0.5 rounded bg-secondary/15 text-secondary text-[10px] font-mono-tight">Functional</span></td>
+                        <td className="p-3">Persistent</td>
+                        <td className="p-3">Set only when the visitor uses the theme button, so their choice is kept on later visits.</td>
+                      </tr>
+                      <tr>
                         <td className="p-3 font-mono text-secondary text-xs">theme_version</td>
                         <td className="p-3">localStorage</td>
                         <td className="p-3"><span className="px-2 py-0.5 rounded bg-secondary/15 text-secondary text-[10px] font-mono-tight">Functional</span></td>

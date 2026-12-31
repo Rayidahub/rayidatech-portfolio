@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { THEME_CHOICE_KEY } from '@/lib/theme-script';
 
 type Theme = 'dark' | 'light';
 
@@ -48,6 +49,7 @@ function setTheme(theme: Theme) {
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.setItem(THEME_KEY, theme);
+      window.localStorage.setItem(THEME_CHOICE_KEY, theme);
       const ver = window.localStorage.getItem('theme_version') || '1';
       window.localStorage.setItem('theme_version', ver);
     } catch {
