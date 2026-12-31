@@ -2,8 +2,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
-import { createClient } from '@/lib/supabase/server';
-import { requireAdminSession } from '@/lib/supabase/auth-guard';
+import { createServerClient } from '@supabase/ssr';
+import { createClient as createServiceClient } from '@supabase/supabase-js';
+import { getAdminUserByEmail, isRootSuperAdminEmail } from '@/lib/data/admin-users';
 
 const ALLOWED_FOLDERS = ['services', 'hero', 'blog', 'avatars', 'projects'];
 
@@ -32,12 +33,42 @@ function isDangerousSvg(buffer: Buffer): boolean {
 
 export async function POST(req: NextRequest) {
   try {
-    // 1. Authenticate admin user
-    const auth = await requireAdminSession();
-    if (!auth.authenticated) {
+    // 1. Authenticate admin user directly from request cookies (official @supabase/ssr Route Handler pattern)
+    const supabaseAuth = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      {
+        cookies: {
+          getAll() {
+            return req.cookies.getAll();
+          },
+          setAll() {
+            // Cookies are managed by proxy.ts
+          },
+        },
+      }
+    );
+
+    const {
+      data: { user },
+      error: authError,
+    } = await supabaseAuth.auth.getUser();
+
+    if (authError || !user?.email) {
       return NextResponse.json(
-        { error: auth.error || 'Unauthorized: Session expired. Please refresh or sign in again.' },
+        {
+          error: `Unauthorized: ${authError?.message || 'Admin session missing or expired. Please sign in again at /admin/login.'}`,
+        },
         { status: 401 }
+      );
+    }
+
+    const isRoot = isRootSuperAdminEmail(user.email);
+    const profile = await getAdminUserByEmail(user.email);
+    if (!isRoot && (!profile || profile.is_active === false)) {
+      return NextResponse.json(
+        { error: 'Forbidden: Admin access deactivated or unauthorized.' },
+        { status: 403 }
       );
     }
 
@@ -99,9 +130,15 @@ export async function POST(req: NextRequest) {
 
     // 6. Upload to Supabase Storage if bucket is configured
     try {
-      const supabase = await createClient();
+      const storageClient =
+        process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.NEXT_PUBLIC_SUPABASE_URL
+          ? createServiceClient(
+              process.env.NEXT_PUBLIC_SUPABASE_URL,
+              process.env.SUPABASE_SERVICE_ROLE_KEY
+            )
+          : supabaseAuth;
       const storagePath = `${folder}/${filename}`;
-      const { data: storageData, error: storageError } = await supabase.storage
+      const { data: storageData, error: storageError } = await storageClient.storage
         .from('hero-slides')
         .upload(storagePath, buffer, {
           contentType: file.type,
@@ -109,7 +146,7 @@ export async function POST(req: NextRequest) {
         });
 
       if (!storageError && storageData) {
-        const { data: publicUrlData } = supabase.storage
+        const { data: publicUrlData } = storageClient.storage
           .from('hero-slides')
           .getPublicUrl(storagePath);
 
