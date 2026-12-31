@@ -35,30 +35,12 @@ export default function Hero({ settings }: HeroProps) {
   const show3D = settings?.show_3d_model !== false;
 
   return (
-    <section className="relative overflow-hidden bg-[var(--ink-deep)] pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 border-b border-(--line)">
-      {/* Restrained ambient background depth */}
-      <div
-        className="pointer-events-none absolute -top-32 -left-32 w-[38rem] h-[38rem] rounded-full opacity-20 blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(128, 0, 255, 0.35) 0%, transparent 65%)',
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-32 -right-32 w-[38rem] h-[38rem] rounded-full opacity-15 blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(0, 209, 255, 0.3) 0%, transparent 65%)',
-        }}
-        aria-hidden="true"
-      />
-
+    <section className="relative overflow-hidden bg-[var(--ink-deep)] pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
       <Container size="wide" className="relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Brand Introduction */}
           <div className="lg:col-span-6 space-y-6">
-            <p className="font-mono-tight text-xs uppercase tracking-[0.28em] text-secondary">
+            <p className="font-mono-tight text-xs font-semibold uppercase tracking-[0.22em] text-primary">
               {brandIdentifier}
             </p>
 
@@ -73,7 +55,7 @@ export default function Hero({ settings }: HeroProps) {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
               <Link
                 href={primaryLink}
-                className="btn-glow inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-sm font-semibold text-paper transition-all hover:bg-primary/85 text-center"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary/90 text-center"
               >
                 {primaryLabel}
                 <ArrowRight className="w-4 h-4" />
@@ -81,7 +63,7 @@ export default function Hero({ settings }: HeroProps) {
 
               <Link
                 href={secondaryLink}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-(--line) bg-white/5 px-7 py-3.5 text-sm font-semibold text-paper transition-all hover:bg-white/10 hover:border-(--line-strong) text-center"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--ink)] px-7 py-3.5 text-sm font-semibold text-paper transition-all hover:bg-black/5 text-center"
               >
                 {secondaryLabel}
               </Link>

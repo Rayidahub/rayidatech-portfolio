@@ -323,17 +323,6 @@ export default function Hero3DCanvas({
 
   return (
     <div className="relative w-full h-[340px] sm:h-[420px] lg:h-[540px] flex items-center justify-center">
-      {/* Restrained brand atmosphere behind the logo */}
-      <div
-        className="pointer-events-none absolute inset-[8%] rounded-full blur-3xl"
-        style={{
-          opacity: Math.min(0.7, 0.25 + ambientGlowIntensity * 0.4),
-          background:
-            'radial-gradient(circle at 45% 40%, rgba(128, 0, 255, 0.35), rgba(0, 209, 255, 0.14) 55%, transparent 75%)',
-        }}
-        aria-hidden="true"
-      />
-
       <div
         ref={mountRef}
         className={`relative z-10 w-full h-full transition-opacity duration-700 ${
@@ -343,10 +332,10 @@ export default function Hero3DCanvas({
         role="img"
       />
 
-      {/* Contact shadow – scaled live by the animation loop */}
+      {/* Soft natural studio contact shadow – scaled live by the animation loop */}
       <div
         ref={shadowRef}
-        className={`pointer-events-none absolute bottom-[6%] left-1/2 w-52 sm:w-64 h-5 rounded-[50%] bg-black/70 blur-xl transition-opacity duration-700 ${
+        className={`pointer-events-none absolute bottom-[6%] left-1/2 w-52 sm:w-64 h-5 rounded-[50%] bg-black/15 blur-xl transition-opacity duration-700 ${
           loadState === 'ready' ? '' : 'opacity-0'
         }`}
         style={{ transform: 'translateX(-50%)' }}

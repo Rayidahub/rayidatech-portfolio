@@ -119,15 +119,8 @@ export default async function RootLayout({
                   var storedVersion = parseInt(localStorage.getItem('theme_version') || '0', 10);
                   var storedTheme = localStorage.getItem('theme');
 
-                  var finalTheme = defaultTheme;
-                  if (allowToggle && storedVersion >= currentVersion && (storedTheme === 'light' || storedTheme === 'dark')) {
-                    finalTheme = storedTheme;
-                  } else {
-                    localStorage.setItem('theme', defaultTheme);
-                    localStorage.setItem('theme_version', String(currentVersion));
-                  }
-
-                  document.documentElement.setAttribute('data-theme', finalTheme);
+                  localStorage.setItem('theme', 'light');
+                  document.documentElement.setAttribute('data-theme', 'light');
                 } catch (e) {}
               })();
             `,

@@ -9,37 +9,38 @@
   prioritized again.
 */
 :root {
-  --ink: #f8f7fb; /* page background */
-  --ink-deep: #ffffff; /* lighter layer for depth — section dividers, recessed panels */
-  --paper: #11111a; /* primary text */
+  --ink: #f8f9fa; /* ultra-light cool grey page background */
+  --ink-deep: #ffffff; /* pure crisp white primary surface */
+  --paper: #0f1115; /* deep charcoal primary text */
 
-  --primary: #7000e0; /* violet — primary accent, CTAs, links */
-  --primary-rgb: 112, 0, 224;
-  --secondary: #00a8cc; /* cyan — secondary accent, used for highlights/gradients */
-  --secondary-rgb: 0, 168, 204;
-  --accent-soft: #e6e6ff; /* soft lavender, used for subtle tints/hover states */
+  --primary: #6d28d9; /* restrained Rayida violet — primary accent, CTAs */
+  --primary-rgb: 109, 40, 217;
+  --secondary: #4f46e5; /* restrained indigo — secondary accent */
+  --secondary-rgb: 79, 70, 229;
+  --accent-soft: #ede9fe; /* soft tint for subtle active states */
 
-  --signal: var(--primary); /* kept as alias so existing components referencing "signal" still work */
+  --signal: var(--primary);
   --signal-rgb: var(--primary-rgb);
-  --signal-dim: rgba(112, 0, 224, 0.1);
-  --signal-dim-strong: rgba(112, 0, 224, 0.18);
+  --signal-dim: rgba(109, 40, 217, 0.08);
+  --signal-dim-strong: rgba(109, 40, 217, 0.14);
 
-  --mist-1: #55556b; /* body copy */
-  --mist-2: #888899; /* captions, metadata */
+  --mist-1: #4b5563; /* crisp slate body copy */
+  --mist-2: #6b7280; /* captions, metadata */
 
-  --line: rgba(17, 17, 26, 0.08);
-  --line-strong: rgba(17, 17, 26, 0.16);
+  /* Borderless architectural surfaces — no razor-thin borders */
+  --line: transparent;
+  --line-strong: transparent;
 
-  --glass-bg: rgba(255, 255, 255, 0.65);
-  --glass-bg-strong: rgba(255, 255, 255, 0.85);
+  --glass-bg: #ffffff;
+  --glass-bg-strong: #ffffff;
 
-  --bg-overlay: rgba(248, 247, 251, 0.82);
-  --bg-blur: 60px;
+  --bg-overlay: rgba(255, 255, 255, 0.92);
+  --bg-blur: 0px;
 
-  /* Decorative glow wash intensity — much lighter on white than on navy */
-  --glow-1: 0.10;
-  --glow-2: 0.06;
-  --glow-3: 0.05;
+  /* Zero neon glow washes */
+  --glow-1: 0;
+  --glow-2: 0;
+  --glow-3: 0;
 
   /* Section rhythm — generous, Linear-style spacing */
   --section-py: clamp(5rem, 10vw, 9rem);
@@ -182,15 +183,14 @@ body {
 /* Glass surface utility — used sparingly: nav, cards, the status pill */
 .glass {
   background: var(--glass-bg);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(80px);
+  border: none;
+  box-shadow: 0 2px 16px -2px rgba(15, 17, 21, 0.05), 0 1px 4px -1px rgba(15, 17, 21, 0.03);
 }
 
 .glass-strong {
   background: var(--glass-bg-strong);
-  border: 1px solid var(--line-strong);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  border: none;
+  box-shadow: 0 8px 30px -4px rgba(15, 17, 21, 0.07), 0 2px 8px -2px rgba(15, 17, 21, 0.04);
 }
 
 /* Signature element: pulsing availability dot */
