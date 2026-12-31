@@ -34,15 +34,7 @@ export default async function Services() {
   if (services.length === 0) return null;
 
   return (
-    <Section className="bg-[var(--ink-deep)] relative overflow-hidden">
-      {/* Background gradient mesh */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        aria-hidden="true"
-      >
-        <div className="absolute -top-[20%] -left-[10%] w-[45rem] h-[45rem] rounded-full bg-radial-glow from-primary/[0.05] via-transparent to-transparent blur-3xl" />
-        <div className="absolute -bottom-[20%] -right-[10%] w-[45rem] h-[45rem] rounded-full bg-radial-glow from-secondary/[0.05] via-transparent to-transparent blur-3xl" />
-      </div>
+    <Section className="bg-[var(--ink)] relative overflow-hidden">
       <Container size="wide">
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">

@@ -285,9 +285,9 @@ body {
               border-color 0.3s ease;
 }
 .card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 30px rgba(var(--primary-rgb), 0.15),
-              0 2px 8px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px rgba(15, 17, 21, 0.08),
+              0 4px 10px -4px rgba(15, 17, 21, 0.04);
 }
 
 /* Icon hover: scale + glow */
@@ -295,8 +295,7 @@ body {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .icon-hover:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.3);
+  transform: scale(1.05);
 }
 
 /* Animated gradient border — rotates gradient for shimmer effect */
