@@ -64,6 +64,15 @@ export default function ProductForm({ initialProduct, mode }: ProductFormProps) 
   const [tagline, setTagline] = useState(initialProduct?.tagline || '');
   const [slug, setSlug] = useState(initialProduct?.slug || '');
   const [category, setCategory] = useState(initialProduct?.category || 'AI & Intelligence');
+  const [customCategoryMode, setCustomCategoryMode] = useState(false);
+  const [customCategories, setCustomCategories] = useState<string[]>(() => {
+    const base = PRODUCT_CATEGORIES.filter((c) => c !== 'All') as string[];
+    const initCat = initialProduct?.category?.trim();
+    if (initCat && !base.includes(initCat)) {
+      return [...base, initCat];
+    }
+    return base;
+  });
   const [status, setStatus] = useState<'coming_soon' | 'live' | 'beta'>((initialProduct?.status as any) || 'coming_soon');
   const [badge, setBadge] = useState(initialProduct?.badge || '');
   const [launchDate, setLaunchDate] = useState(
@@ -328,18 +337,57 @@ export default function ProductForm({ initialProduct, mode }: ProductFormProps) 
             </div>
 
             <div className="md:col-span-5">
-              <label className="block text-xs font-mono-tight text-mist-1 mb-1.5">Category *</label>
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-[var(--ink-deep)] border border-(--line) rounded-xl px-3.5 py-2.5 text-sm text-paper focus:outline-none focus:border-secondary transition-colors"
-              >
-                {PRODUCT_CATEGORIES.filter((c) => c !== 'All').map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-xs font-mono-tight text-mist-1">Category *</label>
+                {customCategoryMode && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCustomCategoryMode(false);
+                      if (!category.trim()) setCategory('AI & Intelligence');
+                    }}
+                    className="text-[11px] font-medium text-secondary hover:underline cursor-pointer"
+                  >
+                    Choose from list
+                  </button>
+                )}
+              </div>
+              {customCategoryMode ? (
+                <input
+                  type="text"
+                  required
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  onBlur={() => {
+                    const trimmed = category.trim();
+                    if (trimmed && !customCategories.includes(trimmed)) {
+                      setCustomCategories((prev) => [...prev, trimmed]);
+                    }
+                  }}
+                  placeholder="e.g. Design & Creative Studio"
+                  className="w-full bg-white/5 border border-(--line) rounded-xl px-3.5 py-2.5 text-sm text-paper placeholder:text-mist-2 focus:outline-none focus:border-secondary transition-colors"
+                />
+              ) : (
+                <select
+                  value={category}
+                  onChange={(e) => {
+                    if (e.target.value === '__custom__') {
+                      setCustomCategoryMode(true);
+                      setCategory('');
+                    } else {
+                      setCategory(e.target.value);
+                    }
+                  }}
+                  className="w-full bg-[var(--ink-deep)] border border-(--line) rounded-xl px-3.5 py-2.5 text-sm text-paper focus:outline-none focus:border-secondary transition-colors"
+                >
+                  {customCategories.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                  <option value="__custom__">+ Add Custom Category...</option>
+                </select>
+              )}
             </div>
 
             <div className="md:col-span-4">
