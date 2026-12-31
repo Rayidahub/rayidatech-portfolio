@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     const auth = await requireAdminSession();
     if (!auth.authenticated) {
       return NextResponse.json(
-        { error: 'Unauthorized: Admin authentication required to upload files.' },
+        { error: auth.error || 'Unauthorized: Session expired. Please refresh or sign in again.' },
         { status: 401 }
       );
     }

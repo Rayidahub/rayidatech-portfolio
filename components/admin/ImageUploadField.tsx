@@ -38,6 +38,7 @@ export default function ImageUploadField({
 
       const res = await fetch('/api/upload', {
         method: 'POST',
+        credentials: 'same-origin',
         body: formData,
       });
 
