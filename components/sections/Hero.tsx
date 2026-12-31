@@ -85,14 +85,20 @@ export default function Hero({ settings }: HeroProps) {
 
           {/* Right Column: Hero Visual */}
           <div className="md:col-span-6 flex items-center justify-center">
-            <div className="relative w-full max-w-[584px] aspect-[584/540] flex items-center justify-center">
+            <div
+              className="relative w-full max-w-[520px] aspect-square flex items-center justify-center overflow-hidden"
+              style={{
+                maskImage: 'radial-gradient(circle at center, black 52%, transparent 82%)',
+                WebkitMaskImage: 'radial-gradient(circle at center, black 52%, transparent 82%)',
+              }}
+            >
               <Image
                 src={heroImage}
                 alt="Rayida Tech Visual"
                 fill
                 priority
-                className="object-contain hero-float"
-                sizes="(max-width: 768px) 100vw, 584px"
+                className="object-contain scale-110 animate-[spin_36s_linear_infinite] motion-reduce:animate-none"
+                sizes="(max-width: 768px) 100vw, 520px"
               />
             </div>
           </div>
