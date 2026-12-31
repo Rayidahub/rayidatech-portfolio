@@ -6,6 +6,11 @@ import Container from '@/components/ui/Container';
 import type { HeroSlide } from '@/lib/data/hero-slides';
 import type { HeroSettings } from '@/types/hero-settings';
 
+// Glow artwork: only suits the dark theme
+const DARK_LOGO = '/img/rayida-logo-swirl-transparent.gif';
+// Navy lettering with soft transparent edges, made for the white hero
+const LIGHT_LOGO = '/img/rayida-logo-light';
+
 interface HeroProps {
   slides?: HeroSlide[];
   settings?: HeroSettings;
@@ -22,7 +27,11 @@ export default function Hero({ settings }: HeroProps) {
   const primaryLink = settings?.primary_cta_link || '/services';
   const secondaryLabel = settings?.secondary_cta_label || 'Start a Project';
   const secondaryLink = settings?.secondary_cta_link || '/contact';
-  const heroImage = settings?.model_fallback_image || '/img/rayida-logo-swirl-transparent.gif';
+  // An image set in Admin → Hero Settings replaces the logo in both themes
+  const customImage =
+    settings?.model_fallback_image && settings.model_fallback_image !== DARK_LOGO
+      ? settings.model_fallback_image
+      : null;
 
   return (
     <section className="relative overflow-hidden bg-[var(--ink-deep)] pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
@@ -85,11 +94,41 @@ export default function Hero({ settings }: HeroProps) {
           {/* Right Column: Hero Visual */}
           <div className="md:col-span-6 flex items-center justify-center">
             <div className="relative w-full max-w-[560px] flex items-center justify-center">
-              <img
-                src={heroImage}
-                alt="Rayida Tech Visual"
-                className="w-full h-auto object-contain"
-              />
+              {customImage ? (
+                <img
+                  src={customImage}
+                  alt="Rayida Tech Visual"
+                  className="w-full h-auto object-contain"
+                />
+              ) : (
+                <>
+                  {/* CSS shows one per theme; lazy loading stops the hidden one downloading */}
+                  <picture className="logo-light w-full">
+                    <source
+                      media="(prefers-reduced-motion: reduce)"
+                      srcSet={`${LIGHT_LOGO}-still.webp`}
+                      type="image/webp"
+                    />
+                    <source srcSet={`${LIGHT_LOGO}.avif`} type="image/avif" />
+                    <img
+                      src={`${LIGHT_LOGO}.webp`}
+                      alt="Rayida Tech: Learn Connect & Earn"
+                      width={1120}
+                      height={700}
+                      loading="lazy"
+                      className="w-full h-auto object-contain"
+                    />
+                  </picture>
+                  <img
+                    src={DARK_LOGO}
+                    alt="Rayida Tech: Learn Connect & Earn"
+                    width={640}
+                    height={360}
+                    loading="lazy"
+                    className="logo-dark w-full h-auto object-contain"
+                  />
+                </>
+              )}
             </div>
           </div>
         </div>
