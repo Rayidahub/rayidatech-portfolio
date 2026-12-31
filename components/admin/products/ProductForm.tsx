@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Save, Plus, Trash2, Globe, Sparkles, Loader2 } from 'lucide-react';
+import { ArrowLeft, Save, Plus, Trash2, Globe, Sparkles, Loader2, Upload, ImageIcon } from 'lucide-react';
+import { supabase } from '@/lib/supabase/client';
 import type { EcosystemProduct, ProductInput } from '@/types/ecosystem-product';
 import { createProductAction, updateProductAction } from '@/app/actions/products';
 import ImageUploadField from '@/components/admin/ImageUploadField';
@@ -19,8 +20,47 @@ export default function ProductForm({ initialProduct, mode }: ProductFormProps) 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const isImageUrl = (val?: string | null) =>
+    Boolean(val && (/^https?:\/\//i.test(val.trim()) || val.trim().startsWith('/')));
+
   const [name, setName] = useState(initialProduct?.name || '');
   const [emoji, setEmoji] = useState(initialProduct?.emoji || '⚡');
+  const [iconMode, setIconMode] = useState<'emoji' | 'image'>(
+    isImageUrl(initialProduct?.emoji) ? 'image' : 'emoji'
+  );
+  const [uploadingIcon, setUploadingIcon] = useState(false);
+
+  const handleIconUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setError(null);
+    if (!file.type.startsWith('image/')) {
+      setError('Please select a valid image file (PNG, SVG, JPG, WebP).');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Icon image must be under 5MB.');
+      return;
+    }
+    setUploadingIcon(true);
+    try {
+      const filePath = `product-icons/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      const { error: uploadErr } = await supabase.storage
+        .from('media')
+        .upload(filePath, file, { upsert: true });
+      if (uploadErr) {
+        setError(uploadErr.message);
+        return;
+      }
+      const { data: urlData } = supabase.storage.from('media').getPublicUrl(filePath);
+      setEmoji(urlData.publicUrl);
+      setIconMode('image');
+    } catch {
+      setError('Failed to upload icon image.');
+    } finally {
+      setUploadingIcon(false);
+    }
+  };
   const [tagline, setTagline] = useState(initialProduct?.tagline || '');
   const [slug, setSlug] = useState(initialProduct?.slug || '');
   const [category, setCategory] = useState(initialProduct?.category || 'AI & Intelligence');
@@ -186,20 +226,73 @@ export default function ProductForm({ initialProduct, mode }: ProductFormProps) 
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-            <div className="md:col-span-2">
-              <label className="block text-xs font-mono-tight text-mist-1 mb-1.5">Emoji / Icon *</label>
-              <input
-                type="text"
-                required
-                value={emoji}
-                onChange={(e) => setEmoji(e.target.value)}
-                maxLength={8}
-                className="w-full text-center bg-white/5 border border-(--line) rounded-xl px-3 py-2.5 text-2xl text-paper focus:outline-none focus:border-secondary transition-colors"
-                placeholder="⚡"
-              />
+            <div className="md:col-span-3">
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-xs font-mono-tight text-mist-1">Emoji / Icon *</label>
+                <div className="inline-flex rounded-lg border border-(--line) bg-white/5 p-0.5 text-[10px]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIconMode('emoji');
+                      if (isImageUrl(emoji)) setEmoji('⚡');
+                    }}
+                    className={`px-2 py-0.5 rounded-md font-medium cursor-pointer transition-colors ${
+                      iconMode === 'emoji' ? 'bg-primary text-white' : 'text-mist-2 hover:text-paper'
+                    }`}
+                  >
+                    Emoji
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIconMode('image')}
+                    className={`px-2 py-0.5 rounded-md font-medium cursor-pointer transition-colors ${
+                      iconMode === 'image' ? 'bg-primary text-white' : 'text-mist-2 hover:text-paper'
+                    }`}
+                  >
+                    Image
+                  </button>
+                </div>
+              </div>
+
+              {iconMode === 'emoji' ? (
+                <input
+                  type="text"
+                  required
+                  value={isImageUrl(emoji) ? '' : emoji}
+                  onChange={(e) => setEmoji(e.target.value)}
+                  maxLength={8}
+                  className="w-full text-center bg-white/5 border border-(--line) rounded-xl px-3 py-2.5 text-2xl text-paper focus:outline-none focus:border-secondary transition-colors"
+                  placeholder="⚡"
+                />
+              ) : (
+                <div className="flex items-center gap-2">
+                  <div className="w-11 h-11 rounded-xl border border-(--line) bg-white/5 flex items-center justify-center overflow-hidden shrink-0">
+                    {isImageUrl(emoji) ? (
+                      <img src={emoji} alt="Icon preview" className="w-full h-full object-contain p-1" />
+                    ) : (
+                      <ImageIcon className="w-4 h-4 text-mist-2" />
+                    )}
+                  </div>
+                  <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-(--line) bg-white/5 hover:border-secondary text-xs font-medium text-paper cursor-pointer transition-colors">
+                    {uploadingIcon ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Upload className="w-3.5 h-3.5 text-secondary" />
+                    )}
+                    <span>{uploadingIcon ? 'Uploading...' : isImageUrl(emoji) ? 'Replace' : 'Upload Icon'}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleIconUpload}
+                      className="hidden"
+                      disabled={uploadingIcon}
+                    />
+                  </label>
+                </div>
+              )}
             </div>
 
-            <div className="md:col-span-6">
+            <div className="md:col-span-5">
               <label className="block text-xs font-mono-tight text-mist-1 mb-1.5">Product Name *</label>
               <input
                 type="text"

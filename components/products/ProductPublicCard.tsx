@@ -36,8 +36,12 @@ export default function ProductPublicCard({ product, onOpenWaitlist }: ProductPu
       <div className="space-y-5">
         {/* Top Meta Header */}
         <div className="flex items-start justify-between gap-3 flex-wrap">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl bg-white/5 border border-(--line) group-hover:scale-105 group-hover:border-secondary/40 transition-all duration-300 shadow-inner">
-            {product.emoji || '🚀'}
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl bg-white/5 border border-(--line) group-hover:scale-105 group-hover:border-secondary/40 transition-all duration-300 shadow-inner overflow-hidden">
+            {product.emoji && (/^https?:\/\//i.test(product.emoji) || product.emoji.startsWith('/')) ? (
+              <img src={product.emoji} alt={product.name} className="w-full h-full object-contain p-2" />
+            ) : (
+              product.emoji || '🚀'
+            )}
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">

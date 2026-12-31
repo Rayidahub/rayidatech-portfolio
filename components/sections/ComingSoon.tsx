@@ -111,8 +111,12 @@ function ProductCard({ product }: { product: EcosystemProduct }) {
 
   return (
     <GlassCard className="h-full p-7 md:p-8 group">
-      <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-6 bg-primary/10 group-hover:bg-primary/20 group-hover:scale-105 transition-all duration-300">
-        {product.emoji}
+      <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-6 bg-primary/10 group-hover:bg-primary/20 group-hover:scale-105 transition-all duration-300 overflow-hidden">
+        {product.emoji && (/^https?:\/\//i.test(product.emoji) || product.emoji.startsWith('/')) ? (
+          <img src={product.emoji} alt={product.name} className="w-full h-full object-contain p-2" />
+        ) : (
+          product.emoji
+        )}
       </div>
       <div className="flex flex-wrap items-center gap-2.5 mb-3">
         <h3 className="font-display text-xl font-semibold text-paper">

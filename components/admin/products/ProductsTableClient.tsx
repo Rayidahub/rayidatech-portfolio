@@ -141,8 +141,12 @@ export default function ProductsTableClient({ initialProducts }: ProductsTableCl
                   >
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-white/5 border border-(--line) flex items-center justify-center text-xl shrink-0 shadow-inner">
-                          {product.emoji || '🚀'}
+                        <div className="w-10 h-10 rounded-xl bg-white/5 border border-(--line) flex items-center justify-center text-xl shrink-0 shadow-inner overflow-hidden">
+                          {product.emoji && (/^https?:\/\//i.test(product.emoji) || product.emoji.startsWith('/')) ? (
+                            <img src={product.emoji} alt={product.name} className="w-full h-full object-contain p-1.5" />
+                          ) : (
+                            product.emoji || '🚀'
+                          )}
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
