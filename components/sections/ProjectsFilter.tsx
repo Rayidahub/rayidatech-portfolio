@@ -166,7 +166,7 @@ export default function ProjectsFilter({
             </button>
 
             {openMenu === 'category' && (
-              <div className="absolute left-0 right-0 md:w-64 top-full mt-2 z-50 rounded-xl bg-[#16162a] border border-(--line) p-1.5 shadow-2xl shadow-black/80 max-h-72 overflow-y-auto space-y-0.5">
+              <div className="absolute left-0 right-0 md:w-64 top-full mt-2 z-50 rounded-xl bg-white p-1.5 shadow-xl shadow-black/10 max-h-72 overflow-y-auto space-y-0.5">
                 {categories.map((cat) => {
                   const active = category === cat;
                   return (
@@ -179,8 +179,8 @@ export default function ProjectsFilter({
                       }}
                       className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs text-left transition-colors cursor-pointer ${
                         active
-                          ? 'bg-primary/20 text-primary font-medium'
-                          : 'text-mist-1 hover:bg-white/5 hover:text-paper'
+                          ? 'bg-primary/10 text-primary font-semibold'
+                          : 'text-paper/80 hover:bg-black/5 hover:text-paper'
                       }`}
                     >
                       <span className="truncate">{cat === 'All' ? 'All Categories' : cat}</span>
@@ -213,7 +213,7 @@ export default function ProjectsFilter({
               </button>
 
               {openMenu === 'company' && (
-                <div className="absolute left-0 right-0 md:w-56 top-full mt-2 z-50 rounded-xl bg-[#16162a] border border-(--line) p-1.5 shadow-2xl shadow-black/80 max-h-72 overflow-y-auto space-y-0.5">
+                <div className="absolute left-0 right-0 md:w-56 top-full mt-2 z-50 rounded-xl bg-white p-1.5 shadow-xl shadow-black/10 max-h-72 overflow-y-auto space-y-0.5">
                   {['All', ...companies].map((comp) => {
                     const active = selectedCompany === comp;
                     return (
@@ -226,8 +226,8 @@ export default function ProjectsFilter({
                         }}
                         className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs text-left transition-colors cursor-pointer ${
                           active
-                            ? 'bg-secondary/20 text-secondary font-medium'
-                            : 'text-mist-1 hover:bg-white/5 hover:text-paper'
+                            ? 'bg-primary/10 text-primary font-semibold'
+                            : 'text-paper/80 hover:bg-black/5 hover:text-paper'
                         }`}
                       >
                         <span className="truncate">{comp === 'All' ? 'All Companies' : comp}</span>
