@@ -23,7 +23,7 @@ const securityHeaders = [
   },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+    value: "camera=(), microphone=(), geolocation=()",
   },
   {
     key: "Content-Security-Policy",
@@ -33,7 +33,8 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://grtvnrqzmbndbjljramm.supabase.co https://*.wordpress.com https://*.google.com",
       "font-src 'self' data:",
-      "connect-src 'self' https://grtvnrqzmbndbjljramm.supabase.co https://api.resend.com https://ipwhois.app https://freeipapi.com https://www.gstatic.com https://*.supabase.co",
+      "connect-src 'self' blob: data: https://grtvnrqzmbndbjljramm.supabase.co https://api.resend.com https://ipwhois.app https://freeipapi.com https://www.gstatic.com https://*.supabase.co",
+      "worker-src 'self' blob:",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
