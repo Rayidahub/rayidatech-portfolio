@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Save, Plus, Trash2, Globe, Sparkles, Loader2, Upload, ImageIcon } from 'lucide-react';
-import { supabase } from '@/lib/supabase/client';
 import type { EcosystemProduct, ProductInput } from '@/types/ecosystem-product';
 import { createProductAction, updateProductAction } from '@/app/actions/products';
 import ImageUploadField from '@/components/admin/ImageUploadField';
@@ -44,16 +43,20 @@ export default function ProductForm({ initialProduct, mode }: ProductFormProps) 
     }
     setUploadingIcon(true);
     try {
-      const filePath = `product-icons/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-      const { error: uploadErr } = await supabase.storage
-        .from('media')
-        .upload(filePath, file, { upsert: true });
-      if (uploadErr) {
-        setError(uploadErr.message);
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('folder', 'product-icons');
+
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+      if (!res.ok || !data.url) {
+        setError(data.error || 'Failed to upload icon image.');
         return;
       }
-      const { data: urlData } = supabase.storage.from('media').getPublicUrl(filePath);
-      setEmoji(urlData.publicUrl);
+      setEmoji(data.url);
       setIconMode('image');
     } catch {
       setError('Failed to upload icon image.');
