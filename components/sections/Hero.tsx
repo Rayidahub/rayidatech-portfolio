@@ -6,10 +6,13 @@ import Container from '@/components/ui/Container';
 import type { HeroSlide } from '@/lib/data/hero-slides';
 import type { HeroSettings } from '@/types/hero-settings';
 
-// Glow artwork: only suits the dark theme
-const DARK_LOGO = '/img/rayida-logo-swirl-transparent.gif';
-// Navy lettering with soft transparent edges, made for the white hero
-const LIGHT_LOGO = '/img/rayida-logo-light';
+// Same 3D logo per theme: navy lettering on white, silver lettering on dark
+const THEME_LOGOS = [
+  { src: '/img/rayida-logo-light', themeClass: 'logo-light' },
+  { src: '/img/rayida-logo-dark', themeClass: 'logo-dark' },
+];
+// Earlier default; if it is still saved in settings, treat it as "no custom image"
+const OLD_DEFAULT_LOGO = '/img/rayida-logo-swirl-transparent.gif';
 
 interface HeroProps {
   slides?: HeroSlide[];
@@ -29,7 +32,7 @@ export default function Hero({ settings }: HeroProps) {
   const secondaryLink = settings?.secondary_cta_link || '/contact';
   // An image set in Admin → Hero Settings replaces the logo in both themes
   const customImage =
-    settings?.model_fallback_image && settings.model_fallback_image !== DARK_LOGO
+    settings?.model_fallback_image && settings.model_fallback_image !== OLD_DEFAULT_LOGO
       ? settings.model_fallback_image
       : null;
 
@@ -101,17 +104,17 @@ export default function Hero({ settings }: HeroProps) {
                   className="w-full h-auto object-contain"
                 />
               ) : (
-                <>
-                  {/* CSS shows one per theme; lazy loading stops the hidden one downloading */}
-                  <picture className="logo-light w-full">
+                // CSS shows one per theme; lazy loading stops the hidden one downloading
+                THEME_LOGOS.map(({ src, themeClass }) => (
+                  <picture key={src} className={`${themeClass} w-full`}>
                     <source
                       media="(prefers-reduced-motion: reduce)"
-                      srcSet={`${LIGHT_LOGO}-still.webp`}
+                      srcSet={`${src}-still.webp`}
                       type="image/webp"
                     />
-                    <source srcSet={`${LIGHT_LOGO}.avif`} type="image/avif" />
+                    <source srcSet={`${src}.avif`} type="image/avif" />
                     <img
-                      src={`${LIGHT_LOGO}.webp`}
+                      src={`${src}.webp`}
                       alt="Rayida Tech: Learn Connect & Earn"
                       width={1120}
                       height={700}
@@ -119,15 +122,7 @@ export default function Hero({ settings }: HeroProps) {
                       className="w-full h-auto object-contain"
                     />
                   </picture>
-                  <img
-                    src={DARK_LOGO}
-                    alt="Rayida Tech: Learn Connect & Earn"
-                    width={640}
-                    height={360}
-                    loading="lazy"
-                    className="logo-dark w-full h-auto object-contain"
-                  />
-                </>
+                ))
               )}
             </div>
           </div>
