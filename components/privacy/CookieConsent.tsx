@@ -94,7 +94,7 @@ export default function CookieConsent() {
           aria-label="Cookie consent banner"
           className="fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-xl z-50 animate-in fade-in slide-in-from-bottom-5 duration-300"
         >
-          <div className="bg-[var(--ink-deep)] p-5 sm:p-6 rounded-2xl shadow-[0_20px_50px_rgba(15,17,21,0.18)] text-paper">
+          <div className="bg-[var(--ink-deep)] border border-(--line-strong) p-5 sm:p-6 rounded-2xl shadow-[0_20px_50px_rgba(15,17,21,0.18)] text-paper">
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center text-secondary shrink-0 mt-0.5">
                 <Cookie className="w-5 h-5" />
