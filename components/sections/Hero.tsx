@@ -1,20 +1,11 @@
 'use client';
 
-import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Code2, MessageCircle } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import type { HeroSlide } from '@/lib/data/hero-slides';
 import type { HeroSettings } from '@/types/hero-settings';
-
-const Hero3DCanvas = dynamic(() => import('@/components/sections/Hero3DCanvas'), {
-  ssr: false,
-  loading: () => (
-    <div className="w-full h-[320px] sm:h-[400px] lg:h-[500px] flex items-center justify-center">
-      <div className="w-40 h-40 rounded-full bg-primary/10 blur-2xl animate-pulse" />
-    </div>
-  ),
-});
 
 interface HeroProps {
   slides?: HeroSlide[];
@@ -32,7 +23,7 @@ export default function Hero({ settings }: HeroProps) {
   const primaryLink = settings?.primary_cta_link || '/services';
   const secondaryLabel = settings?.secondary_cta_label || 'Start a Project';
   const secondaryLink = settings?.secondary_cta_link || '/contact';
-  const show3D = settings?.show_3d_model !== false;
+  const heroImage = settings?.model_fallback_image || '/img/hero-vortex.png';
 
   return (
     <section className="relative overflow-hidden bg-[var(--ink-deep)] pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
@@ -79,12 +70,12 @@ export default function Hero({ settings }: HeroProps) {
                 <Code2 className="w-4 h-4" />
                 <span>GitHub</span>
               </a>
-              <span aria-hidden="true" className="text-(--line-strong)">•</span>
+              <span aria-hidden="true" className="text-mist-2/40">•</span>
               <a
                 href="https://wa.link/tlezg8"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-secondary transition-colors"
+                className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>WhatsApp</span>
@@ -92,29 +83,18 @@ export default function Hero({ settings }: HeroProps) {
             </div>
           </div>
 
-          {/* Right Column: 3D Logo Experience */}
-          <div className="md:col-span-6">
-            {show3D ? (
-              <Hero3DCanvas
-                modelUrl={settings?.model_url || '/models/rayida-tech-logo.glb'}
-                fallbackImage={settings?.model_fallback_image}
-                enableFloating={settings?.enable_floating ?? true}
-                enableMouseInteraction={settings?.enable_mouse_interaction ?? true}
-                enableEntranceAnimation={settings?.enable_entrance_animation ?? true}
-                floatingIntensity={settings?.floating_intensity ?? 1}
-                rotationSpeed={settings?.rotation_speed ?? 0.4}
-                modelScale={settings?.model_scale ?? 1}
-                ambientGlowIntensity={settings?.ambient_glow_intensity ?? 0.6}
+          {/* Right Column: Hero Visual */}
+          <div className="md:col-span-6 flex items-center justify-center">
+            <div className="relative w-full max-w-[584px] aspect-[584/540] flex items-center justify-center">
+              <Image
+                src={heroImage}
+                alt="Rayida Tech Visual"
+                fill
+                priority
+                className="object-contain hero-float"
+                sizes="(max-width: 768px) 100vw, 584px"
               />
-            ) : settings?.model_fallback_image ? (
-              <div className="w-full h-[320px] sm:h-[400px] lg:h-[500px] flex items-center justify-center">
-                <img
-                  src={settings.model_fallback_image}
-                  alt={brandIdentifier}
-                  className="max-h-[80%] max-w-[80%] object-contain"
-                />
-              </div>
-            ) : null}
+            </div>
           </div>
         </div>
       </Container>
