@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Code2, MessageCircle } from 'lucide-react';
 import Container from '@/components/ui/Container';
@@ -23,7 +22,7 @@ export default function Hero({ settings }: HeroProps) {
   const primaryLink = settings?.primary_cta_link || '/services';
   const secondaryLabel = settings?.secondary_cta_label || 'Start a Project';
   const secondaryLink = settings?.secondary_cta_link || '/contact';
-  const heroImage = settings?.model_fallback_image || '/img/hero-vortex.png';
+  const heroImage = settings?.model_fallback_image || '/img/rayida-logo-swirl-transparent.gif';
 
   return (
     <section className="relative overflow-hidden bg-[var(--ink-deep)] pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
@@ -85,20 +84,11 @@ export default function Hero({ settings }: HeroProps) {
 
           {/* Right Column: Hero Visual */}
           <div className="md:col-span-6 flex items-center justify-center">
-            <div
-              className="relative w-full max-w-[520px] aspect-square flex items-center justify-center overflow-hidden"
-              style={{
-                maskImage: 'radial-gradient(circle at center, black 52%, transparent 82%)',
-                WebkitMaskImage: 'radial-gradient(circle at center, black 52%, transparent 82%)',
-              }}
-            >
-              <Image
+            <div className="relative w-full max-w-[560px] flex items-center justify-center">
+              <img
                 src={heroImage}
                 alt="Rayida Tech Visual"
-                fill
-                priority
-                className="object-contain scale-110 animate-[spin_36s_linear_infinite] motion-reduce:animate-none"
-                sizes="(max-width: 768px) 100vw, 520px"
+                className="w-full h-auto object-contain"
               />
             </div>
           </div>
