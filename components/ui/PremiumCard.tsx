@@ -118,11 +118,11 @@ export default function PremiumCard({
         <div className="relative z-10 p-6 sm:p-7 flex flex-col gap-3">
           <div className="flex items-end justify-between gap-4">
             <div className="min-w-0 flex-1">
-              <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-paper truncate">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white truncate">
                 {title}
               </h3>
               {subtitle && (
-                <p className="text-xs sm:text-sm text-mist-1 font-mono-tight truncate mt-0.5">
+                <p className="text-xs sm:text-sm text-white/80 font-mono-tight truncate mt-0.5">
                   {subtitle}
                 </p>
               )}
@@ -136,7 +136,7 @@ export default function PremiumCard({
 
           {/* Quick specs / metadata row */}
           {bottomSpecs.length > 0 && (
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-mist-1 pt-2 border-t border-white/10">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-white/80 pt-2 border-t border-white/15">
               {bottomSpecs.map((spec, i) => {
                 const norm = normalizeSpec(spec);
                 return (

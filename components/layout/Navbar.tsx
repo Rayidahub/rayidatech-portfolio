@@ -81,7 +81,7 @@ export default function Navbar() {
           <StatusPill />
           <Link
             href="/contact"
-            className="btn-glow rounded-full bg-primary px-5 py-2 text-sm font-medium text-paper transition-colors hover:bg-primary/80"
+            className="btn-glow rounded-full bg-primary px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
           >
             Start a Project
           </Link>
@@ -138,7 +138,7 @@ export default function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setIsOpen(false)}
-                className="btn-glow mt-3 rounded-xl bg-primary px-5 py-3 text-center text-sm font-semibold text-paper transition-all hover:bg-primary/80 shadow-lg shadow-primary/25"
+                className="btn-glow mt-3 rounded-xl bg-primary px-5 py-3 text-center text-sm font-semibold text-white transition-all hover:bg-primary/90 shadow-lg shadow-primary/25"
               >
                 Start a Project
               </Link>

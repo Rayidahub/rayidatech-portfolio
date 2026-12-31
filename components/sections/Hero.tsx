@@ -37,9 +37,9 @@ export default function Hero({ settings }: HeroProps) {
   return (
     <section className="relative overflow-hidden bg-[var(--ink-deep)] pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
       <Container size="wide" className="relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Brand Introduction */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="md:col-span-6 space-y-6">
             <p className="font-mono-tight text-xs font-semibold uppercase tracking-[0.22em] text-primary">
               {brandIdentifier}
             </p>
@@ -93,7 +93,7 @@ export default function Hero({ settings }: HeroProps) {
           </div>
 
           {/* Right Column: 3D Logo Experience */}
-          <div className="lg:col-span-6">
+          <div className="md:col-span-6">
             {show3D ? (
               <Hero3DCanvas
                 modelUrl={settings?.model_url || '/models/rayida-tech-logo.glb'}

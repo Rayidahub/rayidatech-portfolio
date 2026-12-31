@@ -112,7 +112,7 @@ export default function MaintenanceCarePlans() {
                   href={`/contact?plan=${encodeURIComponent(plan.name)}`}
                   className={`inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-all text-center ${
                     plan.recommended
-                      ? 'btn-glow bg-primary text-paper hover:bg-primary/85'
+                      ? 'btn-glow bg-primary text-white hover:bg-primary/90'
                       : 'border border-(--line) bg-white/5 text-paper hover:bg-white/10 hover:border-(--line-strong)'
                   }`}
                 >

@@ -122,7 +122,7 @@ export default async function Services() {
             </div>
             <Link
               href="/contact"
-              className="btn-glow inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-paper transition-all hover:bg-primary/80 shrink-0 w-full sm:w-auto"
+              className="btn-glow inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-primary/90 shrink-0 w-full sm:w-auto"
             >
               Request Free Audit
               <span aria-hidden="true">→</span>

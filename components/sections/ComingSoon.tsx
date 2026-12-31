@@ -86,7 +86,7 @@ export default async function ComingSoon() {
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/products"
-                className="btn-glow inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3.5 text-sm font-semibold text-paper transition-all hover:bg-primary/80 shadow-lg shadow-primary/20"
+                className="btn-glow inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3.5 text-sm font-semibold text-white transition-all hover:bg-primary/90 shadow-lg shadow-primary/20"
               >
                 <span>Explore All Products</span>
                 <ArrowRight className="h-4 w-4" />

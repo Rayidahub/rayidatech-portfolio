@@ -55,7 +55,7 @@ export default function FinalCTA() {
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <Link
                     href="/contact"
-                    className="btn-glow inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-sm font-semibold text-paper transition-all hover:bg-primary/80 text-center"
+                    className="btn-glow inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-primary/90 text-center"
                   >
                     Book Free Discovery Call
                     <ArrowRight className="h-4 w-4" />
