@@ -116,8 +116,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Navigate (lg:col-span-2 lg:col-start-6) */}
-          <div className="col-span-1 lg:col-span-2 lg:col-start-6">
+          {/* Column 2: Navigate (lg:col-span-2) */}
+          <div className="col-span-1 lg:col-span-2">
             <h3 className="font-display text-sm font-semibold text-paper mb-4">
               Navigate
             </h3>
