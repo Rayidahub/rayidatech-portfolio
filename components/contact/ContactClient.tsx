@@ -161,93 +161,27 @@ export default function ContactClient({ settings }: ContactClientProps) {
   };
 
   const inputClasses =
-    'w-full px-4 py-3.5 bg-[#121226]/80 border border-(--line) rounded-xl text-paper placeholder:text-mist-2 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all text-sm';
+    'w-full px-4 py-3.5 bg-[var(--ink)] rounded-xl text-paper placeholder:text-mist-2 focus:outline-none focus:ring-2 focus:ring-primary/25 transition-all text-sm';
 
   const stepIcons = [Sparkles, Calendar, Zap];
 
   return (
     <main className="relative min-h-screen pb-24 overflow-hidden">
       {/* =========================================================================
-          HERO BANNER (Matches Home Hero with edge-to-edge image & electric blue glow)
+          HERO BANNER (Clean theme-aware architectural header)
           ========================================================================= */}
-      <section className="relative pt-32 pb-40 md:pt-40 md:pb-52 overflow-hidden bg-[#0a0e23]">
-        {/* 1. Full-bleed background image with cinematic depth */}
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/img/hero.jpg"
-            alt="Office & Technology background"
-            className="w-full h-full object-cover object-center md:object-[center_35%] filter brightness-[0.42] contrast-[1.12] scale-105"
-          />
-        </div>
-
-        {/* 2. Deep Blue & Sapphire Atmospheric Gradient Wash (Matches Hero Section) */}
-        <div
-          className="pointer-events-none absolute inset-0 z-[1]"
-          aria-hidden="true"
-          style={{
-            background:
-              'linear-gradient(135deg, rgba(10, 14, 35, 0.90) 0%, rgba(13, 27, 62, 0.82) 45%, rgba(0, 102, 255, 0.42) 80%, rgba(0, 209, 255, 0.35) 100%)',
-          }}
-        />
-
-        {/* 2b. Electric Blue / Cyan Radial Ambient Glow (Hero Bloom Effect) */}
-        <div className="pointer-events-none absolute inset-0 z-[2] overflow-hidden" aria-hidden="true">
-          <div
-            className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[950px] h-[550px] rounded-full opacity-65 blur-[130px]"
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(0, 209, 255, 0.45) 0%, rgba(0, 102, 255, 0.35) 40%, rgba(128, 0, 255, 0.25) 70%, transparent 85%)',
-            }}
-          />
-          <div
-            className="absolute -top-24 right-1/4 w-[480px] h-[480px] rounded-full opacity-45 blur-[100px]"
-            style={{
-              background: 'radial-gradient(circle, rgba(0, 209, 255, 0.5) 0%, transparent 65%)',
-            }}
-          />
-        </div>
-
-        {/* 2c. Seamless Bottom Fade into Page Ink (#1a1a2e) */}
-        <div
-          className="pointer-events-none absolute inset-0 z-[3]"
-          aria-hidden="true"
-          style={{
-            background:
-              'linear-gradient(to bottom, transparent 35%, rgba(26, 26, 46, 0.75) 75%, #1a1a2e 100%)',
-          }}
-        />
-
-        {/* 2d. Subtle Technical Grid Pattern (Brand Texture from globals.css) */}
-        <div
-          className="bg-grid-pattern pointer-events-none absolute inset-0 z-[4] opacity-20"
-          style={{
-            maskImage: 'linear-gradient(to bottom, black 0%, transparent 90%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, black 0%, transparent 90%)',
-          }}
-          aria-hidden="true"
-        />
-
+      <section className="relative pt-32 pb-32 md:pt-40 md:pb-40 overflow-hidden bg-[var(--ink)]">
         <Container size="default" className="relative z-10 text-center">
           <Reveal>
-            {/* Category / Topic Kicker (Hero Style) */}
-            <p className="mb-3 inline-flex items-center gap-3 font-mono-tight text-xs uppercase tracking-[0.25em] text-secondary justify-center">
-              <span className="h-px w-8 bg-secondary/50" aria-hidden="true" />
+            <p className="mb-3 inline-flex items-center gap-3 font-mono-tight text-xs font-semibold uppercase tracking-[0.25em] text-primary justify-center">
               Get In Touch
-              <span className="h-px w-8 bg-secondary/50" aria-hidden="true" />
             </p>
 
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-paper mb-3 drop-shadow-lg">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-paper mb-4">
               Contact us
             </h1>
 
-            {/* Signature Brand Accent Horizontal Bar */}
-            <div
-              className="mx-auto mb-5 h-1.5 w-20 rounded-full bg-gradient-to-r from-primary to-secondary"
-              aria-hidden="true"
-            />
-
-            <p className="text-mist-1 text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed drop-shadow-md">
+            <p className="text-mist-1 text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
               Rayida Tech is ready to provide the right solution according to your needs
             </p>
           </Reveal>
@@ -259,12 +193,12 @@ export default function ContactClient({ settings }: ContactClientProps) {
           ========================================================================= */}
       <Container size="default" className="relative z-20 -mt-24 md:-mt-32">
         <Reveal>
-          <div className="bg-[#18182f]/95 backdrop-blur-2xl border border-(--line) rounded-3xl shadow-[0_24px_70px_-15px_rgba(0,0,0,0.7)] overflow-hidden">
+          <div className="bg-[var(--ink-deep)] rounded-3xl shadow-[0_20px_60px_-15px_rgba(15,17,21,0.08)] overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
               {/* -----------------------------------------------------------------
                   LEFT COLUMN: Get In Touch (Details & Social Channels)
                   ----------------------------------------------------------------- */}
-              <div className="lg:col-span-5 p-7 sm:p-9 md:p-12 lg:border-r border-(--line) flex flex-col justify-between space-y-8 bg-[#141428]/60">
+              <div className="lg:col-span-5 p-7 sm:p-9 md:p-12 flex flex-col justify-between space-y-8 bg-[var(--ink)]/50">
                 {/* Header & Bio */}
                 <div>
                   <h2 className="font-display text-2xl sm:text-3xl font-bold text-paper mb-3">
@@ -505,7 +439,7 @@ export default function ContactClient({ settings }: ContactClientProps) {
                           className={`${inputClasses} appearance-none pr-10 cursor-pointer`}
                         >
                           {subjectOptions.map((opt) => (
-                            <option key={opt} value={opt} className="bg-[#18182f] text-paper">
+                            <option key={opt} value={opt} className="bg-[var(--ink-deep)] text-paper">
                               {opt}
                             </option>
                           ))}
@@ -712,8 +646,8 @@ export default function ContactClient({ settings }: ContactClientProps) {
                           onClick={() => setOpenFaq(isOpen ? null : index)}
                           className={`rounded-2xl transition-all duration-300 overflow-hidden cursor-pointer ${
                             isOpen
-                              ? 'bg-[#181832]/95 border border-primary/45 shadow-[0_12px_36px_-12px_rgba(128,0,255,0.25)] p-5 sm:p-6'
-                              : 'bg-[#141428]/70 hover:bg-[#181830]/80 border border-(--line) hover:border-(--line-strong) p-5 sm:p-6 group'
+                              ? 'bg-[var(--ink-deep)] shadow-md p-5 sm:p-6'
+                              : 'bg-[var(--ink-deep)] hover:bg-[var(--ink)]/80 p-5 sm:p-6 group'
                           }`}
                         >
                           <div
